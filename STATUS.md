@@ -1,0 +1,19 @@
+# Status
+
+Built, and tested against made-up data only. Done: the workspace template, the dashboard page, and eleven skills.
+
+## What has been tested
+
+- **Setup, profile and goal** (`job-search-guide`, `job-profile`): tested once.
+- **Search plan, finding and shortlisting, answering what is waiting** (`job-sources`, `job-discover`, `job-inbox`): tested twice, against a made-up job site kept in local files. Both rounds behaved as intended; the smaller fixes from the second round have not been re-run.
+- **Drafting and submitting an application** (`job-prepare-application`, `job-apply`): tested twice, against made-up application forms kept in local files, and behaved as intended both times; the smaller fixes from the second round have not been re-run.
+- **Connecting mail, reading replies, recording interviews, drafting and sending answers** (`job-channels`, `job-track`): tested twice, against a made-up mailbox kept in local files, and behaved as intended both times; the smaller fixes from the second round have not been re-run.
+- **Weekly review and interview brief** (`job-review`, `job-interview-prep`): all four of their test cases ran, against made-up data in local files, and behaved as intended: a brief asked for on the dashboard, getting ready in a conversation, a review in a conversation, and the unattended weekly review. The fixes from that round have not been re-run.
+- **A whole search, end to end:** one made-up search was run from the first hello to an accepted offer, in ten stages with a fresh session for each, on two Claude models (Opus 5.5 and Sonnet 5.5); every stage behaved as intended on both. What it exposed, above all that finishing a search was not described, was fixed, and the whole search was then run a second time on both models (`tests/runs/iteration-11/RESULTS.md`): all twenty stages passed again and the fixes were seen working. That second run led only to wording changes, which have not been run.
+
+## What has not been tested
+
+- The LinkedIn and Indeed recipes have not been checked against the live sites.
+- No form has been filled in or submitted on a real site.
+- The recipes for Gmail and LinkedIn messages have not been checked against the live services. No real mailbox has been read and no real message sent.
+- It has not been run on another vendor's assistant.

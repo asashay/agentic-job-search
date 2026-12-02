@@ -1,0 +1,7 @@
+# The person's own data never goes into the skills repo.
+workspace/
+workspace-location.txt
+.DS_Store
+
+# Test runs: each holds a copy of the skills and a made-up workspace.
+tests/runs/

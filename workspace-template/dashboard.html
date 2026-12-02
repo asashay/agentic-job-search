@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job search dashboard</title>
+<!--
+  JOB SEARCH DASHBOARD
+
+  This file is yours. Change anything you like: the assistant never overwrites it.
+
+  How it works
+    - It reads the data file next to it, dashboard-data.js, which the assistant
+      rewrites at the end of every run. Do not edit that file by hand.
+    - When you press "Send to assistant" it writes decisions.csv into the same
+      folder. The assistant reads that file at the start of its next run.
+
+  Two things must keep working if you change this page
+    1. It only DISPLAYS what is in dashboard-data.js. It never changes it.
+    2. decisions.csv keeps these columns, in this order:
+         sent, showing_data_from, item, job, kind, decision, version, note
+       An item you did not explicitly choose an action for is written as
+       "undecided". A suggested action is never written as a decision.
+
+  The easy things to change are in two places:
+    - the colours and spacing in the :root block just below
+    - the SETTINGS block at the top of the script
+-->
+<style>
+:root {
+  --page: #faf9f5;
+  --surface: #ffffff;
+  --tint: #f0eee6;
+  --text: #1f1e1d;
+  --text-2: #5e5d59;
+  --text-3: #87867f;
+  --line: #e3e1d8;
+  --line-strong: #b4b2a9;
+  --accent: #1a5fb4;
+  --on-accent: #ffffff;
+  --primary: #1f1e1d;
+  --on-primary: #ffffff;
+  --danger: #b3261e;
+  --bar-earlier: #2f9a77;
+  --bar-recent: #085041;
+  --radius: 8px;
+  --width: 760px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #1f1e1d;
+    --surface: #262624;
+    --tint: #30302e;
+    --text: #f3f1ea;
+    --text-2: #c2c0b6;
+    --text-3: #9c9a92;
+    --line: #3d3d3a;
+    --line-strong: #6b6a65;
+    --accent: #8ab4f8;
+    --on-accent: #10233f;
+    --primary: #f3f1ea;
+    --on-primary: #1f1e1d;
+    --danger: #f2b8b5;
+    --bar-earlier: #1d9e75;
+    --bar-recent: #9fe1cb;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 20px 64px;
+  background: var(--page); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+main { max-width: var(--width); margin: 0 auto; }
+h1 { font-size: 22px; font-weight: 600; margin: 0; }
+h2 { font-size: 13px; font-weight: 400; color: var(--text-2); margin: 0 0 8px; }
+h3 { font-size: 14px; font-weight: 600; margin: 18px 0 6px; }
+h3 .n, .col h3 .n { color: var(--text-2); font-weight: 400; margin-left: 4px; }
+section { margin-top: 32px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.muted { color: var(--text-2); font-size: 13px; }
+.hint { color: var(--text-3); font-size: 12px; margin: 6px 0 0; }
+.banner { background: var(--tint); border-radius: var(--radius); padding: 10px 14px; font-size: 13px; margin-top: 16px; }
+
+button {
+  font: inherit; font-size: 13px; color: var(--text);
+  background: transparent; border: 1px solid var(--line-strong);
+  border-radius: var(--radius); padding: 5px 12px; cursor: pointer;
+}
+button:hover { background: var(--tint); }
+button:focus-visible, .head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.suggested { border-style: dashed; }
+button.chosen, button.chosen:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); border-style: solid; }
+button.primary, button.primary:hover { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+button.link { border: none; padding: 0; color: var(--accent); text-decoration: underline; }
+button.link:hover { background: transparent; }
+
+.item { border-top: 1px solid var(--line); padding: 10px 0; }
+.item:last-of-type { border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; }
+.head { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; background: none; border: none; padding: 0; text-align: left; color: inherit; width: 100%; border-radius: 4px; }
+.head:hover { background: none; }
+.chev { width: 14px; flex: none; color: var(--text-2); font-size: 12px; line-height: 22px; }
+.name { font-weight: 600; }
+.sub { display: block; font-size: 13px; color: var(--text-2); }
+.choice { display: block; font-size: 13px; color: var(--accent); }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.state { font-size: 13px; color: var(--text-2); }
+.state a { color: var(--accent); margin-left: 6px; }
+.details { background: var(--tint); border-radius: var(--radius); padding: 12px 14px; margin: 10px 0 2px 22px; font-size: 13px; }
+.details dl { margin: 0; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 14px; }
+.details dt { font-weight: 600; }
+.details dd { margin: 0; color: var(--text-2); white-space: pre-wrap; }
+.details .links { margin-top: 10px; display: flex; gap: 14px; flex-wrap: wrap; }
+.details a { color: var(--accent); }
+.note { margin: 10px 0 2px 22px; }
+.note label { display: block; font-size: 13px; color: var(--text-2); margin-bottom: 4px; }
+.note textarea { width: 100%; min-height: 64px; font: inherit; font-size: 13px; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 8px 10px; }
+
+.sendbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
+.count { font-weight: 600; font-size: 14px; }
+.msg { font-size: 13px; color: var(--text-2); }
+.msg.error { color: var(--danger); }
+.copybox { margin-top: 12px; }
+.copybox textarea { width: 100%; min-height: 120px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 8px 10px; }
+
+.funnel { display: grid; grid-template-columns: 110px minmax(60px, 1fr) 56px 90px 110px; gap: 8px 12px; align-items: center; font-size: 14px; }
+.funnel .h { font-size: 12px; color: var(--text-2); }
+.funnel .r { text-align: right; }
+.funnel .total { font-weight: 600; }
+.bar { display: flex; gap: 2px; height: 14px; min-width: 3px; }
+.bar span { display: block; min-width: 2px; }
+.bar .earlier { background: var(--bar-earlier); }
+.bar .recent { background: var(--bar-recent); }
+.bar span:last-child { border-radius: 0 4px 4px 0; }
+.legend { display: flex; gap: 16px; }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
+
+.tiles { display: flex; gap: 12px; flex-wrap: wrap; }
+.tile, .tile:hover { display: flex; align-items: baseline; gap: 8px; padding: 10px 16px; background: var(--tint); border: 1px solid transparent; }
+.tile.open { border-color: var(--line-strong); }
+.tile-n { font-size: 22px; font-weight: 600; }
+.tile-l { font-size: 14px; }
+.collist { margin-top: 12px; }
+.collist h3 { margin: 12px 0 6px; }
+.crow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; border-top: 1px solid var(--line); padding: 8px 0; font-size: 14px; }
+.crow .sub { display: inline; }
+.runs { font-size: 12px; color: var(--text-3); margin-top: 28px; }
+
+@media (max-width: 620px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .actions { justify-content: flex-start; margin-left: 22px; }
+  .funnel { grid-template-columns: 96px minmax(40px, 1fr) 44px 64px; }
+  .funnel .conv { display: none; }
+  .details dl { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<main id="app"><p class="muted">Loading…</p></main>
+
+<script>
+/* ============================================================
+   SETTINGS: the easy things to change
+   ============================================================ */
+var SETTINGS = {
+  title: "Job search",
+  // Which sections to show, in this order. Remove one to hide it.
+  sections: ["needsYou", "interviews", "send", "funnel", "board", "runs"],
+  // How often to look for fresh data, in seconds.
+  refreshSeconds: 60,
+  // File names. Change these only if the assistant's files are renamed too.
+  dataFile: "dashboard-data.js",
+  decisionsFile: "decisions.csv"
+};
+
+/* The groups under "Needs you", the buttons each kind offers, and the word
+   written to decisions.csv for each button. Labels can be changed freely;
+   the first word of each pair is what the assistant reads, so keep those. */
+var GROUPS = [
+  { kind: "match",       heading: "Matches to confirm",
+    actions: [["prepare", "Prepare application"], ["later", "Later"], ["skip", "Skip"]] },
+  { kind: "input",       heading: "Questions about your applications", actions: [],
+    inChat: "Answer in the chat" },
+  { kind: "application", heading: "Applications ready to submit",
+    actions: [["approve", "Approve"], ["change", "Change"], ["abandon", "Abandon"]] },
+  { kind: "reply",       heading: "Replies to approve",
+    actions: [["approve", "Approve"], ["edit", "Edit"], ["discard", "Discard"]] },
+  { kind: "offer",       heading: "Offers", actions: [], inChat: "Decide in the chat" },
+  { kind: "question",    heading: "Questions for you", actions: [], inChat: "Answer in the chat" },
+  { kind: "problem",     heading: "Things that need fixing", actions: [], inChat: "Sort out in the chat" }
+];
+/* The Interviews section. Its details come from the employer's emails.
+   The button asks the assistant to write an interview brief. */
+var INTERVIEW_GROUP = { kind: "interview", heading: "Interviews",
+  actions: [["prepare", "Prepare for interview"]] };
+
+/* Actions that ask for a note, and the question shown. A prompt can be for
+   one kind only, written as "kind:action". */
+var NOTE_PROMPTS = {
+  change: "What should change?",
+  edit: "Write the reply you want sent, or say what to change.",
+  later: "Until when? (optional)",
+  skip: "Why? (optional, helps future matching)"
+};
+
+/* ============================================================
+   From here down is the machinery.
+   ============================================================ */
+var app = document.getElementById("app");
+var data = null;          // what dashboard-data.js provided
+var shownUpdated = null;  // the "updated" stamp currently on screen
+var openItems = {};       // which rows are expanded
+var openCols = {};        // which "In progress now" groups are opened
+var message = { text: "", error: false };
+var copyText = "";        // shown when the snapshot has to be copied by hand
+var dirHandle = null;     // the workspace folder, once connected
+var STORE = "job-search-dashboard-choices";
+
+/* choices: { "<item>@<version>": { decision, note, sent } } */
+var choices = loadChoices();
+
+function loadChoices() {
+  try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { return {}; }
+}
+function saveChoices() {
+  try { localStorage.setItem(STORE, JSON.stringify(choices)); } catch (e) {}
+}
+function keyOf(it) { return it.item + "@" + it.version; }
+function interviewItems() {
+  return ((data && data.interviews) || []).map(function (it) { it.kind = "interview"; return it; });
+}
+/* Everything on the page that can carry a choice. */
+function allItems() { return ((data && data.needsYou) || []).concat(interviewItems()); }
+function briefState(it) { return it.kind === "interview" && it.brief ? it.brief.status : ""; }
+/* Can the person choose an action on this item right now? */
+function actionable(it) { return actionsFor(it.kind).length > 0 && !briefState(it) && !it.waiting; }
+
+/* Small helper to build elements. Text always goes in as text, never as HTML,
+   because postings and messages are other people's words. */
+function el(tag, attrs) {
+  var node = document.createElement(tag);
+  attrs = attrs || {};
+  Object.keys(attrs).forEach(function (k) {
+    if (k === "text") node.textContent = attrs[k];
+    else if (k === "class") node.className = attrs[k];
+    else if (k.slice(0, 2) === "on") node.addEventListener(k.slice(2), attrs[k]);
+    else node.setAttribute(k, attrs[k]);
+  });
+  for (var i = 2; i < arguments.length; i++) {
+    var child = arguments[i];
+    if (child === null || child === undefined || child === false) continue;
+    node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+  }
+  return node;
+}
+
+/* ---------- loading and refreshing the data ---------- */
+function loadData() {
+  var old = document.getElementById("data-script");
+  if (old) old.remove();
+  var s = document.createElement("script");
+  s.id = "data-script";
+  s.src = SETTINGS.dataFile + "?t=" + Date.now();
+  s.onload = function () {
+    var fresh = window.DASHBOARD_DATA;
+    if (!fresh) { if (!data) renderNoData(); return; }
+    if (fresh.updated !== shownUpdated) {
+      var hadData = !!data;
+      data = fresh;
+      shownUpdated = fresh.updated;
+      var dropped = pruneChoices();
+      if (hadData && dropped) setMessage(dropped + (dropped === 1 ? " choice was" : " choices were") + " cleared because that item changed.", false);
+      render();
+    }
+  };
+  s.onerror = function () { if (!data) renderNoData(); };
+  document.head.appendChild(s);
+}
+
+/* Forget choices for items that are gone or whose content changed. */
+function pruneChoices() {
+  var live = {};
+  allItems().forEach(function (it) { live[keyOf(it)] = true; });
+  var droppedUnsent = 0;
+  Object.keys(choices).forEach(function (k) {
+    if (!live[k]) { if (!choices[k].sent) droppedUnsent++; delete choices[k]; }
+  });
+  saveChoices();
+  return droppedUnsent;
+}
+
+function renderNoData() {
+  app.textContent = "";
+  app.appendChild(el("h1", { text: SETTINGS.title }));
+  app.appendChild(el("p", { class: "banner", text: "No data yet. The assistant writes " + SETTINGS.dataFile + " into this folder at the end of each run." }));
+  if (location.protocol !== "file:" && location.protocol !== "http:" && location.protocol !== "https:") {
+    app.appendChild(el("p", { class: "hint", text: "If you are looking at this in a preview pane, open dashboard.html in your browser instead. A preview cannot read the data file next to the page." }));
+  }
+}
+
+/* ---------- rendering ---------- */
+function render() {
+  app.textContent = "";
+  app.appendChild(el("div", { class: "top" },
+    el("h1", { text: SETTINGS.title }),
+    el("span", { class: "muted", text: "Updated " + when(data.updated) })));
+  if (data.sample) app.appendChild(el("p", { class: "banner", text: "This is sample data. The assistant replaces it after its first run." }));
+  SETTINGS.sections.forEach(function (name) {
+    var part = { needsYou: renderNeedsYou, interviews: renderInterviews, send: renderSend, funnel: renderFunnel, board: renderBoard, runs: renderRuns }[name];
+    if (part) { var node = part(); if (node) app.appendChild(node); }
+  });
+}
+
+function when(iso) {
+  var d = new Date(iso);
+  if (isNaN(d)) return String(iso || "");
+  var time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  var today = new Date();
+  if (d.toDateString() === today.toDateString()) return "today " + time;
+  return d.toLocaleDateString([], { day: "numeric", month: "short" }) + " " + time;
+}
+
+function renderNeedsYou() {
+  var items = data.needsYou || [];
+  var sec = el("section", {}, el("h2", { text: "Needs you" }));
+  if (!items.length) sec.appendChild(el("p", { text: "Nothing is waiting for you." }));
+  GROUPS.forEach(function (group) {
+    var mine = items.filter(function (it) { return it.kind === group.kind; });
+    /* Applications the assistant is still drafting need nothing from the person
+       yet. They are named under the applications group and move up when ready. */
+    var drafting = group.kind === "application" ? (data.drafting || []) : [];
+    if (!mine.length && !drafting.length) return;
+    sec.appendChild(el("h3", {}, group.heading, el("span", { class: "n", text: String(mine.length) })));
+    mine.forEach(function (it) { sec.appendChild(renderItem(it, group)); });
+    if (drafting.length) {
+      sec.appendChild(el("p", { class: "hint", text: "Being drafted, will appear here when ready: " +
+        drafting.map(function (d) { return d.company + (d.title ? " · " + d.title : ""); }).join("; ") }));
+    }
+  });
+  return sec;
+}
+
+/* Upcoming and recent interviews. The details come from the employer's emails. */
+function renderInterviews() {
+  var items = interviewItems();
+  if (!items.length) return null;
+  var sec = el("section", {}, el("h2", { text: "Interviews · details taken from the employer's emails" }));
+  items.forEach(function (it) { sec.appendChild(renderItem(it, INTERVIEW_GROUP)); });
+  return sec;
+}
+
+/* The one button that sends the page's state, and the count beside it. */
+function renderSend() {
+  var open = allItems().filter(function (it) { return actionable(it) && !(choices[keyOf(it)] || {}).sent; });
+  if (!open.length && !copyText && !message.text) return null;
+  var waiting = open.filter(function (it) { return it.kind !== "interview"; });
+  var decided = waiting.filter(function (it) { return choices[keyOf(it)]; });
+  var requests = open.filter(function (it) { return it.kind === "interview" && choices[keyOf(it)]; }).length;
+  var count = decided.length + " of " + waiting.length + " decided";
+  if (requests) count += " · " + requests + (requests === 1 ? " request" : " requests");
+  var sec = el("section", { style: "margin-top:16px" });
+  sec.appendChild(el("div", { class: "sendbar" },
+    el("button", { class: "primary", onclick: send, text: "Send to assistant" }),
+    el("span", { class: "count", text: count }),
+    el("span", { class: "msg" + (message.error ? " error" : ""), role: "status", text: message.text })));
+  sec.appendChild(el("p", { class: "hint", text: "Click a row to open it. A dashed outline marks a suggestion. A filled button with a check mark is your choice. Anything you leave undecided stays waiting." }));
+  if (copyText) {
+    var ta = el("textarea", { readonly: "readonly", "aria-label": "Decisions to paste into the chat" });
+    ta.value = copyText;
+    sec.appendChild(el("div", { class: "copybox" },
+      el("p", { class: "muted", text: "Paste this into the chat with your assistant:" }), ta));
+  }
+  return sec;
+}
+
+function groupFor(kind) {
+  if (kind === INTERVIEW_GROUP.kind) return INTERVIEW_GROUP;
+  for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].kind === kind) return GROUPS[i];
+  return null;
+}
+function actionsFor(kind) { var g = groupFor(kind); return g ? g.actions : []; }
+function labelFor(kind, word) {
+  var a = actionsFor(kind);
+  for (var i = 0; i < a.length; i++) if (a[i][0] === word) return a[i][1];
+  return word;
+}
+function notePrompt(kind, word) { return NOTE_PROMPTS[kind + ":" + word] || (kind === "interview" ? "" : NOTE_PROMPTS[word]) || ""; }
+
+function renderItem(it, group) {
+  var k = keyOf(it);
+  var choice = choices[k];
+  var isOpen = !!openItems[k];
+  var wrap = el("div", { class: "item" });
+
+  var head = el("button", { class: "head", "aria-expanded": String(isOpen),
+      onclick: function () { openItems[k] = !isOpen; render(); } },
+    el("span", { class: "chev", "aria-hidden": "true", text: isOpen ? "▾" : "▸" }),
+    el("span", {},
+      el("span", { class: "name", text: it.company || "" }),
+      it.title ? " · " + it.title : "",
+      el("span", { class: "sub", text: it.summary || "" }),
+      choice ? el("span", { class: "choice", text: choiceLine(it, choice) }) : null));
+
+  var side;
+  if (briefState(it)) {
+    side = el("span", { class: "state", text: briefState(it) === "ready" ? "Brief ready" : "Brief being prepared" });
+    if (briefState(it) === "ready" && safeLink(it.brief.link)) side.appendChild(el("a", { href: it.brief.link, target: "_blank", rel: "noopener noreferrer", text: "Open brief" }));
+  } else if (it.waiting) {
+    side = el("span", { class: "state", text: it.waiting });
+  } else if (!group.actions.length) {
+    side = el("span", { class: "state", text: group.inChat || "Decide in the chat" });
+  } else if (choice && choice.sent) {
+    side = el("span", { class: "state" }, (choice.how === "written" ? "Sent " : "Copied "), el("button", { class: "link", text: "change", onclick: function () { choices[k].sent = false; saveChoices(); setMessage("", false); copyText = ""; render(); } }));
+  } else {
+    side = el("div", { class: "actions" });
+    group.actions.forEach(function (a) {
+      var on = choice && choice.decision === a[0];
+      var cls = on ? "chosen" : (it.suggested === a[0] ? "suggested" : "");
+      side.appendChild(el("button", { class: cls, "aria-pressed": String(!!on),
+        title: (!on && it.suggested === a[0]) ? "Suggested. Not selected until you click it." : "",
+        text: (on ? "✓ " : "") + a[1],
+        onclick: function () {
+          if (on) delete choices[k]; else choices[k] = { decision: a[0], note: "", sent: false };
+          saveChoices(); setMessage("", false); copyText = ""; render();
+        } }));
+    });
+  }
+  wrap.appendChild(el("div", { class: "row" }, head, side));
+
+  if (choice && !choice.sent && notePrompt(it.kind, choice.decision)) {
+    var ta = el("textarea", { id: "note-" + k });
+    ta.value = choice.note || "";
+    ta.addEventListener("input", function () { choices[k].note = ta.value; saveChoices(); });
+    wrap.appendChild(el("div", { class: "note" },
+      el("label", { for: "note-" + k, text: notePrompt(it.kind, choice.decision) }), ta));
+  }
+  if (isOpen) wrap.appendChild(renderDetails(it));
+  return wrap;
+}
+
+/* The line under an item that says what was chosen, and whether it has gone. */
+function choiceLine(it, choice) {
+  var what = labelFor(it.kind, choice.decision).toLowerCase();
+  if (!choice.sent) return "Your choice: " + what;
+  if (choice.how === "written") return "Sent: " + what + " · waiting for the next run";
+  return "Copied: " + what + " · paste into the chat to send";
+}
+
+function renderDetails(it) {
+  var box = el("div", { class: "details" });
+  var dl = el("dl");
+  (it.details || []).forEach(function (pair) {
+    dl.appendChild(el("dt", { text: pair[0] }));
+    dl.appendChild(el("dd", { text: pair[1] }));
+  });
+  box.appendChild(dl);
+  var links = (it.links || []).filter(function (l) { return safeLink(l[1]); });
+  if (links.length) {
+    var row = el("div", { class: "links" });
+    links.forEach(function (l) { row.appendChild(el("a", { href: l[1], target: "_blank", rel: "noopener noreferrer", text: l[0] })); });
+    box.appendChild(row);
+  }
+  return box;
+}
+/* Only ordinary web links and files inside this folder. */
+function safeLink(href) {
+  if (typeof href !== "string") return false;
+  if (/^https?:\/\//i.test(href)) return true;
+  return !/^[a-z][a-z0-9+.-]*:/i.test(href) && href.indexOf("..") === -1 && href.charAt(0) !== "/";
+}
+
+function renderFunnel() {
+  var f = data.funnel;
+  if (!f || !f.stages || !f.stages.length) return null;
+  var sec = el("section", {});
+  var read = f.read || {};
+  sec.appendChild(el("h2", { text: "Funnel · " + num(read.total) + " postings read in total, " + num(read.week) + " in the last 7 days" }));
+  var grid = el("div", { class: "funnel" });
+  grid.appendChild(el("span", {}));
+  grid.appendChild(el("span", { class: "h legend" },
+    el("span", {}, el("i", { style: "background:var(--bar-earlier)" }), "Earlier"),
+    el("span", {}, el("i", { style: "background:var(--bar-recent)" }), "Last 7 days")));
+  grid.appendChild(el("span", { class: "h r", text: "Total" }));
+  grid.appendChild(el("span", { class: "h r", text: "Last 7 days" }));
+  grid.appendChild(el("span", { class: "h r conv", text: "From previous" }));
+  var max = Math.max.apply(null, f.stages.map(function (s) { return s.total || 0; })) || 1;
+  f.stages.forEach(function (s, i) {
+    var total = s.total || 0, week = Math.min(s.week || 0, total), earlier = total - week;
+    var prev = i === 0 ? read.total : f.stages[i - 1].total;
+    var conv = prev ? Math.round(100 * total / prev) + "%" + (i === 0 ? " of read" : "") : "";
+    var bar = el("div", { class: "bar", style: "width:" + (100 * total / max).toFixed(1) + "%",
+      title: s.name + ": " + total + " in total, " + week + " in the last 7 days" });
+    if (earlier > 0) bar.appendChild(el("span", { class: "earlier", style: "flex:" + earlier }));
+    if (week > 0) bar.appendChild(el("span", { class: "recent", style: "flex:" + week }));
+    grid.appendChild(el("span", { text: s.name }));
+    grid.appendChild(el("div", {}, bar));
+    grid.appendChild(el("span", { class: "r total", text: num(total) }));
+    grid.appendChild(el("span", { class: "r", text: num(week) }));
+    grid.appendChild(el("span", { class: "r conv muted", text: conv }));
+  });
+  sec.appendChild(grid);
+  sec.appendChild(el("p", { class: "hint", text: "Each bar is the total. The segment at the end is the part from the last 7 days." }));
+  return sec;
+}
+function num(n) { return (typeof n === "number" ? n : 0).toLocaleString(); }
+
+function renderBoard() {
+  var cols = data.board || [];
+  if (!cols.length) return null;
+  var sec = el("section", {}, el("h2", { text: "In progress now" }));
+  var tiles = el("div", { class: "tiles" });
+  cols.forEach(function (c) {
+    var cards = c.cards || [];
+    var count = typeof c.count === "number" ? c.count : cards.length;
+    var open = !!openCols[c.name];
+    tiles.appendChild(el("button", { class: "tile" + (open ? " open" : ""), "aria-expanded": String(open),
+        onclick: function () { openCols[c.name] = !open; render(); } },
+      el("span", { class: "tile-n", text: String(count) }),
+      el("span", { class: "tile-l", text: c.name }),
+      el("span", { class: "chev", "aria-hidden": "true", text: open ? "▾" : "▸" })));
+  });
+  sec.appendChild(tiles);
+  cols.forEach(function (c) {
+    if (!openCols[c.name]) return;
+    var cards = c.cards || [];
+    var list = el("div", { class: "collist" }, el("h3", { text: c.name }));
+    if (!cards.length) list.appendChild(el("p", { class: "hint", text: "None right now." }));
+    cards.forEach(function (card) {
+      list.appendChild(el("div", { class: "crow" },
+        el("span", {}, el("span", { class: "name", text: card.company || "" }), card.title ? " · " + card.title : ""),
+        el("span", { class: "sub", text: card.status || "" })));
+    });
+    sec.appendChild(list);
+  });
+  return sec;
+}
+
+function renderRuns() {
+  var runs = data.runs || [];
+  if (!runs.length) return null;
+  return el("p", { class: "runs", text: runs.join("   ·   ") });
+}
+
+/* ---------- sending decisions ---------- */
+function setMessage(text, error) { message = { text: text, error: !!error }; }
+
+/* The snapshot lists every item shown. Only explicit choices are decisions;
+   everything else is written as "undecided". Suggestions are never written. */
+function buildSnapshot() {
+  var sent = stamp(new Date());
+  var rows = [["sent", "showing_data_from", "item", "job", "kind", "decision", "version", "note"]];
+  allItems().forEach(function (it) {
+    if (!actionable(it)) return;
+    var c = choices[keyOf(it)];
+    rows.push([sent, data.updated || "", it.item, it.job || "", it.kind,
+      c ? c.decision : "undecided", String(it.version), c ? (c.note || "") : ""]);
+  });
+  return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\n") + "\n";
+}
+function csvCell(v) {
+  v = String(v === undefined || v === null ? "" : v);
+  return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+}
+function stamp(d) {
+  function p(n) { return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+function send() {
+  var pending = allItems().filter(function (it) {
+    var c = choices[keyOf(it)]; return actionable(it) && c && !c.sent;
+  });
+  if (!pending.length) {
+    setMessage("Choose an action on at least one item first.", true); render(); return;
+  }
+  var snapshot = buildSnapshot();
+  writeSnapshot(snapshot).then(function (how) {
+    pending.forEach(function (it) { choices[keyOf(it)].sent = true; choices[keyOf(it)].how = how; });
+    saveChoices();
+    var left = (data.needsYou || []).filter(function (it) { return actionable(it) && !choices[keyOf(it)]; }).length;
+    var n = pending.length;
+    var said = "Sent " + n + (n === 1 ? " choice. " : " choices. ") + left + " left undecided, still waiting.";
+    if (how === "copied") said = n + (n === 1 ? " choice" : " choices") + " copied. Paste into the chat to send. " + left + " left undecided.";
+    if (how === "shown") said = "Copy the text below into the chat to send. " + left + " left undecided.";
+    setMessage(said, false); render();
+  }).catch(function (err) {
+    setMessage(err && err.userMessage ? err.userMessage : "Could not send. Nothing was changed.", true); render();
+  });
+}
+
+/* Write decisions.csv into the workspace folder if the browser allows it.
+   Otherwise put the same snapshot on the clipboard, or show it to copy. */
+function writeSnapshot(text) {
+  copyText = "";
+  if (window.showDirectoryPicker) {
+    return getFolder().then(function (dir) {
+      return dir.getFileHandle(SETTINGS.decisionsFile, { create: true });
+    }).then(function (file) { return file.createWritable(); })
+      .then(function (w) { return w.write(text).then(function () { return w.close(); }); })
+      .then(function () { return "written"; })
+      .catch(function (err) {
+        if (err && err.name === "AbortError") { var e = new Error("cancelled"); e.userMessage = "No folder chosen, so nothing was sent."; throw e; }
+        if (err && err.userMessage) throw err;
+        return fallbackCopy(text);
+      });
+  }
+  return fallbackCopy(text);
+}
+function getFolder() {
+  if (dirHandle) return Promise.resolve(dirHandle);
+  return window.showDirectoryPicker({ mode: "readwrite" }).then(function (dir) {
+    return dir.getFileHandle(SETTINGS.dataFile).then(function () { dirHandle = dir; return dir; }, function () {
+      var e = new Error("wrong folder");
+      e.userMessage = "That folder has no " + SETTINGS.dataFile + " in it. Choose the folder this page is in.";
+      throw e;
+    });
+  });
+}
+function fallbackCopy(text) {
+  var body = "Process my dashboard decisions:\n\n" + text;
+  copyText = body;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(body).then(function () { return "copied"; }, function () { return "shown"; });
+  }
+  return Promise.resolve("shown");
+}
+
+/* ---------- start ---------- */
+loadData();
+setInterval(function () { if (!document.hidden) loadData(); }, Math.max(15, SETTINGS.refreshSeconds) * 1000);
+document.addEventListener("visibilitychange", function () { if (!document.hidden) loadData(); });
+</script>
+</body>
+</html>

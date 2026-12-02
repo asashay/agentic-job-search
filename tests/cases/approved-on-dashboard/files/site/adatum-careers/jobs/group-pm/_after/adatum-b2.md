@@ -1,0 +1,1 @@
+The button greys out for a few seconds. Then a red bar appears at the top of the page: "Something went wrong on our side (error 502). Please try again." The form is still on the page with everything filled in, and the Submit button is active again.

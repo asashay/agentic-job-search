@@ -21,17 +21,15 @@ You'll need an AI assistant from any lab, with two things:
 
 ## Quick start
 
-1. Download this repository to your computer.
-2. Open the downloaded folder in your assistant's desktop app.
-3. Run the setup command:
+1. Download the repository:
 
-| Assistant | Type |
-|---|---|
-| Claude | `/setup-job-search` |
-| ChatGPT | `$setup-job-search` |
-| Kimi | `/skill:setup-job-search` |
+   ```bash
+   git clone https://github.com/asashay/agentic-job-search.git
+   ```
 
-In any other assistant, say "help me with my job search".
+   Or use **Code → Download ZIP** on GitHub.
+2. Open the `agentic-job-search` folder in your assistant's desktop app.
+3. Run `/setup-job-search` in Claude, `$setup-job-search` in ChatGPT or `/skill:setup-job-search` in Kimi. In any other assistant, say "help me with my job search".
 
 The assistant takes it from there: it checks the desktop app and browser extension, creates the folder for your data, builds your profile and goal with you, and offers to schedule the daily runs.
 

@@ -1,4 +1,4 @@
-# Job Search Skills — Blueprint
+# Agentic Job Search — Blueprint
 
 A set of plain-text skills that turn an AI assistant (Claude, ChatGPT, Gemini, or any other that has a desktop app and a browser extension) into a job search assistant. It **finds** leads, **shortlists** the ones that match, **prepares and submits** applications, and **monitors** the replies, with the person confirming each thing that goes out under their name.
 
@@ -454,7 +454,7 @@ Every `SKILL.md` has the same sections:
 ## Repository layout
 
 ```
-job-search-skills/
+agentic-job-search/
 ├── README.md              quick start
 ├── BLUEPRINT.md           this file
 ├── STATE-MACHINE.md       the four layers, stages, steps, confirmations

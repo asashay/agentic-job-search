@@ -1,6 +1,6 @@
 # For the assistant
 
-This folder holds a set of job search skills. When the person asks for anything to do with finding a job, applying, tracking applications, interviews, or "my job search", start here.
+This folder holds Agentic Job Search, a set of job search skills. When the person asks for anything to do with finding a job, applying, tracking applications, interviews, or "my job search", start here.
 
 1. Read `skills/job-search-guide/SKILL.md` and follow it. It is the entry point for every conversation: it checks what is needed, finds the person's workspace, and points to the right skill.
 2. Each skill is a folder under `skills/` with a `SKILL.md`. Read a skill's file when the guide, or the person's request, calls for it.

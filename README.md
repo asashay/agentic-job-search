@@ -21,13 +21,19 @@ You'll need an AI assistant from any lab, with two things:
 
 ## Quick start
 
-There is no command to run and nothing to install. You start by talking to your assistant.
-
 1. Download this repository to your computer.
-2. Open the folder in your assistant's desktop app.
-3. Say "help me with my job search".
+2. Open the downloaded folder in your assistant's desktop app.
+3. Run the setup command:
 
-The assistant takes it from there: it checks the desktop app and browser extension, builds your profile and goal with you, and offers to schedule the daily runs.
+| Assistant | Type |
+|---|---|
+| Claude | `/setup-job-search` |
+| ChatGPT | `$setup-job-search` |
+| Kimi | `/skill:setup-job-search` |
+
+In any other assistant, say "help me with my job search".
+
+The assistant takes it from there: it checks the desktop app and browser extension, creates the folder for your data, builds your profile and goal with you, and offers to schedule the daily runs.
 
 ## Where you stand
 

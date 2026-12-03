@@ -53,8 +53,6 @@ Each stage is run by a few skills. The assistant stops at the end of every stage
 | 3 · Follow up | [`job-review`](skills/job-review/SKILL.md) | Looks back over the week: what has stalled, what is working, and up to three suggestions. |
 | 4 · Interview | [`job-interview-prep`](skills/job-interview-prep/SKILL.md) | Writes a one-page brief for each interview round. |
 
-The design is written up in [BLUEPRINT.md](BLUEPRINT.md), [STATE-MACHINE.md](STATE-MACHINE.md) and [USE-CASES.md](USE-CASES.md). What has and has not been tested is in [STATUS.md](STATUS.md).
-
 ## What a normal day looks like
 
 1. In the morning the assistant searches your job sites, shortlists what matches, and drafts the applications you already said yes to.
@@ -79,3 +77,17 @@ Below the decisions, the page also shows the funnel from postings read to offers
 ![The lower part of the dashboard with sample data: a funnel chart from shortlisted to offer with totals and the last 7 days, the number of applications in progress, and when the assistant last ran.](assets/dashboard-stats.png)
 
 [Try the dashboard with sample data](https://asashay.github.io/agentic-job-search/workspace-template/dashboard.html).
+
+## How it's built
+
+Skills never call each other. They all read and write one folder of plain files, so each works alone and you can add or change one without touching the rest.
+
+- [BLUEPRINT.md](BLUEPRINT.md): the skills, the design principles and how the pieces fit
+- [STATE-MACHINE.md](STATE-MACHINE.md): every state a search and a job can be in, and the four points that need your yes
+- [USE-CASES.md](USE-CASES.md): the situations the first version handles
+- [WORKSPACE.md](workspace-template/WORKSPACE.md): the file formats and rules every skill follows
+- [STATUS.md](STATUS.md): what has and has not been tested
+
+## License
+
+[MIT](LICENSE)

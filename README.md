@@ -33,20 +33,27 @@ You'll need an AI assistant from any lab, with two things:
 
 The assistant takes it from there: it checks the desktop app and browser extension, creates the folder for your data, builds your profile and goal with you, and offers to schedule the daily runs.
 
-## Where you stand
+## Under the hood
 
-Nothing goes out under your name without your yes, given after you have seen the exact content. A scheduled run never submits an application or sends a message.
+Each stage is run by a few skills. The assistant stops at the end of every stage and waits for you: nothing goes out under your name without your yes, and a scheduled run never submits an application or sends a message.
 
-| Your part | When | Why it stays with you |
+![Under the hood: the skills behind each stage, and the point in each where you decide.](assets/under-the-hood.svg)
+
+| Stage | Skill | What it does |
 |---|---|---|
-| **Say who you are and what you want** | Once, at the start | The assistant builds your profile from your LinkedIn, your CV or a conversation, and uses only those facts. It never invents experience. |
-| **Pick the matches** | When new matches are shortlisted | You see each match with the gaps that were found. Applying is your choice. |
-| **Approve each application** | Before every submit | The form is filled in first. Submit is pressed only after your yes, with the form in front of you. |
-| **Approve each message** | Before every send | Replies and follow-ups are drafted for you. You approve the exact text. |
-| **Do the interviews** | Each round | The assistant prepares you. It does not speak for you. |
-| **Decide on the offer** | At the end | Accept, decline or withdraw is yours alone. |
+| Setup | [`job-search-guide`](skills/job-search-guide/SKILL.md) | Entry point for every session. Checks the desktop app and browser extension, runs setup, then tells you what changed and what is waiting. |
+| Setup | [`job-profile`](skills/job-profile/SKILL.md) | Builds your profile from your LinkedIn, your CV or a conversation, and writes up what you are looking for. |
+| Setup | [`job-sources`](skills/job-sources/SKILL.md) | Turns your goal into a search plan: which job sites, and which searches on each. |
+| Setup | [`job-channels`](skills/job-channels/SKILL.md) | Connects your mail so replies can be read. |
+| 1 · Find | [`job-discover`](skills/job-discover/SKILL.md) | Runs the searches, reads each new posting once, scores it against your goal and shortlists the matches. |
+| 1 · Find | [`job-inbox`](skills/job-inbox/SKILL.md) | Walks you through everything waiting for your decision. |
+| 2 · Apply | [`job-prepare-application`](skills/job-prepare-application/SKILL.md) | Drafts the resume, cover letter and form answers, using only facts from your profile. |
+| 2 · Apply | [`job-apply`](skills/job-apply/SKILL.md) | Fills in the application form, shows you what will be sent, and submits it after your yes. |
+| 3 · Follow up | [`job-track`](skills/job-track/SKILL.md) | Reads your mail for replies, keeps the tracker up to date, records interviews and drafts your answers. |
+| 3 · Follow up | [`job-review`](skills/job-review/SKILL.md) | Looks back over the week: what has stalled, what is working, and up to three suggestions. |
+| 4 · Interview | [`job-interview-prep`](skills/job-interview-prep/SKILL.md) | Writes a one-page brief for each interview round. |
 
-Two smaller things also come to you. You sign in, create accounts and pass verification checks yourself. And when a form asks something your profile cannot answer, the assistant asks you instead of guessing.
+The design is written up in [BLUEPRINT.md](BLUEPRINT.md), [STATE-MACHINE.md](STATE-MACHINE.md) and [USE-CASES.md](USE-CASES.md). What has and has not been tested is in [STATUS.md](STATUS.md).
 
 ## What a normal day looks like
 
@@ -54,30 +61,21 @@ Two smaller things also come to you. You sign in, create accounts and pass verif
 2. During the day it checks your mail for replies and drafts answers.
 3. You open the dashboard, or say "what's new?" in a chat, and answer what is waiting: usually a handful of yes or no decisions.
 
-To see the dashboard with sample data, open [workspace-template/dashboard.html](workspace-template/dashboard.html) in a browser.
+## The dashboard
 
-## How far along this is
+One page shows everything that is waiting for you, with a button for each decision.
 
-| | |
-|---|---|
-| **Built** | All eleven skills, four scheduled routines, the workspace template and the dashboard |
-| **Tested** | A made-up search, run twice from the first hello to an accepted offer, on Claude Opus 5.5 and Claude Sonnet 5.5. Every stage behaved as intended. |
-| **Not tested yet** | Real job sites, a real mailbox, a real application, and any other vendor's assistant |
+![The dashboard with sample data: one match to confirm, a question, an application ready to submit, a reply to approve and an upcoming interview, each with its buttons, and a Send to assistant button below.](assets/dashboard.png)
 
-The full test record is in [STATUS.md](STATUS.md).
+- **Open it:** run `/job-search-dashboard` in Claude, `$job-search-dashboard` in ChatGPT or `/skill:job-search-dashboard` in Kimi, and it opens in your browser. You can also double-click `dashboard.html` in your data folder.
+- **Keep it handy:** bookmark the page or pin the tab, and it is one click away from then on.
+- **It stays current:** the assistant rewrites the page's data after every run.
+- **Decide:** click a row to see the details, pick a button, then press **Send to assistant**. The assistant carries out your choices at its next run or conversation.
+- **Submitting still happens with you:** an application you approve here is filled in and submitted in a conversation, with the form in front of you.
+- **It is yours:** the page is a plain HTML file in your folder, and you can change it.
 
-## Under the hood
+Below the decisions, the page also shows the funnel from postings read to offers, and the applications in progress.
 
-| Stage | Skills |
-|---|---|
-| Setup | [`job-search-guide`](skills/job-search-guide/SKILL.md), [`job-profile`](skills/job-profile/SKILL.md), [`job-sources`](skills/job-sources/SKILL.md), [`job-channels`](skills/job-channels/SKILL.md) |
-| 1 · Find leads | [`job-discover`](skills/job-discover/SKILL.md), [`job-inbox`](skills/job-inbox/SKILL.md) |
-| 2 · Apply | [`job-prepare-application`](skills/job-prepare-application/SKILL.md), [`job-apply`](skills/job-apply/SKILL.md) |
-| 3 · Follow up | [`job-track`](skills/job-track/SKILL.md), [`job-review`](skills/job-review/SKILL.md) |
-| 4 · Interview and decide | [`job-interview-prep`](skills/job-interview-prep/SKILL.md) |
+![The lower part of the dashboard with sample data: a funnel chart from shortlisted to offer with totals and the last 7 days, the number of applications in progress, and when the assistant last ran.](assets/dashboard-stats.png)
 
-The design is written up in three documents:
-
-- [BLUEPRINT.md](BLUEPRINT.md): the skills and how they fit together
-- [STATE-MACHINE.md](STATE-MACHINE.md): every state a search and a job can be in, and who owns each step
-- [USE-CASES.md](USE-CASES.md): what the first version handles
+[Try the dashboard with sample data](https://asashay.github.io/agentic-job-search/workspace-template/dashboard.html).

@@ -1,6 +1,6 @@
 # Status
 
-Built, and tested against made-up data only. Done: the workspace template, the dashboard page, and eleven skills.
+Built, and tested against made-up data only. Done: the workspace template, the dashboard page, eleven skills and four scheduled routines.
 
 ## What has been tested
 

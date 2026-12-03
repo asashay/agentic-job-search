@@ -74,6 +74,7 @@ body {
 main { max-width: var(--width); margin: 0 auto; }
 h1 { font-size: 22px; font-weight: 600; margin: 0; }
 h2 { font-size: 13px; font-weight: 400; color: var(--text-2); margin: 0 0 8px; }
+h2.lead { font-size: 22px; font-weight: 600; color: var(--text); margin: 0 0 14px; letter-spacing: -0.01em; }
 h3 { font-size: 14px; font-weight: 600; margin: 18px 0 6px; }
 h3 .n, .col h3 .n { color: var(--text-2); font-weight: 400; margin-left: 4px; }
 section { margin-top: 32px; }
@@ -323,7 +324,7 @@ function when(iso) {
 
 function renderNeedsYou() {
   var items = data.needsYou || [];
-  var sec = el("section", {}, el("h2", { text: "Needs you" }));
+  var sec = el("section", {}, el("h2", { class: "lead", text: "Needs you" }));
   if (!items.length) sec.appendChild(el("p", { text: "Nothing is waiting for you." }));
   GROUPS.forEach(function (group) {
     var mine = items.filter(function (it) { return it.kind === group.kind; });

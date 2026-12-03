@@ -79,31 +79,6 @@ window.DASHBOARD_DATA = {
       "links": [["Saved posting", "jobs/acme-senior-pm-payments/posting.md"]]
     },
     {
-      "kind": "match", "item": "i-0413", "version": 1, "job": "globex-product-lead",
-      "company": "Globex", "title": "Product lead",
-      "summary": "Possible match · pay 8% under your floor", "suggested": null,
-      "details": [
-        ["Why it matches", "Product lead at a B2B software company, remote in the EU."],
-        ["Gaps", "Pay €87k is 8% under your floor. Equity is offered, which is on your \"still possible\" list."],
-        ["Posted", "5 days ago"],
-        ["Found on", "StepStone"],
-        ["Apply", "On the job site"]
-      ],
-      "links": [["Saved posting", "jobs/globex-product-lead/posting.md"]]
-    },
-    {
-      "kind": "match", "item": "i-0414", "version": 1, "job": "initech-head-of-product",
-      "company": "Initech", "title": "Head of product",
-      "summary": "A stretch · director-level title", "suggested": null,
-      "details": [
-        ["Why it matches", "Fintech, Berlin, pay above your floor."],
-        ["Gaps", "Director-level title, and asks for 3 years of people management. Both are on your \"a stretch\" list."],
-        ["Posted", "1 day ago"],
-        ["Found on", "Initech careers page"]
-      ],
-      "links": [["Saved posting", "jobs/initech-head-of-product/posting.md"]]
-    },
-    {
       "kind": "input", "item": "i-0431", "version": 1, "job": "contoso-senior-pm-platform",
       "company": "Contoso", "title": "Senior PM, platform",
       "summary": "The form asks something your profile does not answer", "suggested": null,
@@ -133,22 +108,6 @@ window.DASHBOARD_DATA = {
       ]
     },
     {
-      "kind": "application", "item": "i-0401", "version": 1, "job": "adatum-senior-pm-data",
-      "company": "Adatum", "title": "Senior PM, data",
-      "summary": "Resume, 4 answers · version 1", "suggested": "approve",
-      "details": [
-        ["Resume", "Tailored: data platform work moved first. Nothing added."],
-        ["Cover letter", "Not asked for."],
-        ["Notice period", "2 months"],
-        ["Salary expectation", "€98k"],
-        ["Work authorisation", "EU citizen"]
-      ],
-      "links": [
-        ["Resume", "jobs/adatum-senior-pm-data/resume.md"],
-        ["All answers", "jobs/adatum-senior-pm-data/answers.md"]
-      ]
-    },
-    {
       "kind": "reply", "item": "i-0420", "version": 2, "job": "wingtip-group-pm",
       "company": "Wingtip", "title": "Group PM",
       "summary": "Draft: \"Thursday at 10:00 works for me…\" · version 2", "suggested": "approve",
@@ -175,34 +134,6 @@ window.DASHBOARD_DATA = {
         ["Taken from", "Email from recruiting at Litware, Tue 1 Dec 09:12, and its calendar invitation"]
       ],
       "links": []
-    },
-    {
-      "kind": "interview", "item": "wingtip-group-pm/v-0001", "version": 1, "job": "wingtip-group-pm",
-      "company": "Wingtip", "title": "Group PM",
-      "summary": "Round 2 · not fixed yet · they offered Thu 10:00 or Fri 14:00", "suggested": null,
-      "brief": null,
-      "details": [
-        ["When", "Not fixed. They offered Thursday 3 December at 10:00 or Friday 4 December at 14:00."],
-        ["Format", "Not stated"],
-        ["With", "Not stated"],
-        ["Next step", "Your reply accepting Thursday is drafted and waiting under \"Needs you\"."],
-        ["Taken from", "Email from the hiring manager at Wingtip, Tue 1 Dec 14:10"]
-      ],
-      "links": []
-    },
-    {
-      "kind": "interview", "item": "fourth-coffee-product-lead/v-0001", "version": 2, "job": "fourth-coffee-product-lead",
-      "company": "Fourth Coffee", "title": "Product lead",
-      "summary": "Round 1 · held Mon 30 Nov · awaiting their answer", "suggested": null,
-      "brief": { "status": "ready", "link": "jobs/fourth-coffee-product-lead/interview-prep.md" },
-      "details": [
-        ["When", "Monday 30 November, 15:00 to 15:30. Held."],
-        ["Format", "Phone call"],
-        ["With", "Priya Nair, Talent Partner"],
-        ["They said", "They will come back with next steps by the end of the week."],
-        ["Taken from", "Email from Fourth Coffee, Thu 26 Nov 11:40"]
-      ],
-      "links": [["Interview brief", "jobs/fourth-coffee-product-lead/interview-prep.md"]]
     }
   ],
   "drafting": [

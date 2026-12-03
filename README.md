@@ -33,6 +33,14 @@ You'll need an AI assistant from any lab, with two things:
 
 The assistant takes it from there: it checks the desktop app and browser extension, creates the folder for your data, builds your profile and goal with you, and offers to schedule the daily runs.
 
+### Or install it as a Claude plugin
+
+This puts the skills in every Claude session, not only ones opened in the downloaded folder. It is newer and less tested than the steps above.
+
+1. In Claude Code, run `/plugin marketplace add asashay/agentic-job-search`, then `/plugin install job-search@agentic-job-search`. In the Claude app, use **Customize → Plugins → Add → Add marketplace** and enter `asashay/agentic-job-search`.
+2. Run `/job-search:setup`. It asks where on your computer to keep your job search folder.
+3. Open that folder whenever you work on your search. `/job-search:dashboard` opens your dashboard.
+
 ## Under the hood
 
 Each stage is run by a few skills. The assistant stops at the end of every stage and waits for you: nothing goes out under your name without your yes, and a scheduled run never submits an application or sends a message.

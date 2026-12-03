@@ -1,0 +1,11 @@
+{
+  "name": "job-search",
+  "displayName": "Agentic Job Search",
+  "version": "0.1.0",
+  "description": "Runs your job search: finds leads, drafts applications, tracks replies and prepares you for interviews. You approve everything that goes out.",
+  "author": { "name": "Alex Oliynyk" },
+  "homepage": "https://github.com/asashay/agentic-job-search",
+  "repository": "https://github.com/asashay/agentic-job-search",
+  "license": "MIT",
+  "keywords": ["job-search", "career", "applications"]
+}

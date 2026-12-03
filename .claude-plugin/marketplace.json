@@ -1,0 +1,11 @@
+{
+  "name": "agentic-job-search",
+  "owner": { "name": "Alex Oliynyk" },
+  "plugins": [
+    {
+      "name": "job-search",
+      "source": "./",
+      "description": "Runs your job search: finds leads, drafts applications, tracks replies and prepares you for interviews."
+    }
+  ]
+}

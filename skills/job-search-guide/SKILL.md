@@ -39,11 +39,9 @@ Look in this order:
 1. A file called `workspace-location.txt` in the skills folder. It holds the full path of the workspace.
 2. A folder called `workspace` in the skills folder, containing `WORKSPACE.md`.
 
-**If the skills are installed as a plugin**, the skills folder is inside the app's own storage and is replaced on every update. It is not a folder the person owns, so nothing of theirs is kept there: no `workspace`, and no `workspace-location.txt`. Skip both steps above and look for a `WORKSPACE.md` in the folders this session has open, at the top level or one folder down. You can tell this case because the person did not open the skills folder themselves, or you cannot write to it.
-
 If you find one, read its `WORKSPACE.md` now. It defines every file and the rules for every skill, and the rest of this skill assumes you have read it.
 
-If you find none, **ask whether they have used this before** before treating them as new. Someone returning on a new computer has a workspace somewhere. Creating a second one would start a second tracker, and the whole point of the tracker is that nothing is applied to twice. If they have one, ask where it is, check it has a `WORKSPACE.md`, and write its path into `workspace-location.txt`. When the skills are installed as a plugin, do not write that file: ask them to open the workspace folder in this session, and in later ones, so that it is found again.
+If you find none, **ask whether they have used this before** before treating them as new. Someone returning on a new computer has a workspace somewhere. Creating a second one would start a second tracker, and the whole point of the tracker is that nothing is applied to twice. If they have one, ask where it is, check it has a `WORKSPACE.md`, and write its path into `workspace-location.txt`.
 
 ## 3. Work out which of three states the person is in
 

@@ -3,6 +3,7 @@
 Drafts the application for every job the person has confirmed, so that it is ready for them to check. Nothing is filled in on any site and nothing is submitted.
 
 - **Suggested schedule:** weekdays, half an hour after `find-leads`.
+- **Suggested model:** the strongest tier. `MODELS.md` in the skills folder gives the model for each assistant.
 - **Runs:** on the person's own computer, as a scheduled task in the assistant's desktop app. It runs only while the app is open and the computer is awake.
 - **Set up by:** `job-search-guide`, in onboarding step 7, after the person agrees to the schedule.
 

@@ -3,6 +3,7 @@
 Reads the person's channels for new messages about their applications, records them, keeps the tracker in step, and drafts replies for the person to approve. Nothing is sent.
 
 - **Suggested schedule:** hourly from 08:00 to 19:00 on weekdays. Each channel's own `check` line decides whether it is read in a given run, so a channel set to twice a day is read twice a day however often the routine runs.
+- **Suggested model:** the fast tier. `MODELS.md` in the skills folder gives the model for each assistant.
 - **Runs:** on the person's own computer, as a scheduled task in the assistant's desktop app. It runs only while the app is open and the computer is awake. A channel read through a mail connector needs nothing else; a channel read in the browser also needs the browser open and signed in.
 - **Set up by:** `job-search-guide`, in onboarding step 7, after the person agrees to the schedule, and only if a channel was set up in step 6; or by `job-channels`, when the first channel is added after onboarding.
 

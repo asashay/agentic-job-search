@@ -86,6 +86,7 @@ Skills never call each other. They all read and write one folder of plain files,
 - [STATE-MACHINE.md](STATE-MACHINE.md): every state a search and a job can be in, and the four points that need your yes
 - [USE-CASES.md](USE-CASES.md): the situations the first version handles
 - [WORKSPACE.md](workspace-template/WORKSPACE.md): the file formats and rules every skill follows
+- [MODELS.md](MODELS.md): which model suits each skill, with small fast models for most of the work
 - [STATUS.md](STATUS.md): what has and has not been tested
 
 ## License

@@ -3,6 +3,7 @@
 Looks back over the week from the workspace's own files: what moved, what has stalled, where the matches come from, whether the other routines ran, and up to three suggestions. Nothing is changed, nothing is sent, and no website or mailbox is opened.
 
 - **Suggested schedule:** once a week, on Friday afternoon or before the first lead run on Monday.
+- **Suggested model:** the fast tier. `MODELS.md` in the skills folder gives the model for each assistant.
 - **Runs:** on the person's own computer, as a scheduled task in the assistant's desktop app. It runs only while the app is open and the computer is awake. It needs no browser.
 - **Set up by:** `job-search-guide`, once there is something to review: a week of runs in `routine-log.md`, or a first application sent. It is offered once, not scheduled unasked.
 

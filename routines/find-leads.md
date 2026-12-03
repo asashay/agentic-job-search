@@ -3,6 +3,7 @@
 Finds new postings and shortlists the ones that match. Nothing is applied to and nothing is sent.
 
 - **Suggested schedule:** weekday mornings.
+- **Suggested model:** the fast tier. `MODELS.md` in the skills folder gives the model for each assistant.
 - **Runs:** on the person's own computer, as a scheduled task in the assistant's desktop app. It runs only while the app is open and the computer is awake. Sources behind a sign-in also need the browser open and signed in.
 - **Set up by:** `job-search-guide`, in onboarding step 7, after the person agrees to the schedule.
 

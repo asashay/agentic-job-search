@@ -97,6 +97,8 @@ Do these before anything the person asked for, because each can change what "whe
 
 When a request does not fit a row, look up the job it concerns in `tracker.csv`, read its stage and step, and act from the owner of that step as `WORKSPACE.md` describes.
 
+Each skill has a model tier in `MODELS.md`, in the skills folder: fast for work that follows written rules, stronger for judgement and writing. Read it once per session and apply it as its section "For the assistant" describes. Every question and every confirmation stays in this conversation, whichever model does the work.
+
 ## Finishing the search
 
 A search ends when the person says so, usually after accepting an offer. Nothing here happens on your own reading of the situation: ask, and carry out what they answer. What steps 1 to 3 ask may go in one message, as long as each point gets its own answer.

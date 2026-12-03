@@ -59,6 +59,7 @@ A routine is a scheduled run that does the work while they are away. Propose a s
    - They run only while the app is open and the computer is awake. A missed run is caught up when the app next starts or the computer wakes.
    - A source or channel behind a sign-in also needs the browser open and signed in.
 3. On a yes, create each one with the app's own scheduling. The prompt for each is in the skills folder under `routines/`, for example `routines/find-leads.md`. A run starts with no memory, so fill in the prompt's two placeholders with full paths before saving it: the skills folder and the workspace folder. If `routines/` has no prompt for a routine, that routine is not available yet: say so, set up the ones that are, and tell the person which is missing. The step is `done` once every routine they agreed to that exists is scheduled. Write what was scheduled on the step's line in `setup.md`, as in `7. routines: done 2026-12-01 (find-leads: weekdays 08:00; prepare-drafts: weekdays 08:30)`; later sessions use it to notice a run that did not happen.
+   Each routine's file names a suggested model tier, explained in `MODELS.md`. If this app's scheduling lets you choose a model, choose the one for that tier. If it does not, tell the person which model to pick for each routine.
 4. If they would rather not, mark the step `skipped`. They can ask for a run whenever they like.
 
 ## Finishing

@@ -17,3 +17,4 @@ Built, and tested against made-up data only. Done: the workspace template, the d
 - No form has been filled in or submitted on a real site.
 - The recipes for Gmail and LinkedIn messages have not been checked against the live services. No real mailbox has been read and no real message sent.
 - It has not been run on another vendor's assistant.
+- The model plan in `MODELS.md` has not been tested. Nothing has been run on a fast-tier model such as Claude Haiku.

@@ -51,7 +51,7 @@ Look for these, and suggest only where the counts are large enough to mean somet
 | Five or more lead runs in a row found no new posting, while jobs are still live | Add a search term, widen a place, or add a source | `job-sources` |
 | A source could not be read in several runs | Fix or remove it | `job-sources` |
 | Three or more skips share a reason, such as pay or place | Put that into the goal or the search, so those are not shortlisted | `job-profile`, `job-sources` |
-| Most `unlikely` matches are skipped | Stop shortlisting `unlikely` | `job-profile` |
+| Most `possible` matches are skipped | Tighten the `still possible if` line | `job-profile` |
 | Matches wait longer each week, or ten or more are open | Go through them together, or shortlist fewer | `job-inbox`, `job-profile` |
 | Ten or more applications are older than two weeks with no answer from a person | Look at one sent application against its posting together; consider where the strong matches are | The person, then `job-profile` or `job-sources` |
 | Applications are out and no channel is set up | Set up reading replies | `job-channels` |
@@ -126,7 +126,7 @@ Replies are read from personal-mail, hourly.
    - owned by: job-profile
 
 ## Notes
-- Tailspin Analytics: the tracker says `possible`, its evaluation says `unlikely`. The figures above use the evaluation's.
+- Tailspin Analytics: the tracker says `strong`, its evaluation says `possible`. The figures above use the evaluation's.
 ```
 
 - The header's `period` is what the next review starts from.

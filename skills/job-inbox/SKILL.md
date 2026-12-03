@@ -123,14 +123,14 @@ Most pressing first. Leave out any group with nothing in it.
 2. **Replies** waiting to be sent, soonest deadline first
 3. **Applications** ready to submit, soonest closing date first
 4. **Questions about an application** (`input`)
-5. **Matches**, strong first, then possible, then unlikely
+5. **Matches**, strong first, then possible
 6. **Problems** and **questions**
 
 When there is more than one kind, say how many there are of each before starting, and let them pick where to begin. They may have time for only one thing.
 
 ### Matches
 
-Show them grouped by level. For each: company, role, place, and two or three lines taken from `jobs/<id>/evaluation.md`: why it matches and, for possible and unlikely ones, the gap that put it there. Mention the closing date when there is one, and anything under "Worth knowing". Offer the saved posting for anyone who wants the full text.
+Show them grouped by level. For each: company, role, place, and two or three lines taken from `jobs/<id>/evaluation.md`: why it matches and, for possible ones, the gap that put it there. Mention the closing date when there is one, and anything under "Worth knowing". Offer the saved posting for anyone who wants the full text.
 
 Keep it scannable. Seven matches should fit on one screen, not seven.
 
@@ -138,8 +138,8 @@ Keep it scannable. Seven matches should fit on one screen, not seven.
 - **When an answer covers several jobs, name them back** as you carry it out: "Preparing applications for Acme, Globex and Northwind." If it is not clear which jobs they meant, ask before doing anything.
 - **Anything they do not mention stays waiting.** Do not ask about each remaining one in turn unless they want to keep going.
 - **"Prepare" starts drafting, nothing more.** Say so the first time: nothing is submitted until they have seen and approved the application itself. Then offer to start the drafts now, with `../job-prepare-application/SKILL.md`. If they say not now, ask nothing more: the next drafting run prepares them and leaves an `input` item for whatever only they can answer.
-- **When a decision goes against the sorting**, such as a strong match skipped or a stretch chosen, carry it out first, then ask once, as a single question: "Done. What put you off Acme, and is that a rule for other jobs or just this one?" If their answer gives the reason and not whether it is a rule, ask that once more, briefly; if the reason is already on a line of their goal, say so instead of asking. A reason given after the skip was carried out is added to the tracker's `notes` and to the log line then. If it is a rule, record it under "What makes a match" as `../job-profile/SKILL.md` describes. If the reason is personal, or they would rather not say, leave it there; the skip stands either way. If the reason is about the company and not the job, and that company has other jobs waiting or is on their `target companies` line, say so in one line and ask whether to keep showing its jobs.
-- **A stretch is shown as honestly as a strong match.** Give the gap first. If a `question` item is attached to the job, or its "My judgement" section turns on something they could settle, raise that with it: their answer may move the job or settle a rule. A judgement with nothing to ask, such as a posting too thin to call strong, is only stated.
+- **When a decision goes against the sorting**, such as a strong match skipped, carry it out first, then ask once, as a single question: "Done. What put you off Acme, and is that a rule for other jobs or just this one?" If their answer gives the reason and not whether it is a rule, ask that once more, briefly; if the reason is already on a line of their goal, say so instead of asking. A reason given after the skip was carried out is added to the tracker's `notes` and to the log line then. If it is a rule, record it under "What makes a match" as `../job-profile/SKILL.md` describes. If the reason is personal, or they would rather not say, leave it there; the skip stands either way. If the reason is about the company and not the job, and that company has other jobs waiting or is on their `target companies` line, say so in one line and ask whether to keep showing its jobs.
+- **A possible match is shown as honestly as a strong one.** Give the gap first. If a `question` item is attached to the job, or its "My judgement" section turns on something they could settle, raise that with it: their answer may move the job or settle a rule. A judgement with nothing to ask, such as a posting too thin to call strong, is only stated.
 
 ### Applications and replies
 

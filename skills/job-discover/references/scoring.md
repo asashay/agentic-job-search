@@ -2,13 +2,13 @@
 
 A score says how well one posting fits one person, in their own terms. Its job is to let them check your sorting at a glance: a level, the reasons, and the gaps that put it there. A score they cannot check is not useful, however right it is.
 
-The four levels and the order in which to test for them are under "Match levels" in `WORKSPACE.md`. This file is how to apply that to a real posting.
+The three levels and the order in which to test for them are under "Match levels" in `WORKSPACE.md`. This file is how to apply that to a real posting.
 
 ## What to read
 
 - **The posting**, in full.
 - **`goal.md`**: both "Written up" and "In my words". The written-up lines are the rules; their own words tell you what they meant by them.
-- **"What makes a match"** in `goal.md`: the four lines that decide the level.
+- **"What makes a match"** in `goal.md`: the three lines that decide the level.
 - **`profile.md`**: experience, skills, languages and the standing answers. This is the only source for what the person has. Do not credit them with anything it does not say.
 
 ## The method
@@ -17,13 +17,13 @@ The four levels and the order in which to test for them are under "Match levels"
 
 A close variant is the same job under another name or at a neighbouring level: "Lead Product Manager" for someone seeking senior product roles. A different profession is not a variant, even at a company they would love.
 
-If one of their match lines names a title or a level, that line decides, not this step. "Director of Product" is not ruled out here for someone whose `a stretch if` line says "director-level title"; it is a stretch.
+If one of their match lines names a title or a level, that line decides, not this step. "Director of Product" is not ruled out here for someone whose `still possible if` line says "director-level title"; it is a possible match.
 
 **2. Does it hit the `never` line?** If so, the level is `none`, with the reason in their words: "crypto; you ruled that out".
 
 Read each word on that line the way they most plainly meant it. "Agencies" covers a role advertised by a recruitment agency for an unnamed client as well as a job at an agency. "Contract roles" covers fixed-term and freelance work.
 
-**When you cannot tell whether it applies, do not hide the job.** Is a company selling custody software to crypto funds "crypto"? If you are unsure, score it `unlikely`, say exactly what the doubt is, and ask: in the conversation if the person is there, otherwise with one `question` item on the job, such as "Blockforge sells software to crypto funds. Is that what you meant by ruling out crypto?" A hidden job is one they never get to disagree with. Their answer belongs in the goal, so the question is not asked twice.
+**When you cannot tell whether it applies, do not hide the job.** Is a company selling custody software to crypto funds "crypto"? If you are unsure, score it `possible`, say exactly what the doubt is, and ask: in the conversation if the person is there, otherwise with one `question` item on the job, such as "Blockforge sells software to crypto funds. Is that what you meant by ruling out crypto?" A hidden job is one they never get to disagree with. Their answer belongs in the goal, so the question is not asked twice.
 
 A named employer reached through a recruiter is not an agency role for that reason alone. If it is unclear who the recruiter works for, list it under "Not stated".
 
@@ -36,19 +36,19 @@ Two things keep this from over-reaching:
 
 **4. List the gaps, in both directions.**
 
-- *Where the job falls short of what they want:* the pay floor, anything on their `strong when` line that the posting shows is not the case, and anything their `still possible if` or `a stretch if` lines name.
+- *Where the job falls short of what they want:* the pay floor, anything on their `strong when` line that the posting shows is not the case, and anything their `still possible if` line names.
 - *Where they fall short of what the job asks:* go through what the posting states as requirements and check each against the profile. Years of experience, a tool or a language, a qualification, a level of seniority, people management.
 
-**5. Sort each gap by the line it is on.** A gap on `a stretch if` makes the job `unlikely`. Gaps that are all on `still possible if` make it `possible`. No gaps makes it `strong`, provided the posting says enough to tell.
+**5. Sort each gap by the line it is on.** Gaps that are all on `still possible if` make it `possible`. No gaps makes it `strong`, provided the posting says enough to tell.
 
-**6. A gap on none of their lines is your call.** Judge how much it matters for this role and say in the evaluation that this was your judgement, not their rule. A requirement the role turns on, which the profile does not show, is `unlikely`: owning an integrations platform with no platform or API work in the profile. One requirement among several is `possible`.
+**6. A gap on none of their lines is your call.** Judge how much it matters for this role and say in the evaluation that this was your judgement, not their rule. A requirement the role turns on, which the profile does not show, is `none`: owning an integrations platform with no platform or API work in the profile. One requirement among several is `possible`.
 
 **7. A doubt about a line other than `never` is also your call.** Is billing software "fintech"? Is a bank's business app "B2B software"? Take the reading they most plainly meant; when it is a real toss-up, take the one that shows the job at the higher level, because a job shown too high costs them a glance and one shown too low may never be opened. If the level depends on it, say so under "My judgement" and in the summary. No question item is needed; they can correct you when they look at the job.
 
 ## Judging what counts as a gap
 
 - **Not stated is not a gap.** A posting that gives no pay has not fallen under the pay floor. List what matters and is unknown under "Not stated", and do not count it against the job. Leave out things postings never say, such as a start date.
-- **The match lines win over `nice to have`.** If something appears on one of the four lines, treat it as that line says. Someone whose `still possible if` line reads "an industry other than fintech" has told you that a job outside fintech is possible, not strong, even if fintech is also listed as a preference. A preference that appears only under `nice to have` never lowers a level.
+- **The match lines win over `nice to have`.** If something appears on one of the three lines, treat it as that line says. Someone whose `still possible if` line reads "an industry other than fintech" has told you that a job outside fintech is possible, not strong, even if fintech is also listed as a preference. A preference that appears only under `nice to have` never lowers a level.
 - **Required and preferred are different.** "Must have", "required", "you have" are requirements. "Nice to have", "a plus", "ideally" are not, and missing one is not a gap. When a posting lists everything in one block, treat the first few items and anything repeated as required.
 - **Years are read loosely, but not ignored.** A posting asking for "5+ years" is met by four and a half. It is not met by two. Count the person's years from the dated roles in the profile; if the summary says something different, use the dates.
 - **Titles vary by company.** Judge seniority by what the posting describes, the scope and who the role reports to, as well as by the title. But when a title is on the `never` line, go by the title: hiding a job on your reading of its scope is the kind of doubt that should be asked about, not decided.
@@ -108,25 +108,24 @@ The inbox item and the dashboard row show one line. Lead with the level, then th
 | `possible` | `Possible match · pay 8% under your floor` |
 | `possible`, two gaps | `Possible match · hybrid 3 days; outside fintech` |
 | `possible`, thin | `Possible match · thin posting: employer and pay not stated` |
-| `unlikely` | `A stretch · fluent French required` |
 | your own judgement | `Possible match · asks for SQL, not in your profile (my judgement)` |
 | `strong`, resting on a reading | `Strong match · no gaps · counted billing software as fintech (my judgement)` |
-| a doubt about `never` | `A stretch · may be what you meant by "crypto"; see the question` |
+| a doubt about `never` | `Possible match · may be what you meant by "crypto"; see the question` |
 
 ## Worked examples
 
-Goal: Senior Product Manager or Group Product Manager at B2B software companies; Berlin or remote in the EU; remote or hybrid; floor €95,000. `still possible if`: pay up to 10% under the floor with equity. `a stretch if`: director-level title; fluent French required. `never`: agencies, crypto, contract roles.
+Goal: Senior Product Manager or Group Product Manager at B2B software companies; Berlin or remote in the EU; remote or hybrid; floor €95,000. `still possible if`: pay up to 10% under the floor with equity; director-level title. `never`: agencies, crypto, contract roles.
 
 | Posting | Level | Why |
 |---|---|---|
 | Senior PM, payments, Berlin, hybrid two days, €98,000 to €110,000 | `strong` | Nothing falls short |
 | Group PM, remote in the EU, pay not stated | `strong` | No gaps. Pay goes under "Not stated" and into the summary |
 | Senior PM, remote in the EU, €88,000 with equity | `possible` | One gap, pay 7% under the floor, on the "still possible" line |
-| Director of Product, Berlin, €130,000 | `unlikely` | Director-level title is on the "a stretch" line, whatever the pay |
+| Director of Product, Berlin, €130,000 | `possible` | One gap, the director-level title, on the "still possible" line |
 | Senior PM, Berlin, on site five days a week | `none` | Cannot meet the work mode, and no line of theirs says they would bend on it |
 | Group PM, Paris, hybrid three days | `none` | Paris is not a place they named, and there is no remote option |
 | Senior PM at a crypto exchange, Berlin, €120,000 | `none` | Crypto is on the "never" line |
-| Senior PM at a company selling software to crypto funds | `unlikely`, with a question | It is unclear whether this is what they meant. Not hidden; asked about |
+| Senior PM at a company selling software to crypto funds | `possible`, with a question | It is unclear whether this is what they meant. Not hidden; asked about |
 | "Senior Product Manager (m/f/d)" posted by a recruitment agency for an unnamed client | `none` | Advertised by an agency, which is on the "never" line |
 | Six-month contract, Group PM, remote | `none` | Contract roles are on the "never" line |
 | Product Designer, Berlin, at a target company | `none` | Not a role they are looking for |
@@ -134,4 +133,4 @@ Goal: Senior Product Manager or Group Product Manager at B2B software companies;
 
 ## When the person's lines are not answered
 
-A line written as `not answered`, or left empty, uses the default given under "Match levels" in `WORKSPACE.md`. When a default decided the level, say so under "My judgement" in one sentence, such as "You have not said what would be a stretch, so I used the general rule: a gap in something the posting calls required." It reminds them that the rule is theirs to set.
+A line written as `not answered`, or left empty, uses the default given under "Match levels" in `WORKSPACE.md`. When a default decided the level, say so under "My judgement" in one sentence, such as "You have not said what you could bend on, so I used the general rule: one or two gaps, none in something the posting calls required." It reminds them that the rule is theirs to set.

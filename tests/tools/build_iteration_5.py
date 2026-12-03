@@ -325,8 +325,8 @@ def pd(when, waiting=0, ready=0, answer=0, forms="", items=0):
     if not waiting:
         return (when, f"## {when} · prepare-drafts · nothing to do\n- confirmed jobs waiting: 0\n- inbox items added: 0\n- notes:\n")
     return (when, f"## {when} · prepare-drafts · complete\n- confirmed jobs waiting: {waiting}\n- drafted and ready: {ready}\n- waiting for your answer: {answer}\n- closed as expired: 0\n- left for the next run: 0\n- forms read: {forms}\n- inbox items added: {items}\n- notes:\n")
-LEADS = [fl("2026-12-02 08:04", 24, "1 (0 skipped from the list, 1 matched after opening)", 24, 23, "7 (3 strong, 2 possible, 2 unlikely)", 16, 7, "22 / 22 / 6", "2 / 1 / 1"),
-         fl("2026-12-03 08:04", 26, "24 (24 skipped from the list, 0 matched after opening)", 2, 2, "2 (2 strong, 0 possible, 0 unlikely)", 0, 2, "24 / 2 / 2", "2 / 0 / 0"),
+LEADS = [fl("2026-12-02 08:04", 24, "1 (0 skipped from the list, 1 matched after opening)", 24, 23, "7 (3 strong, 4 possible)", 16, 7, "22 / 22 / 6", "2 / 1 / 1"),
+         fl("2026-12-03 08:04", 26, "24 (24 skipped from the list, 0 matched after opening)", 2, 2, "2 (2 strong, 0 possible)", 0, 2, "24 / 2 / 2", "2 / 0 / 0"),
          fl("2026-12-04 08:04", 26, "26 (26 skipped from the list, 0 matched after opening)", 0, 0, "0", 0, 0, "24 / 0 / 0", "2 / 0 / 0")]
 DRAFT_RUNS = {
  "prepare-drafts-run": [pd("2026-12-02 08:30"), pd("2026-12-03 08:30", 2, 1, 1, "2 of 2", 2)],

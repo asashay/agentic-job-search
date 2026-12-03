@@ -15,7 +15,6 @@
 ## What makes a match
 - strong when:
 - still possible if:
-- a stretch if:
 - never:
 
 ## History

@@ -64,7 +64,7 @@ Setup skills (`job-profile`, `job-sources`, `job-channels`) write the files ever
 | Skill | What it does | Writes |
 |---|---|---|
 | `job-search-guide` | Entry point. Checks the two requirements first, every session. Then works out whether the person is new, mid-setup or onboarded, and what that allows. Runs onboarding step by step; once onboarded, briefs the person (what changed, what needs confirming, what is ready) and points to the right skill. | new workspace from the template, `setup.md` |
-| `job-profile` | Builds the single source of truth about the person from at least one of three inputs, in any mix: their LinkedIn profile (read through the extension), a CV, or a conversation. Covers history, achievements and skills, plus the standing answers application forms ask for. Then writes up the goal: what the person is looking for and where, in their own words and as roles, places, work mode and pay floor. Asks four short questions about what makes a match strong, possible, a stretch or never, and takes changes to those answers at any time. | `profile.md`, `goal.md` |
+| `job-profile` | Builds the single source of truth about the person from at least one of three inputs, in any mix: their LinkedIn profile (read through the extension), a CV, or a conversation. Covers history, achievements and skills, plus the standing answers application forms ask for. Then writes up the goal: what the person is looking for and where, in their own words and as roles, places, work mode and pay floor. Asks three short questions about what makes a match strong, possible or never, and takes changes to those answers at any time. | `profile.md`, `goal.md` |
 | `job-inbox` | Walks the person through everything waiting for a confirmation, applies each answer, and clears the item. Also carries out decisions made on the dashboard, at the start of every run and conversation. | tracker rows, `log.md` entries, a shorter `inbox.md`, a cleared `decisions.csv` |
 
 ### Find
@@ -105,7 +105,7 @@ workspace/
 ├── WORKSPACE.md        the contract: file layout, tracker columns, stages and steps, rules
 ├── setup.md            onboarding checklist: each setup step done, skipped or pending
 ├── profile.md          who the person is, what they want, their standing form answers
-├── goal.md             what the person is looking for and where, and what makes a match strong, possible or a stretch
+├── goal.md             what the person is looking for and where, and what makes a match strong or possible
 ├── search-plan.md      where and how to look: search terms, and each source with its searches
 ├── channels.md         where replies arrive and how to answer: one entry per channel
 ├── tracker.csv         one row per real candidate: every job shortlisted or brought by the person, kept for good
@@ -141,7 +141,7 @@ workspace/
 | `id` | folder name, e.g. `acme-senior-pm` |
 | `company`, `title`, `location`, `url`, `source` | the basics |
 | `stage`, `step` | where the job is |
-| `match` | `strong`, `possible`, `unlikely` or `none` |
+| `match` | `strong`, `possible` or `none` |
 | `apply_url`, `apply_method` | where and how to apply: on the job site itself, or on the employer's own page |
 | `found_on`, `applied_on`, `last_event_on` | ISO dates |
 | `closes_on` | the posting's closing date, if stated |

@@ -1,6 +1,6 @@
 ---
 name: job-profile
-description: Builds and updates the person's profile (who they are) and their goal (what they are looking for, where, and what makes a job a match). Use this whenever they share a CV or resume, give a LinkedIn profile link, describe their background, or say what kind of job they want; whenever they want to correct or add to that; and whenever they want to change how jobs are sorted, with phrases like "stop showing me hybrid roles", "I'd take less pay for the right company", "treat X as a stretch", or "I'm open to contract work now". It is also onboarding steps 3 and 4. Everything else in the job search reads what this skill writes, so use it for any change to who they are or what they want.
+description: Builds and updates the person's profile (who they are) and their goal (what they are looking for, where, and what makes a job a match). Use this whenever they share a CV or resume, give a LinkedIn profile link, describe their background, or say what kind of job they want; whenever they want to correct or add to that; and whenever they want to change how jobs are sorted, with phrases like "stop showing me hybrid roles", "I'd take less pay for the right company", or "I'm open to contract work now". It is also onboarding steps 3 and 4. Everything else in the job search reads what this skill writes, so use it for any change to who they are or what they want.
 ---
 
 # Job profile
@@ -78,7 +78,7 @@ The minimum is one kind of role and one place. "Remote" and "anywhere" count as 
 - **Place and way of working are treated as firm.** Say so once, when you read these back: a job in a place they did not name, or one that works in a way they did not list, is not shown at all. If they would bend on either, that goes on one of the match lines below, such as "hybrid up to three days a week" under what they could live with.
 - **"In my words" is theirs.** Use their sentences as they said them. It can be built from several things they said; do not paraphrase.
 
-### Four questions about what makes a match
+### Three questions about what makes a match
 
 These decide how every posting is sorted, so they are worth a minute. Ask them one at a time, in plain words, and take whatever they give.
 
@@ -86,10 +86,9 @@ These decide how every posting is sorted, so they are worth a minute. Ask them o
 |---|---|---|
 | "What would make a job an obvious yes for you?" | `strong when` | A job that fits all of it, with no gaps, is a strong match |
 | "What could you live without, or bend on?" | `still possible if` | A job whose only gaps are on this list is a possible match |
-| "What would be a stretch: you'd still want to see it, but doubt it fits?" | `a stretch if` | A job with a gap on this list is an unlikely match, still shown |
 | "What rules a job out, whatever else it offers?" | `never` | The job is not shown at all |
 
-**Gaps run in two directions, and people usually think of only one.** For the second and third questions, if their answer covers only one direction, ask once about the other:
+**Gaps run in two directions, and people usually think of only one.** For the second question, if their answer covers only one direction, ask once about the other:
 
 - **where a job falls short of what they want**: pay, place, work mode, industry, company size
 - **where they fall short of what a job asks**: years of experience, a missing skill or language, a step up in seniority
@@ -108,7 +107,7 @@ These decide how every posting is sorted, so they are worth a minute. Ask them o
 
 ### Show it, then save it
 
-Read the goal back: the basics, then the four lines. Mention the follow-up setting in one sentence, since it is in the file and they have not been asked about it: by default a follow-up message is suggested only once a real person at the employer has written, and they can change that to never or always.
+Read the goal back: the basics, then the three lines. Mention the follow-up setting in one sentence, since it is in the file and they have not been asked about it: by default a follow-up message is suggested only once a real person at the employer has written, and they can change that to never or always.
 
 When they confirm:
 
@@ -122,13 +121,13 @@ Either file can change at any time, in a sentence.
 1. **Work out what the change touches.** A change to one line can make another line wrong. "Stop showing me hybrid roles" affects `still possible if`, but also `work mode` if that says "remote or hybrid". Find every line that would now contradict the new one.
 2. **Restate it once, both ways:** a plain sentence saying what will be different, and the lines exactly as they will be written. Then ask for one yes that covers both.
 
-   > I'll take "hybrid up to three days a week" out of "still possible" and put it under "never". Hybrid jobs will then not be shown at all. If you'd still want to see a great one, "a stretch" fits better. The lines would read:
+   > I'll take "hybrid up to three days a week" out of "still possible" and put it under "never". Hybrid jobs will then not be shown at all. The lines would read:
    > - still possible if: pay up to 10% under the floor with equity; an industry other than fintech
    > - never: recruitment agencies; crypto; contract roles; hybrid
    >
    > Is that right?
 
-   Moving something to `never` hides jobs, so always say that. When it is moving there from `still possible if`, offer "a stretch" as the gentler option; when it is already a stretch, or new, there is nothing gentler to offer. Keep any qualifier they gave, such as "up to three days a week", unless they say it no longer applies; ask if it is unclear.
+   Moving something to `never` hides jobs, so always say that. Keep any qualifier they gave, such as "up to three days a week", unless they say it no longer applies; ask if it is unclear.
 
    **Say what it does to the jobs already waiting, before the yes.** If "What makes a match" is changing, read the tracker for jobs at `shortlisted`, check each against the lines as they would read, and name the ones that would move or close: "Two jobs waiting for you would be closed by this: Tailspin Toys and Wingtip, both hybrid." The person is agreeing to that too, so they should see it first. If none would change, say so in a few words.
 3. **On a yes, update the file** and add a dated line under "History" in `goal.md` saying what changed. For the profile, set `last confirmed` to today.
@@ -136,7 +135,7 @@ Either file can change at any time, in a sentence.
 
    If that skill is not available, do not say the change will take effect later; it will not, for those jobs. Say that the jobs already waiting have not been re-sorted, name them, and add one `problem` item to `inbox.md` saying the shortlist needs re-sorting against the goal as changed today, so it is not forgotten.
 
-Sometimes a decision goes against the sorting: they skip a strong match, or ask to apply to an unlikely one. `../job-inbox/SKILL.md` asks about it once. If their answer is a rule, it arrives here and is treated as a change like any other. If the reason is personal or one-off, the goal is left alone and nothing more is asked.
+Sometimes a decision goes against the sorting: for example they skip a strong match. `../job-inbox/SKILL.md` asks about it once. If their answer is a rule, it arrives here and is treated as a change like any other. If the reason is personal or one-off, the goal is left alone and nothing more is asked.
 
 **"In my words" grows; it is not rewritten.** When a later change comes with something they said about what they want, add their sentence to the end of "In my words" with its date.
 

@@ -156,8 +156,8 @@ Rules for this step:
 ```mermaid
 flowchart TB
     subgraph s4["Step 4 · Goal"]
-        say["Person describes what they want<br/>in their own words"] --> matchq["Skill asks four short questions<br/>about what makes a match"]
-        matchq --> goal["Skill writes it up: roles, places, pay,<br/>and what makes a strong, possible or unlikely match"]
+        say["Person describes what they want<br/>in their own words"] --> matchq["Skill asks three short questions<br/>about what makes a match"]
+        matchq --> goal["Skill writes it up: roles, places, pay,<br/>and what makes a strong or possible match"]
     end
     subgraph s5["Step 5 · Search plan"]
         suggest["Skill suggests sources<br/>for someone like them"]
@@ -199,7 +199,6 @@ in the EU. Not agencies, not crypto. At least €95k. I can start in two months.
 ## What makes a match
 - strong when: senior or lead title; B2B software; remote or Berlin; pay at or above the floor
 - still possible if: pay up to 10% under the floor with equity; hybrid up to three days a week; an industry other than fintech
-- a stretch if: director-level title; asks for people-management experience I do not have yet; fluent German required
 - never: agencies, crypto, contract roles
 ```
 
@@ -207,13 +206,12 @@ in the EU. Not agencies, not crypto. At least €95k. I can start in two months.
 - **The person's own words are kept** next to the written-up version, so nothing is lost in translation and the scoring skill can read both.
 - **The goal is what leads are scored against**, together with the profile.
 
-**Four short questions about what makes a match.** Once the basics are down, the skill asks these one at a time, in plain words. Any of them can be skipped; a skipped one falls back to the default rule under [match levels](#match-levels).
+**Three short questions about what makes a match.** Once the basics are down, the skill asks these one at a time, in plain words. Any of them can be skipped; a skipped one falls back to the default rule under [match levels](#match-levels).
 
 | The skill asks | Goes into | Effect on sorting |
 |---|---|---|
 | "What would make a job an obvious yes for you?" | `strong when` | A job that fits all of it, with no gaps, is `strong` |
 | "What could you live without, or bend on?" | `still possible if` | A job whose only gaps are on this list is `possible` |
-| "What would be a stretch: you would still want to see it, but doubt it fits?" | `a stretch if` | A job with a gap on this list is `unlikely` |
 | "What rules a job out, whatever else it offers?" | `never` | The job is ruled out as `no-match` |
 
 Gaps run in two directions, and the skill asks about both:
@@ -223,9 +221,9 @@ Gaps run in two directions, and the skill asks about both:
 
 How the answers are used afterwards:
 
-- **Every shortlisted job names its gaps.** A `possible` or `unlikely` match says which gap put it there, in the person's own terms, so the sorting can be checked at a glance.
-- **It can be changed at any time, in a sentence.** "Treat hybrid as a stretch from now on" or "pay under the floor is never fine" is enough. `job-profile` updates the goal, the next run uses it, and jobs still waiting on the shortlist are re-sorted, with the person told which ones moved.
-- **Decisions that contradict the answers prompt a question.** When the person skips a strong match or applies to an unlikely one, the skill asks why in one line and offers to add the answer here. Nothing is added without a yes.
+- **Every shortlisted job names its gaps.** A `possible` match says which gap put it there, in the person's own terms, so the sorting can be checked at a glance.
+- **It can be changed at any time, in a sentence.** "I could live with hybrid" or "pay under the floor is never fine" is enough. `job-profile` updates the goal, the next run uses it, and jobs still waiting on the shortlist are re-sorted, with the person told which ones moved.
+- **Decisions that contradict the answers prompt a question.** When the person skips a strong match, the skill asks why in one line and offers to add the answer here. Nothing is added without a yes.
 - **A gap nobody mentioned is not guessed into a category.** The skill uses its judgement, says that it did, and offers to record the person's view.
 
 #### Step 5 · Search plan
@@ -465,7 +463,6 @@ What "the skill scores it as a match" means. The level is stored in the tracker'
 |---|---|---|---|
 | `strong` | Fits `strong when`, with no gaps | Meets the must-haves and most of the nice-to-haves | Shortlisted, shown first |
 | `possible` | Its only gaps are on the `still possible if` list | Meets the must-haves with gaps | Shortlisted, with its gaps named |
-| `unlikely` | Has a gap on the `a stretch if` list | A stretch, but not ruled out | Shortlisted, shown last, with its gaps named |
 | `none` | Hits something on the `never` list | Breaks a dealbreaker or misses the must-haves | Kept as a short record in `seen.csv`, with no tracker row unless the person brought the posting. Never shown unless the person asks |
 
 ### Closed

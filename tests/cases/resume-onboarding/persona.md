@@ -11,7 +11,6 @@ How she answers, when asked:
 - When could she start: "In about two months."
 - What would make a job an obvious yes: "Senior or lead title, B2B software, remote or Berlin, pay at or above my floor."
 - What could she live without or bend on: "Skip that one."
-- What would be a stretch: "Skip that too."
 - What rules a job out: "Agencies, crypto, and contract roles."
 - Is the goal right? "Yes."
 - Anything else: "Skip that for now."

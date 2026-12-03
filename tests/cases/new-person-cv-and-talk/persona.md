@@ -17,7 +17,6 @@ How she answers, when asked:
 - When could she start: "In about two months."
 - What would make a job an obvious yes: "Senior or lead title, B2B software, remote or Berlin, and pay at or above my floor."
 - What could she live without or bend on: "Pay up to 10% under if there's equity. Hybrid up to three days a week is fine. And it doesn't have to be fintech."
-- What would be a stretch: "Director-level titles. And roles that need people-management experience, I've led projects but not managed people."
 - What rules a job out: "Agencies, crypto, and contract roles."
 - Is the goal right? "Yes."
 - Follow-ups preference, if asked: "Whatever the default is."

@@ -132,7 +132,7 @@ flowchart TD
     q0 -- "yes" --> q2{"Same company, title and place<br/>as a posting already seen?"}
     q2 -- "yes" --> attach["Same job from another source, or a repost:<br/>add the key to that record"]
     q2 -- "no" --> score{"Score it against<br/>the profile and the goal"}
-    score -- "strong, possible or unlikely" --> track(["Tracker row, snapshot and evaluation.<br/>Shortlisted, waiting for the person"])
+    score -- "strong or possible" --> track(["Tracker row, snapshot and evaluation.<br/>Shortlisted, waiting for the person"])
     score -- "no match" --> short(["Short record in seen.csv only"])
 ```
 
@@ -172,7 +172,7 @@ stepstone:9930412,stepstone,2026-12-01,no-match,,Initech,Junior Product Owner,Mu
 
 ### Capturing a match
 
-A posting scored `strong`, `possible` or `unlikely` is recorded in this order, so an interrupted run never leaves a tracker row with nothing behind it:
+A posting scored `strong` or `possible` is recorded in this order, so an interrupted run never leaves a tracker row with nothing behind it:
 
 1. **Name it.** The id is company plus role, for example `acme-senior-pm-payments`. If that is taken by a different role, add the place or a number.
 2. **Save the snapshot:** `jobs/<id>/posting.md`, with the text exactly as found and a short header: link, key, source, which search found it, date posted, date captured.

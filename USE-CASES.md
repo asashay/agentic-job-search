@@ -65,7 +65,7 @@ A resolved item is removed and recorded in the job's `log.md`. Facts the skills 
 1. `job-search-guide` opens with the requirements, before any other question: it names the desktop app and the browser extension, checks each one, and says the result. If either is missing it explains how to get it and stops.
 2. It asks whether the person has used this before; if so it connects their existing workspace instead of starting fresh. Otherwise it creates the workspace as a local folder and starts the onboarding steps, recording progress in `setup.md`.
 3. `job-profile` invites the person to introduce themselves any way they like: a link to their LinkedIn profile (read through the extension), a CV, or simply talking about who they are and what they want. One is enough and any mix works. It shows what it understood and what is missing, and the person confirms. The standing answers application forms ask for (work authorisation, notice period, pay expectations, relocation, links) can be given now or the first time an application needs them.
-4. The goal: the person says what they are looking for and where, in their own words. `job-profile` starts from what was already said, writes it up (roles, places, work mode, pay floor), and asks four short questions about what makes a match: what would be an obvious yes, what they could bend on, what would be a stretch, and what rules a job out. The person confirms.
+4. The goal: the person says what they are looking for and where, in their own words. `job-profile` starts from what was already said, writes it up (roles, places, work mode, pay floor), and asks three short questions about what makes a match: what would be an obvious yes, what they could bend on, and what rules a job out. The person confirms.
 5. The search plan: `job-sources` suggests where someone with this profile and goal usually finds jobs (the big boards for their country, specialist boards for their field, their target companies' pages) and asks where else the person wants to search. It turns the goal into search terms and gives each source its own searches, runs each one once, and shows sample results. The person adds, removes and rewords until it is right, then confirms.
 6. Channels: `job-channels` asks where employers and recruiters reach the person, starting with email. For each channel the person signs in if needed, the skill does a test read and shows what it would pick up and what it would ignore, checks it can open a draft without sending anything, and saves the channel on a yes. If it finds applications already under way, it offers to add them to the tracker.
 7. Routines: the guide proposes a schedule for `find-leads`, and for `check-replies` if a channel was set up. On a yes it sets them up as local scheduled tasks in the desktop app, and says plainly that runs happen only while the app is open and the computer is awake.
@@ -113,10 +113,10 @@ The assistant remembers nothing from last time; everything is in the files. The 
 
 > "What did you find?"
 
-1. `job-inbox` shows the shortlist grouped by match (strong, possible, unlikely), each with a few lines on why and, for possible and unlikely ones, the gaps that put it there.
+1. `job-inbox` shows the shortlist grouped by match (strong, possible), each with a few lines on why and, for possible ones, the gaps that put it there.
 2. The person answers one at a time or several at once ("apply to all the strong ones").
 3. Confirmed jobs move to `preparing`. Skipped ones are closed.
-4. If a decision goes against the sorting (a strong match skipped, an unlikely one confirmed), the skill asks why in one line and offers to record the answer in the goal.
+4. If a decision goes against the sorting (a strong match skipped), the skill asks why in one line and offers to record the answer in the goal.
 
 The same answers can be given on the dashboard: one click per job, then Send. Jobs left untouched stay on the shortlist. The decisions are carried out by the next run, attended or not.
 
@@ -283,7 +283,7 @@ Every run of a routine, scheduled or asked for, ends by recording what it did in
 | Already known | Seen before: skipped from the list without opening, or opened and matched to a job already tracked (another source, or a repost) |
 | Opened | Postings actually opened and read. This is the number the run tries to keep small |
 | New | Read and scored for the first time in this run |
-| Shortlisted | How many of the new ones matched, split into strong, possible and unlikely |
+| Shortlisted | How many of the new ones matched, split into strong and possible |
 | No match | How many of the new ones were ruled out and kept as a short record only |
 | Blocked | Postings that could not be read in full. They are not recorded, so they are tried again next run |
 | Inbox items added | What is now waiting for the person |
@@ -316,7 +316,7 @@ Every run of a routine, scheduled or asked for, ends by recording what it did in
 - opened: 27
 - blocked: 0
 - new: 24
-- shortlisted: 7 (2 strong, 3 possible, 2 unlikely)
+- shortlisted: 7 (3 strong, 4 possible)
 - no match: 17
 - inbox items added: 8
 - by source (seen / new / shortlisted):

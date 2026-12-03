@@ -17,7 +17,7 @@ Keep each of these per source, and add them up at the end.
 | **blocked** | an opened posting could not be read in full |
 | **known, matched after opening** | an opened posting turned out to be a job already seen under another key (`same-job`) |
 | **new** | an opened posting was read and scored for the first time |
-| **shortlisted** | a new posting scored `strong`, `possible` or `unlikely`. Keep the three apart |
+| **shortlisted** | a new posting scored `strong` or `possible`. Keep the two apart |
 | **no match** | a new posting scored `none` |
 | **inbox items added** | an item was added to `inbox.md` during the run: matches, problems and questions together, including a set-aside job that came back. When this is not simply the number shortlisted, break it down in `notes` |
 | **closed as expired** | a waiting job's closing date had passed |
@@ -45,7 +45,7 @@ Add it to the end of `routine-log.md`:
 - opened: 27
 - blocked: 0
 - new: 24
-- shortlisted: 7 (2 strong, 3 possible, 2 unlikely)
+- shortlisted: 7 (3 strong, 4 possible)
 - no match: 17
 - inbox items added: 8
 - by source (seen / new / shortlisted):
@@ -89,6 +89,6 @@ The heading is the date and time the run started, the routine's name, and its st
 
 The run ends by saying the same thing in up to four plain sentences. In a scheduled run this is what shows in the app's run history. If the run began by carrying out dashboard choices, say what was done with them first, in one or two sentences more; if there were none, do not mention them.
 
-> Read 4 of 5 sources: 142 postings seen, 24 new, 7 shortlisted (2 strong, 3 possible, 2 a stretch). The alumni board needs you to sign in again. 8 items are waiting for you.
+> Read 4 of 5 sources: 142 postings seen, 24 new, 7 shortlisted (3 strong, 4 possible). The alumni board needs you to sign in again. 8 items are waiting for you.
 
 Lead with what was found and what needs the person. Leave the full breakdown to the log.

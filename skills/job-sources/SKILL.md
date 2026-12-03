@@ -68,7 +68,7 @@ Read `profile.md` and `goal.md`, then:
 Start from the `roles` line. For each role, write the phrase someone would type, in quotation marks, and add the common variants of that title, because employers do not agree on names: "Product Lead" is also "Lead Product Manager" and "Head of Product" somewhere.
 
 - Keep to titles. Skills and industries belong in a term only when the person's goal is that specific, such as `"product manager" fintech`.
-- **Check each variant against their own match rules.** Do not propose a title that their `never` or `a stretch if` line covers. If director-level titles are a stretch for them, "Head of Product" is not a variant to add.
+- **Check each variant against their own match rules.** Do not propose a title that their `never` line covers. If director-level titles are ruled out for them, "Head of Product" is not a variant to add.
 - Two to four terms is usually right. Every term is run on every source with a search box, and each search costs time on every run.
 - If the goal covers a place where jobs are advertised in a language other than the one the terms are in, ask once whether to add titles in that language. Do not translate a title on your own; a wrong translation finds the wrong jobs. If they do not answer, leave it.
 - Show the terms and let the person add, drop or reword them before going on.

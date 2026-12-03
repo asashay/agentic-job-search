@@ -47,7 +47,7 @@ A job's position is the pair *stage · step*, kept in two tracker columns. Every
 
 Closed reasons: `no-match`, `skipped`, `expired`, `rejected`, `no-response`, `withdrawn`.
 
-Match levels, in the `match` column: `strong`, `possible`, `unlikely`. A posting scored `none` gets no tracker row unless the person brought it; it is kept as a short record in `seen.csv`. How a level is chosen is under [Match levels](#match-levels).
+Match levels, in the `match` column: `strong`, `possible`. A posting scored `none` gets no tracker row unless the person brought it; it is kept as a short record in `seen.csv`. How a level is chosen is under [Match levels](#match-levels).
 
 A job set aside with "later" is the one case where a step owned by the person has no open inbox item: it waits at `shortlisted · to-confirm` with a `check_by` date, and its item returns on that date.
 
@@ -59,24 +59,23 @@ What an owner means for the assistant:
 
 ## Match levels
 
-Every posting that is read gets one of four levels: `strong`, `possible`, `unlikely` or `none`. In anything the person reads, `unlikely` is called "a stretch". The person's own lines under "What makes a match" in `goal.md` decide; a default applies only to a line they left unanswered.
+Every posting that is read gets one of three levels: `strong`, `possible` or `none`. The person's own lines under "What makes a match" in `goal.md` decide; a default applies only to a line they left unanswered.
 
 Work through these in order and stop at the first that fits:
 
-1. **`none` if it is not the kind of job they are looking for.** The role is not one of the `roles` in the goal, or a close variant of one. A search for "product lead" also returns production leads and lead-generation jobs; a company's page also lists engineers and office managers. These are not near misses. A title or level that one of their own match lines names, such as "director-level title" under `a stretch if`, is not ruled out here: that line decides it.
-2. **`none` if it hits anything on the `never` line.** Default when that line is unanswered: nothing is ruled out by this step. If you cannot tell whether the line applies, do not hide the job: score it `unlikely`, name the doubt, and ask, so the answer can be written into the goal. A doubt about any other line is yours to settle: take the reading they most plainly meant, and say that you did.
+1. **`none` if it is not the kind of job they are looking for.** The role is not one of the `roles` in the goal, or a close variant of one. A search for "product lead" also returns production leads and lead-generation jobs; a company's page also lists engineers and office managers. These are not near misses. A title or level that one of their own match lines names, such as "director-level title" under `still possible if`, is not ruled out here: that line decides it.
+2. **`none` if it hits anything on the `never` line.** Default when that line is unanswered: nothing is ruled out by this step. If you cannot tell whether the line applies, do not hide the job: score it `possible`, name the doubt, and ask, so the answer can be written into the goal. A doubt about any other line is yours to settle: take the reading they most plainly meant, and say that you did.
 3. **`none` if it cannot meet `where` or `work mode`.** The job is in a place they did not name with no remote option that covers them, or it requires a way of working they did not list. Place and way of working are firm unless one of their match lines says they would bend; if a line does, it is a gap like any other. A posting that does not say is not ruled out by this step.
 4. List the **gaps**: every remaining point where the job falls short of what the goal asks for, and every stated requirement the person's profile does not meet.
 5. **`strong`** if there are no gaps and the posting says enough to tell: at least the role, the kind of employer and the place. Default when `strong when` is unanswered: it meets everything under "Written up".
-6. **`unlikely`** if any gap is on the `a stretch if` line. Default when that line is unanswered: a gap in something the posting calls required, or a seniority level one step away from the roles in the goal.
-7. **`possible`** if every gap is on the `still possible if` line, or if there are no gaps but the posting is too thin for `strong`. Default when that line is unanswered: one or two gaps, none of them in something the posting calls required.
-8. **A gap on none of the lines:** judge how much it matters to the role and choose `possible` or `unlikely`. A requirement the role turns on, which the profile does not show, is `unlikely`; one requirement among several is `possible`. Say in the evaluation that this was your judgement, and offer once to record the person's view in the goal when they next look at the job: in the inbox, or after its application has been prepared with them.
+6. **`possible`** if every gap is on the `still possible if` line, or if there are no gaps but the posting is too thin for `strong`. Default when that line is unanswered: one or two gaps, none of them in something the posting calls required.
+7. **A gap on none of the lines:** judge how much it matters to the role and choose `possible` or `none`. A requirement the role turns on, which the profile does not show, is `none`; one requirement among several is `possible`. Say in the evaluation that this was your judgement, and offer once to record the person's view in the goal when they next look at the job: in the inbox, or after its application has been prepared with them.
 
 Three things that hold throughout:
 
 - **Not stated is not a gap.** A posting that gives no pay has not fallen under the pay floor. Say what is unknown; do not count it against the job.
-- **The match lines win over `nice to have`.** If something appears on one of the four lines, it is treated as that line says, even if it is also listed as a preference.
-- Every `possible` or `unlikely` job names the gaps that put it there, in the person's own terms. Every `none` has a one-line reason.
+- **The match lines win over `nice to have`.** If something appears on one of the three lines, it is treated as that line says, even if it is also listed as a preference.
+- Every `possible` job names the gaps that put it there, in the person's own terms. Every `none` has a one-line reason.
 
 ## The four confirmations
 
@@ -188,7 +187,6 @@ The person's own description, kept as they gave it.
 ## What makes a match
 - strong when:
 - still possible if:
-- a stretch if:
 - never:
 
 ## History
@@ -271,7 +269,7 @@ The minimum is one kind of role and one place.
 | `company`, `title`, `location`, `url` | The basics, as the posting gives them |
 | `work_mode` | `remote`, `hybrid` or `on-site`, or empty if the posting does not say. The detail, such as how many days, is in the saved posting |
 | `source` | The source entry in `search-plan.md` that found it, `person`, or the name of the channel a recruiter's approach arrived on |
-| `match` | `strong`, `possible`, `unlikely`, or `none` for a job that has a row but does not match: one the person brought, or one that stopped matching when the goal changed. Empty for a job that was never scored: one applied to before setup, or an approach nobody has asked to have scored |
+| `match` | `strong`, `possible`, or `none` for a job that has a row but does not match: one the person brought, or one that stopped matching when the goal changed. Empty for a job that was never scored: one applied to before setup, or an approach nobody has asked to have scored |
 | `stage`, `step` | Where the job is |
 | `reached` | The furthest stage it ever got to, `accepted` included. Kept when it closes; the funnel is counted from this. A job the person brought that scored `none` only ever reached `lead` |
 | `stage_since` | The date it entered its current stage |
@@ -348,7 +346,7 @@ One entry per run, newest last.
 - opened: 27
 - blocked: 0
 - new: 24
-- shortlisted: 7 (2 strong, 3 possible, 2 unlikely)
+- shortlisted: 7 (3 strong, 4 possible)
 - no match: 17
 - inbox items added: 8
 ```

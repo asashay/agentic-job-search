@@ -4,6 +4,8 @@ Seven steps, in this order. Each ends when the person confirms it, or when it is
 
 Keep it conversational. The person should feel they are being helped to get started, not filling in a form. Do one step at a time, and say briefly what the step is for before asking anything. If they leave partway, that is fine: the next session resumes at the first pending step.
 
+**Offer choices wherever an answer can be picked.** Use the app's own way of offering choices, such as a question card with buttons, or a short numbered list where it has none. The person should be able to click through setup and type only what the options miss. `../../job-profile/SKILL.md` lists the options for the goal.
+
 **Before you start, check how far setup can go today.** List the `skills/` folder, and check whether this app can schedule tasks. If a skill a step needs is missing, or nothing can be scheduled, tell the person now how far you can get and what this version does not do yet, as "When a skill is missing" in `SKILL.md` describes. Finding out at step 5 that nothing can be searched is a poor surprise.
 
 **Start only on a yes.** Offer to set up and wait for the person to agree. Offering setup and asking where to keep the workspace can go in the same message.
@@ -41,7 +43,7 @@ Follow `../../job-profile/SKILL.md` for both. Step 3 is who they are; step 4 is 
 
 ## Step 5 · Search plan
 
-Follow `../../job-sources/SKILL.md`. It turns the goal into search terms, asks where they look, suggests what is missing for someone with this profile and goal, and tests each search before saving.
+Follow `../../job-sources/SKILL.md`. It turns the goal into search terms, suggests sources for someone with this profile and goal as a list to pick from, asks what else they want searched, and tests each search before saving.
 
 ## Step 6 · Channels
 

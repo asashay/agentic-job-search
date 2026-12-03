@@ -18,4 +18,5 @@ Built, and tested against made-up data only. Done: the workspace template, the d
 - The recipes for Gmail and LinkedIn messages have not been checked against the live services. No real mailbox has been read and no real message sent.
 - It has not been run on another vendor's assistant.
 - The match levels were cut to strong and possible after the test runs. That change has not been run, and the test cases still expect the earlier sorting in places.
+- Setup now offers options to pick from for each goal question, and suggests sources by country and remote work as a list to pick from. Neither has been run.
 - The model plan in `MODELS.md` has not been tested. Nothing has been run on a fast-tier model such as Claude Haiku.

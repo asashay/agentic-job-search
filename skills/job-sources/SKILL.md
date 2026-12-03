@@ -71,21 +71,23 @@ Start from the `roles` line. For each role, write the phrase someone would type,
 - **Check each variant against their own match rules.** Do not propose a title that their `never` line covers. If director-level titles are ruled out for them, "Head of Product" is not a variant to add.
 - Two to four terms is usually right. Every term is run on every source with a search box, and each search costs time on every run.
 - If the goal covers a place where jobs are advertised in a language other than the one the terms are in, ask once whether to add titles in that language. Do not translate a title on your own; a wrong translation finds the wrong jobs. If they do not answer, leave it.
-- Show the terms and let the person add, drop or reword them before going on.
+- Show the terms as a list to pick from, all selected to begin with, and let the person drop, add or reword them before going on.
 
-### 2. Ask where they look, then suggest what is missing
+### 2. Suggest sources first, then ask what is missing
 
-**Ask first:** "Where do you look for jobs now, or want me to look?" A site, a company, a community board or a single link all count. People often know the one board that matters in their field better than any list does, and starting from their answer keeps your suggestions short.
+**Suggest first.** Whenever the person is adding sources, here or later, propose four to six that fit their goal, each with one line on why, as a list they can pick from: with the app's own way of offering choices where it has one, otherwise as a numbered list. Mark the ones you recommend. They should be able to build the plan by clicking, without naming a single site.
 
-Then fill the gaps. Propose only what their answer did not cover, up to about four sources, each with one line on why, so the plan ends up with three to six in all. [references/default-sources.md](references/default-sources.md) has the starting list by country and by field. Choose from it using:
+**Find them for this person; do not offer one fixed list.** Start from the countries in their goal and from whether they want remote work. [references/default-sources.md](references/default-sources.md) has the starting list by country and by field. If it has nothing for their country or field, look for the main job boards there with a web search, and say that these are sites you found and have not read before. Choose using:
 
 | Look at | Suggest |
 |---|---|
 | Country and city in the goal | The largest general job sites there |
 | Field and seniority in the profile | Specialist sites for that field |
-| Remote work in the goal | Remote-only sites |
+| Remote work in the goal | Remote job boards that cover where they live |
 | `target companies` in the goal | Each company's careers page or job board |
 | Always | One web search per search term, as a catch-all |
+
+**Then ask what is missing:** "Is there anywhere else you look, or want me to look?" A site, a company, a community board or a single link all count. People often know the one board that matters in their field better than any list does.
 
 Say which suggestions you already know how to read and which you would learn with them now. Learning a site takes a few minutes, so suggest at most one or two of those; name any others as options they can add later.
 
@@ -150,7 +152,7 @@ Any change follows the same shape: say what you would change and show the lines 
 
 | They want to… | What to do |
 |---|---|
-| **Add a site or company** | Work out its type and access. If a recipe exists, use it. If the address turns out to be a Greenhouse, Lever or Ashby board, use that recipe. Otherwise teach it: see [references/teaching-a-source.md](references/teaching-a-source.md). Test it, show samples, save on a yes |
+| **Add a site or company** | If they ask for more sources without naming one, suggest some as step 2 of building the plan describes: by country, by field and, where they want remote work, remote job boards. Then work out its type and access. If a recipe exists, use it. If the address turns out to be a Greenhouse, Lever or Ashby board, use that recipe. Otherwise teach it: see [references/teaching-a-source.md](references/teaching-a-source.md). Test it, show samples, save on a yes |
 | **Add, drop or reword a search term** | Change the term, then rebuild the searches that use it on every source. Test the new searches. A new search has no `last run` mark, so its first run reads up to two weeks back |
 | **Pause a source** | Set `status: paused`. Runs skip it and nothing is lost: what it found stays in `seen.csv` and the tracker |
 | **Remove a source** | Offer pausing first. If they want it gone, delete the entry. Jobs it found stay where they are |

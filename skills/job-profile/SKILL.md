@@ -62,7 +62,7 @@ Two things to tell them when they apply:
 
 ### The basics
 
-Start from what they already said, including anything already under "In my words" in `goal.md`. Read back what you have, then ask for whatever is missing in one message, not one question at a time:
+Start from what they already said, including anything already under "In my words" in `goal.md`. Read back what you have, then ask for whatever is missing in one message, not one question at a time, with options to pick from for each (see "Offer options to pick from" below):
 
 - **what kind of role**, in their words, and the job titles it goes by. Ask about titles if they gave only a description; the titles are what gets searched for
 - **where**: places, and whether remote, hybrid or on site. These are two lines in the goal, so get both: a place alone, such as "Berlin", does not say whether an office job there is wanted. Write `work mode` as they put it, as in `remote; hybrid in Berlin up to three days a week`
@@ -78,9 +78,33 @@ The minimum is one kind of role and one place. "Remote" and "anywhere" count as 
 - **Place and way of working are treated as firm.** Say so once, when you read these back: a job in a place they did not name, or one that works in a way they did not list, is not shown at all. If they would bend on either, that goes on one of the match lines below, such as "hybrid up to three days a week" under what they could live with.
 - **"In my words" is theirs.** Use their sentences as they said them. It can be built from several things they said; do not paraphrase.
 
+### Offer options to pick from
+
+The person should be able to set their whole goal by clicking. Every question in this part comes with options, so typing is only for what the options miss.
+
+- **Use the app's own way of offering choices** where it has one, such as a question card with buttons. Otherwise write a short numbered list they can answer with numbers.
+- **Three to five options per question, built from their profile.** Put the likeliest first. Let them pick several where several can be true, as with roles, places and work mode.
+- **Always leave room for their own answer**, and for "skip" where the question can be skipped.
+- **A pick counts as something they said.** Write it into the goal like any other answer. An option nobody picked is written nowhere.
+- **Do not invent a pay figure.** Offer a figure only if they gave one, such as their current pay.
+
+| Question | Options to offer |
+|---|---|
+| Role | Their current title, the same title one level up, and one or two neighbouring titles their experience supports |
+| Where | The city they live in, "remote" within their country or region, "anywhere", and any other place they mentioned |
+| Work mode | Remote, hybrid, on site |
+| Pay floor | "No floor", a figure they already gave, "I'll type a figure" |
+| Particular companies | "None in particular", and any they have named |
+| When they could start | "Right away", "in about a month", "in two to three months" |
+| Obvious yes | "Everything in my goal is met", and one option per item under `nice to have`, such as "and it is in fintech" |
+| Could bend on | "Pay a little under my floor", "more office days than I'd like", "a title one level up or down", "a required skill I don't have yet", "nothing: only show me strong matches" |
+| Rules a job out | "Recruitment agencies", "contract or fixed-term roles", "nothing", and any industry or employer they have spoken against |
+
+When they pick an option that needs a number, such as pay under the floor or office days, ask for it once, again with options: "up to 5%", "up to 10%", "up to 20%".
+
 ### Three questions about what makes a match
 
-These decide how every posting is sorted, so they are worth a minute. Ask them one at a time, in plain words, and take whatever they give.
+These decide how every posting is sorted, so they are worth a minute. Ask them in plain words, each with its options from the table above, and take whatever they give.
 
 | Ask | Goes under | Effect |
 |---|---|---|

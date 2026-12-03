@@ -206,7 +206,7 @@ in the EU. Not agencies, not crypto. At least €95k. I can start in two months.
 - **The person's own words are kept** next to the written-up version, so nothing is lost in translation and the scoring skill can read both.
 - **The goal is what leads are scored against**, together with the profile.
 
-**Three short questions about what makes a match.** Once the basics are down, the skill asks these one at a time, in plain words. Any of them can be skipped; a skipped one falls back to the default rule under [match levels](#match-levels).
+**Three short questions about what makes a match.** Once the basics are down, the skill asks these in plain words, each with options to pick from. Any of them can be skipped; a skipped one falls back to the default rule under [match levels](#match-levels).
 
 | The skill asks | Goes into | Effect on sorting |
 |---|---|---|

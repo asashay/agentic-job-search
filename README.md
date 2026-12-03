@@ -39,19 +39,21 @@ Each stage is run by a few skills. The assistant stops at the end of every stage
 
 ![Under the hood: the skills behind each stage, and the point in each where you decide.](assets/under-the-hood.svg)
 
-| Stage | Skill | What it does |
-|---|---|---|
-| Setup | [`job-search-guide`](skills/job-search-guide/SKILL.md) | Entry point for every session. Checks the desktop app and browser extension, runs setup, then tells you what changed and what is waiting. |
-| Setup | [`job-profile`](skills/job-profile/SKILL.md) | Builds your profile from your LinkedIn, your CV or a conversation, and writes up what you are looking for. |
-| Setup | [`job-sources`](skills/job-sources/SKILL.md) | Turns your goal into a search plan: which job sites, and which searches on each. |
-| Setup | [`job-channels`](skills/job-channels/SKILL.md) | Connects your mail so replies can be read. |
-| 1 · Find | [`job-discover`](skills/job-discover/SKILL.md) | Runs the searches, reads each new posting once, scores it against your goal and shortlists the matches. |
-| 1 · Find | [`job-inbox`](skills/job-inbox/SKILL.md) | Walks you through everything waiting for your decision. |
-| 2 · Apply | [`job-prepare-application`](skills/job-prepare-application/SKILL.md) | Drafts the resume, cover letter and form answers, using only facts from your profile. |
-| 2 · Apply | [`job-apply`](skills/job-apply/SKILL.md) | Fills in the application form, shows you what will be sent, and submits it after your yes. |
-| 3 · Follow up | [`job-track`](skills/job-track/SKILL.md) | Reads your mail for replies, keeps the tracker up to date, records interviews and drafts your answers. |
-| 3 · Follow up | [`job-review`](skills/job-review/SKILL.md) | Looks back over the week: what has stalled, what is working, and up to three suggestions. |
-| 4 · Interview | [`job-interview-prep`](skills/job-interview-prep/SKILL.md) | Writes a one-page brief for each interview round. |
+| Stage | Skill | Model | What it does |
+|---|---|---|---|
+| Setup | [`job-search-guide`](skills/job-search-guide/SKILL.md) | Fast | Entry point for every session. Checks the desktop app and browser extension, runs setup, then tells you what changed and what is waiting. |
+| Setup | [`job-profile`](skills/job-profile/SKILL.md) | Strongest | Builds your profile from your LinkedIn, your CV or a conversation, and writes up what you are looking for. |
+| Setup | [`job-sources`](skills/job-sources/SKILL.md) | Fast | Turns your goal into a search plan: which job sites, and which searches on each. |
+| Setup | [`job-channels`](skills/job-channels/SKILL.md) | Fast | Connects your mail so replies can be read. |
+| 1 · Find | [`job-discover`](skills/job-discover/SKILL.md) | Fast | Runs the searches, reads each new posting once, scores it against your goal and shortlists the matches. |
+| 1 · Find | [`job-inbox`](skills/job-inbox/SKILL.md) | Fast | Walks you through everything waiting for your decision. |
+| 2 · Apply | [`job-prepare-application`](skills/job-prepare-application/SKILL.md) | Strongest | Drafts the resume, cover letter and form answers, using only facts from your profile. |
+| 2 · Apply | [`job-apply`](skills/job-apply/SKILL.md) | Balanced | Fills in the application form, shows you what will be sent, and submits it after your yes. |
+| 3 · Follow up | [`job-track`](skills/job-track/SKILL.md) | Fast | Reads your mail for replies, keeps the tracker up to date, records interviews and drafts your answers. |
+| 3 · Follow up | [`job-review`](skills/job-review/SKILL.md) | Fast | Looks back over the week: what has stalled, what is working, and up to three suggestions. |
+| 4 · Interview | [`job-interview-prep`](skills/job-interview-prep/SKILL.md) | Strongest | Writes a one-page brief for each interview round. |
+
+Most skills run on a small, fast model such as Claude Haiku. Only the steps that need judgement or careful writing use a stronger one. [MODELS.md](MODELS.md) gives the model for each tier in Claude, ChatGPT and Kimi.
 
 ## What a normal day looks like
 

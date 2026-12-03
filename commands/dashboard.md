@@ -1,0 +1,11 @@
+---
+description: Open your job search dashboard in your browser.
+---
+
+The person wants to see their job search dashboard.
+
+1. Find their data folder: the folder that contains `WORKSPACE.md`, among the folders this session has open, at the top level or one folder down. If there is none, say that setup has not been run yet, or that their job search folder is not open in this session, and offer to help with either. Do not open the sample dashboard from this plugin's `workspace-template` in its place.
+2. Open `dashboard.html` from that folder in the person's default web browser: `open` on macOS, `start ""` on Windows, `xdg-open` on Linux, each followed by the file's full path in quotes. Do not show it in a preview pane, which cannot read the data file next to the page. If you cannot run a command on their computer, do not try another way: give the file's full path and ask them to double-click it.
+3. Tell them it is open, give the file's full path, and say they can bookmark the page or pin the tab in their browser to keep it one click away. Do not change their browser's bookmarks or settings yourself.
+
+Open the page only. Do not start a run, and do not change any file.

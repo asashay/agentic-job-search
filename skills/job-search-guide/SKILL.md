@@ -39,9 +39,11 @@ Look in this order:
 1. A file called `workspace-location.txt` in the skills folder. It holds the full path of the workspace.
 2. A folder called `workspace` in the skills folder, containing `WORKSPACE.md`.
 
+**If the skills are installed as a plugin**, the skills folder is inside the app's own storage and is replaced on every update. It is not a folder the person owns, so nothing of theirs is kept there: no `workspace`, and no `workspace-location.txt`. Skip both steps above and look for a `WORKSPACE.md` in the folders this session has open, at the top level or one folder down. You can tell this case because the person did not open the skills folder themselves, or you cannot write to it.
+
 If you find one, read its `WORKSPACE.md` now. It defines every file and the rules for every skill, and the rest of this skill assumes you have read it.
 
-If you find none, **ask whether they have used this before** before treating them as new. Someone returning on a new computer has a workspace somewhere. Creating a second one would start a second tracker, and the whole point of the tracker is that nothing is applied to twice. If they have one, ask where it is, check it has a `WORKSPACE.md`, and write its path into `workspace-location.txt`.
+If you find none, **ask whether they have used this before** before treating them as new. Someone returning on a new computer has a workspace somewhere. Creating a second one would start a second tracker, and the whole point of the tracker is that nothing is applied to twice. If they have one, ask where it is, check it has a `WORKSPACE.md`, and write its path into `workspace-location.txt`. When the skills are installed as a plugin, do not write that file: ask them to open the workspace folder in this session, and in later ones, so that it is found again.
 
 ## 3. Work out which of three states the person is in
 
@@ -90,6 +92,7 @@ Do these before anything the person asked for, because each can change what "whe
 | Check for replies; answer a message; record something that happened by phone | `job-track` |
 | See how the search is going over time | `job-review` |
 | Get ready for an interview | `job-interview-prep` |
+| See or open the dashboard | Do it here: open `dashboard.html` from their workspace in their default web browser, with `open` on macOS, `start ""` on Windows or `xdg-open` on Linux, followed by the file's full path in quotes. Never show it in a preview pane, which cannot read the data file next to the page. If you cannot run a command on their computer, give them the file's full path to double-click. Then suggest they bookmark the page or pin the tab |
 | Pause or resume the search | Do it here: change the `state` line in `search-plan.md` after they confirm, and say what that state allows |
 | Finish the search | Do it here, as [Finishing the search](#finishing-the-search) describes |
 

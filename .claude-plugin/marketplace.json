@@ -1,6 +1,9 @@
 {
   "name": "agentic-job-search",
-  "owner": { "name": "Alex Oliynyk" },
+  "description": "Agentic Job Search: skills that let Claude run your job search, with you approving everything that goes out.",
+  "owner": {
+    "name": "Alex Oliynyk"
+  },
   "plugins": [
     {
       "name": "job-search",

@@ -17,5 +17,5 @@ Built, and tested against made-up data only. Done: the workspace template, the d
 - No form has been filled in or submitted on a real site.
 - The recipes for Gmail and LinkedIn messages have not been checked against the live services. No real mailbox has been read and no real message sent.
 - It has not been run on another vendor's assistant.
-- Installing as a Claude plugin has not been tested: the manifest follows the documentation but has not been validated or installed. Scheduled routines are known not to survive a plugin update, because their prompts hold the path of the installed version.
+- The Claude plugin passes Claude's own validator, which finds its eleven skills and two commands. It has not been installed or run. Scheduled routines are known not to survive a plugin update, because their prompts hold the path of the installed version.
 - The model plan in `MODELS.md` has not been tested. Nothing has been run on a fast-tier model such as Claude Haiku.

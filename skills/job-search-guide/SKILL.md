@@ -92,6 +92,7 @@ Do these before anything the person asked for, because each can change what "whe
 | Check for replies; answer a message; record something that happened by phone | `job-track` |
 | See how the search is going over time | `job-review` |
 | Get ready for an interview | `job-interview-prep` |
+| See or open the dashboard | Do it here: open `dashboard.html` from their workspace in their default web browser, with `open` on macOS, `start ""` on Windows or `xdg-open` on Linux, followed by the file's full path in quotes. Never show it in a preview pane, which cannot read the data file next to the page. If you cannot run a command on their computer, give them the file's full path to double-click. Then suggest they bookmark the page or pin the tab |
 | Pause or resume the search | Do it here: change the `state` line in `search-plan.md` after they confirm, and say what that state allows |
 | Finish the search | Do it here, as [Finishing the search](#finishing-the-search) describes |
 

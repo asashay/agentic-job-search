@@ -7,7 +7,8 @@ The result is two things: a recipe file in the workspace's `recipes/` folder, an
 ## Before you start
 
 - **Is it really a new kind of site?** Look at where the job links lead. If they go to `greenhouse.io`, `lever.co` or `ashbyhq.com`, use that recipe. If it is one company's careers page with no search, `company-page` usually covers it. Teach only what the built-in set does not.
-- **Does it need a sign-in?** If so, the person signs in first. Give the caution about site terms from the main skill before reading anything.
+- **Is it protected?** Check its rules and give the warning from step 3 of the main skill before reading anything. Go on only after a yes.
+- **Does it need a sign-in?** If so, the person signs in first.
 - **Is it a job source at all?** A site that only lists other sites' jobs with shortened text is a poor source. Say so and suggest the original instead.
 
 ## Work through the page

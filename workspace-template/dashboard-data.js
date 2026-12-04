@@ -20,6 +20,8 @@
                            counts only for the version it was made on
                 job        the job's id in the tracker
                 company, title, summary   what the row shows
+                level      for a match: "strong" or "possible". The page lists
+                           strong matches first, under their own heading
                 suggested  the action the page may mark as a suggestion, or null.
                            match: prepare / later / skip
                            application: approve / change / abandon
@@ -74,7 +76,7 @@ window.DASHBOARD_DATA = {
     {
       "kind": "match", "item": "i-0412", "version": 1, "job": "acme-senior-pm-payments",
       "company": "Acme", "title": "Senior PM, payments",
-      "summary": "Strong match · no gaps", "suggested": "prepare",
+      "level": "strong", "summary": "Strong match · no gaps", "suggested": "prepare",
       "details": [
         ["Why it matches", "Senior title, B2B payments, pay above your floor."],
         ["Gaps", "None."],

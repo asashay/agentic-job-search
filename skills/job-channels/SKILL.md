@@ -32,7 +32,7 @@ Find the recipe: `recipes/<name>.md` in the workspace, then [../job-track/refere
 
 Say these once, where they apply, before going further:
 
-- **LinkedIn messages:** LinkedIn's terms do not allow automated use, opening a conversation shows the sender it was read, and it is checked at most twice a day. Their call.
+- **LinkedIn messages:** LinkedIn is a protected site. Before setting the channel up, give the warning as `../job-sources/SKILL.md` step 3 lays it out, as a message of its own: its terms forbid automated use and the account could be restricted or closed. Add that opening a conversation shows the sender it was read, and that it is checked at most twice a day within the site's daily page limit. Set it up only on a clear yes.
 - **A work mailbox:** an employer's mail system may forbid this, and may show their employer what was searched. Suggest a personal address for a job search; if they still want it, it is their decision.
 
 ### 2. Agree the scope, before reading anything

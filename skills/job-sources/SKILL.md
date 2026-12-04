@@ -54,6 +54,7 @@ A source entry looks like this:
   | `custom` | Anything else |
 
 - `access` is `public` or `signed-in`.
+- `protected` and `terms` record what the site allows and the person's answer to the warning, as step 3 of building the plan describes. A `limits:` line is added only when the person asks for lower limits than the standard ones.
 - A company page read with the general `company-page` recipe also carries a `key:` line, saying in a few words how one job is told from another there, such as `- key: the number at the end of the job's link`. You work this out during the test read; the recipe says how. Runs follow it so that every run names a job the same way.
 - `last checked` and the `last run` mark on each search are written by lead runs, not by you. Leave them empty on a new entry.
 
@@ -98,13 +99,36 @@ Say which suggestions you already know how to read and which you would learn wit
 - **A target company's careers page:** you need its address. Ask the person for it, or look it up with a web search and check with them that it is the right company before using it.
 - **The web search catch-all** needs no address: its entry reads `where: web search`, and runs use the assistant's own web search, or a search engine the person names.
 
-### 3. Say what a restricted site involves
+### 3. Check each site's rules, and warn before adding a protected one
 
-When you suggest a site that is read through the person's own account, such as LinkedIn, or one whose terms are known to restrict automated reading, such as Indeed, put this in the same message as the suggestion, so they hear it before they answer. A public site read without signing in needs no caution. For a signed-in site whose terms you do not know, say that you have not checked them and that the account is theirs to risk.
+Do this for every site, whether you suggested it or the person named it, **before** you configure it, learn it or read anything on it.
 
-> One thing to know about LinkedIn and Indeed: their terms don't allow automated reading, even from your own browser, and on LinkedIn it's your account that's at stake. So it's your call. If you add one, I only read search results and postings there, slowly and in small numbers. I never apply, message, save or follow anything on the site.
+1. **Check its rules.** A built-in recipe says at its top whether the site's terms restrict automated use. For any other site, find its terms of use with a web search or on the site's own public pages, and look for what they say about automated access, bots, scraping or crawling. Note also whether it is read through the person's account.
+2. **Decide whether it is protected,** as "Protected sites" in `../job-discover/references/sources/README.md` defines it: its terms forbid or restrict automated use, it is read through their account, it shows human checks, or you could not find or read its terms. When in doubt, it is protected.
+3. **If it is protected, stop and warn.** Come back to the person with the warning as a message of its own, not folded into a list of suggestions, and ask for a clear yes or no. Offer the two answers as choices where the app can.
 
-Say it once. If they would rather not, leave the site out. The plan works without it. If their reason is that they want nothing automated on their accounts, do not suggest other sites that need an account either.
+   > **Warning: LinkedIn forbids automated use**
+   >
+   > LinkedIn's terms do not allow automated reading, even from your own browser while you are signed in. If LinkedIn notices, it can restrict, suspend or close your account. That risk is yours, and I can't remove it.
+   >
+   > If you go ahead, I keep it small: search results and postings only, at most 300 pages a day and 40 postings a run, with a pause of at least 5 seconds between pages, and I stop for the day at the first security check. I never apply, message, save or follow anything there.
+   >
+   > Do you want me to add LinkedIn as a source?
+
+   Name the site, say what its terms say in a sentence, and say what could happen to their account. If you could not read the terms, say that instead: "I couldn't find what this site allows, so I'd treat it the same way."
+4. **Add it only on a yes to that question.** A yes to the plan as a whole does not count, and neither does silence. On a no, leave the site out; the plan works without it. If their reason is that they want nothing automated on their accounts, do not suggest other sites that need an account either.
+5. **Record the answer on the source's entry:**
+
+   ```markdown
+   - protected: yes
+   - terms: forbid automated use · risk accepted by the person 2026-12-01
+   ```
+
+   A site that is not protected gets `- protected: no` and a `terms:` line saying what you found, such as `- terms: public job board, nothing against automated reading found 2026-12-01`. Runs apply the limits to every source marked `yes`.
+
+Warn once per site. Warn again only if the site shows a security check or a warning about automated activity, or if the person asks to read it more often or more heavily.
+
+**A source already in the plan with no `protected` line** was added before this check existed. The next time the plan is opened with the person, check it and warn in the same way; until then runs treat a signed-in source as protected.
 
 ### 4. Give each source its searches
 
@@ -152,7 +176,7 @@ Any change follows the same shape: say what you would change and show the lines 
 
 | They want to… | What to do |
 |---|---|
-| **Add a site or company** | If they ask for more sources without naming one, suggest some as step 2 of building the plan describes: by country, by field and, where they want remote work, remote job boards. Then work out its type and access. If a recipe exists, use it. If the address turns out to be a Greenhouse, Lever or Ashby board, use that recipe. Otherwise teach it: see [references/teaching-a-source.md](references/teaching-a-source.md). Test it, show samples, save on a yes |
+| **Add a site or company** | Check its rules first and warn if it is protected, as step 3 of building the plan describes; nothing is configured before their yes. If they ask for more sources without naming one, suggest some as step 2 of building the plan describes: by country, by field and, where they want remote work, remote job boards. Then work out its type and access. If a recipe exists, use it. If the address turns out to be a Greenhouse, Lever or Ashby board, use that recipe. Otherwise teach it: see [references/teaching-a-source.md](references/teaching-a-source.md). Test it, show samples, save on a yes |
 | **Add, drop or reword a search term** | Change the term, then rebuild the searches that use it on every source. Test the new searches. A new search has no `last run` mark, so its first run reads up to two weeks back |
 | **Pause a source** | Set `status: paused`. Runs skip it and nothing is lost: what it found stays in `seen.csv` and the tracker |
 | **Remove a source** | Offer pausing first. If they want it gone, delete the entry. Jobs it found stay where they are |
@@ -201,6 +225,8 @@ Then say what stands out, plainly: a source that reads a lot and shortlists noth
 
 - Add, change, pause or remove a source or a search without the person's yes.
 - Save a source you have not read successfully at least once.
+- Configure, learn or read a protected site before the person has answered its warning with a yes.
+- Raise a protected site's limits, or tell the person that reading it is safe.
 - Sign in, create an account, or get past a human check on any site.
 - Apply, save, follow or message on a site while testing it.
 - Record test results in `seen.csv` or the tracker.

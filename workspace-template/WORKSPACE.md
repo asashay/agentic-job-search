@@ -219,6 +219,8 @@ The minimum is one kind of role and one place.
 - type: saved-search
 - recipe: linkedin-jobs
 - access: signed-in
+- protected: yes
+- terms: forbid automated use · risk accepted by the person 2026-12-01
 - where: https://www.linkedin.com/jobs/search/
 - searches:
   - "senior product manager" · Berlin · hybrid or remote · posted in the past week · last run 2026-12-01 08:04
@@ -230,6 +232,7 @@ The minimum is one kind of role and one place.
 `state` is `active`, `paused` or `finished`, that one word with nothing after it, and only the person changes it. A source without a search box carries `look for:` instead of `searches:`. `status` is `active` or `paused`.
 
 - `recipe` names the instructions for reading that site: a file in the workspace's `recipes/` folder, or one built into `job-discover`.
+- `protected` is `yes` for a site whose terms forbid or restrict automated use, that is read through the person's account, or whose terms could not be checked; `terms` says what was found and when the person accepted the risk. Every run reads a protected site within fixed limits: at most 300 pages a day, about 40 postings a run, and a pause of at least 5 seconds between pages. A signed-in source with no `protected` line is treated as `yes`. An optional `limits:` line holds lower limits the person asked for.
 - `where` is the address to start from. A web search source says `where: web search`.
 - A company page read with the general `company-page` recipe also has a `key:` line, saying how one job is told from another there.
 - Each search is a search term plus that site's filters, on one line. A lead run adds `· last run` and the date and time the run started to the end of a search it has read to its stopping point. A search without that mark has never run. `· cut short` after the mark means the last run stopped before reaching the end of what was new, so the next run reads further back.
@@ -372,6 +375,7 @@ Where each part comes from:
 | An `input` item's `details` | The open questions in the form's own words, each with its options if it has any |
 | A reply's `details` | From the job's `messages.md`: `["Their message", …]` with its time and text in full; `["Draft reply", …]` in full; `["Goes out on", …]` with the channel and who it goes to; and `["Check", …]` with the item's note, if it has one. `summary` reads like `Draft: "Thursday at 10:00 works for me…" · version 2` |
 | An offer's `details` | What is offered, as written, the deadline, and the message it came in. It has no buttons: an offer is decided in a conversation |
+| A match's `level` | The tracker's `match` for that job: `strong` or `possible`. The page shows strong matches first, each level under its own heading |
 | A match's `details` | From the job's `evaluation.md` and `posting.md`: why it matches, the gaps, place, pay if stated, when it was posted, where it was found, how to apply, and the closing date if there is one. Its `links` point to the saved posting |
 | `waiting` | Set on an item the person has approved that has not gone out yet, for example "Approved, submits at your next chat"; the same text serves when they approved in a conversation and held off. An item with a `submit tried` line says "Submitted once, not confirmed. Tell me whether it arrived". If the skill that would submit or send it is missing from `skills/`, say that instead: "Approved, cannot be submitted from here yet". An item with `waiting` set is shown without buttons |
 | `drafting` | Tracker rows at `preparing · drafting`, each as `{ company, title }`, when the drafting skill exists. When it is missing, leave this empty: the page would say those jobs are being drafted, and they are not. They show under the `problem` item about drafting instead |

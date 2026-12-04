@@ -199,6 +199,16 @@ var GROUPS = [
   { kind: "question",    heading: "Questions for you", actions: [], inChat: "Answer in the chat" },
   { kind: "problem",     heading: "Things that need fixing", actions: [], inChat: "Sort out in the chat" }
 ];
+/* Matches are split by level under these headings, in this order. */
+var MATCH_LEVELS = [
+  { level: "strong",   heading: "Strong matches" },
+  { level: "possible", heading: "Possible matches" }
+];
+function levelOf(it) {
+  var lv = String(it.level || "").toLowerCase();
+  if (!lv) lv = (String(it.summary || "").match(/^\s*(strong|possible)\b/i) || ["", ""])[1].toLowerCase();
+  return MATCH_LEVELS.some(function (m) { return m.level === lv; }) ? lv : "";
+}
 /* The Interviews section. Its details come from the employer's emails.
    The button asks the assistant to write an interview brief. */
 var INTERVIEW_GROUP = { kind: "interview", heading: "Interviews",
@@ -340,8 +350,21 @@ function renderNeedsYou() {
        yet. They are named under the applications group and move up when ready. */
     var drafting = group.kind === "application" ? (data.drafting || []) : [];
     if (!mine.length && !drafting.length) return;
-    sec.appendChild(el("h3", {}, group.heading, el("span", { class: "n", text: String(mine.length) })));
-    mine.forEach(function (it) { sec.appendChild(renderItem(it, group)); });
+    /* Matches are shown in two groups, strong first. A match whose level is
+       not given goes by the first word of its summary, and failing that it is
+       listed under the plain heading. */
+    var parts = group.kind === "match" ? MATCH_LEVELS.map(function (lv) {
+      return { heading: lv.heading, items: mine.filter(function (it) { return levelOf(it) === lv.level; }) };
+    }) : [];
+    var grouped = parts.reduce(function (n, p) { return n + p.items.length; }, 0);
+    if (grouped < mine.length || !parts.length) {
+      parts.push({ heading: group.heading, items: mine.filter(function (it) { return !parts.length || !levelOf(it); }) });
+    }
+    parts.forEach(function (p) {
+      if (!p.items.length && !(drafting.length && p.heading === group.heading)) return;
+      sec.appendChild(el("h3", {}, p.heading, el("span", { class: "n", text: String(p.items.length) })));
+      p.items.forEach(function (it) { sec.appendChild(renderItem(it, group)); });
+    });
     if (drafting.length) {
       sec.appendChild(el("p", { class: "hint", text: "Being drafted, will appear here when ready: " +
         drafting.map(function (d) { return d.company + (d.title ? " · " + d.title : ""); }).join("; ") }));

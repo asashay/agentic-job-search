@@ -76,7 +76,7 @@ One page shows everything that is waiting for you, with a button for each decisi
 
 Below the decisions, the page also shows the funnel from postings read to offers, the applications in progress, and what each source and search has found.
 
-![The lower part of the dashboard with sample data: a funnel chart from shortlisted to offer with totals and the last 7 days, the number of applications in progress, a table of postings read and shortlisted for each source and search, and when the assistant last ran.](assets/dashboard-stats.png)
+![The lower part of the dashboard with sample data: a funnel chart from postings read to offer with totals and the last 7 days, the number of applications in progress, a table of postings read and shortlisted for each source and search, and when the assistant last ran.](assets/dashboard-stats.png)
 
 [Try the dashboard with sample data](https://asashay.github.io/agentic-job-search/workspace-template/dashboard.html).
 

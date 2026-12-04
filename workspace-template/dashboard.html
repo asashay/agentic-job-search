@@ -484,7 +484,9 @@ function renderFunnel() {
   if (!f || !f.stages || !f.stages.length) return null;
   var sec = el("section", {});
   var read = f.read || {};
-  sec.appendChild(el("h2", { text: "Funnel · " + num(read.total) + " postings read in total, " + num(read.week) + " in the last 7 days" }));
+  sec.appendChild(el("h2", { text: "Funnel" }));
+  var rows = (typeof read.total === "number" ? [{ name: "Read", total: read.total, week: read.week }] : []).concat(f.stages);
+  var first = rows.length - f.stages.length;
   var grid = el("div", { class: "funnel" });
   grid.appendChild(el("span", {}));
   grid.appendChild(el("span", { class: "h legend" },
@@ -493,11 +495,11 @@ function renderFunnel() {
   grid.appendChild(el("span", { class: "h r", text: "Total" }));
   grid.appendChild(el("span", { class: "h r", text: "Last 7 days" }));
   grid.appendChild(el("span", { class: "h r conv", text: "From previous" }));
-  var max = Math.max.apply(null, f.stages.map(function (s) { return s.total || 0; })) || 1;
-  f.stages.forEach(function (s, i) {
+  var max = Math.max.apply(null, rows.map(function (s) { return s.total || 0; })) || 1;
+  rows.forEach(function (s, i) {
     var total = s.total || 0, week = Math.min(s.week || 0, total), earlier = total - week;
-    var prev = i === 0 ? read.total : f.stages[i - 1].total;
-    var conv = prev ? Math.round(100 * total / prev) + "%" + (i === 0 ? " of read" : "") : "";
+    var prev = i === 0 ? 0 : rows[i - 1].total;
+    var conv = prev ? Math.round(100 * total / prev) + "%" + (i === first && first ? " of read" : "") : "";
     var bar = el("div", { class: "bar", style: "width:" + (100 * total / max).toFixed(1) + "%",
       title: s.name + ": " + total + " in total, " + week + " in the last 7 days" });
     if (earlier > 0) bar.appendChild(el("span", { class: "earlier", style: "flex:" + earlier }));

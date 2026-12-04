@@ -195,12 +195,13 @@ It has four parts, because it answers four different questions:
 
  [ Send to assistant ]   2 of 10 decided · 1 request
 
- Funnel · 412 postings read in total, 96 in the last 7 days
+ Funnel
                                                        Total   Last 7 days   From previous
- Shortlisted   ████████████████████████████████▓▓▓▓▓▓▓▓   58        12       14% of read
- Confirmed     ███████████▓▓▓▓                            21         5       36%
- Applied       ███████▓▓▓                                 14         4       67%
- Interviewing  █▓                                          4         2       29%
+ Read          ███████████████████████████████▓▓▓▓▓▓▓▓▓  412        96
+ Shortlisted   ████▓                                      58        12       14% of read
+ Confirmed     █▓                                         21         5       36%
+ Applied       █▓                                         14         4       67%
+ Interviewing  ▓                                           4         2       29%
  Offer         ▓                                           1         1       25%
                █ earlier   ▓ last 7 days
 

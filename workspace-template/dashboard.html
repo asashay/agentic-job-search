@@ -146,6 +146,14 @@ button.link:hover { background: transparent; }
 .collist h3 { margin: 12px 0 6px; }
 .crow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; border-top: 1px solid var(--line); padding: 8px 0; font-size: 14px; }
 .crow .sub { display: inline; }
+.stats { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, auto); gap: 0; font-size: 14px; margin-top: 12px; }
+.stats > span { padding: 7px 0 7px 20px; border-top: 1px solid var(--line); }
+.stats .h { font-size: 12px; color: var(--text-2); border-top: none; }
+.stats .r { text-align: right; }
+.stats .src { font-weight: 600; padding-left: 0; }
+.stats .h:first-child { padding-left: 0; }
+.stats .q { padding-left: 16px; color: var(--text-2); }
+.stats .zero { color: var(--danger); }
 .runs { font-size: 12px; color: var(--text-3); margin-top: 28px; }
 
 @media (max-width: 620px) {
@@ -167,7 +175,7 @@ button.link:hover { background: transparent; }
 var SETTINGS = {
   title: "Job search",
   // Which sections to show, in this order. Remove one to hide it.
-  sections: ["needsYou", "interviews", "send", "funnel", "board", "runs"],
+  sections: ["needsYou", "interviews", "send", "funnel", "board", "searches", "runs"],
   // How often to look for fresh data, in seconds.
   refreshSeconds: 60,
   // File names. Change these only if the assistant's files are renamed too.
@@ -308,7 +316,7 @@ function render() {
     el("span", { class: "muted", text: "Updated " + when(data.updated) })));
   if (data.sample) app.appendChild(el("p", { class: "banner", text: "This is sample data. The assistant replaces it after its first run." }));
   SETTINGS.sections.forEach(function (name) {
-    var part = { needsYou: renderNeedsYou, interviews: renderInterviews, send: renderSend, funnel: renderFunnel, board: renderBoard, runs: renderRuns }[name];
+    var part = { needsYou: renderNeedsYou, interviews: renderInterviews, send: renderSend, funnel: renderFunnel, board: renderBoard, searches: renderSearches, runs: renderRuns }[name];
     if (part) { var node = part(); if (node) app.appendChild(node); }
   });
 }
@@ -534,6 +542,41 @@ function renderBoard() {
     });
     sec.appendChild(list);
   });
+  return sec;
+}
+
+function renderSearches() {
+  var sources = data.searches || [];
+  if (!sources.length) return null;
+  var open = !!openCols["__searches"];
+  var count = sources.reduce(function (n, s) { return n + ((s.searches || []).length || 1); }, 0);
+  var sec = el("section", {}, el("h2", { text: "Where the matches come from" }));
+  sec.appendChild(el("div", { class: "tiles" },
+    el("button", { class: "tile" + (open ? " open" : ""), "aria-expanded": String(open),
+        onclick: function () { openCols["__searches"] = !open; render(); } },
+      el("span", { class: "tile-n", text: String(count) }),
+      el("span", { class: "tile-l", text: count === 1 ? "search" : "searches" }),
+      el("span", { class: "chev", "aria-hidden": "true", text: open ? "▾" : "▸" }))));
+  if (!open) return sec;
+  var grid = el("div", { class: "stats" });
+  ["", "Read", "Last 7 days", "Shortlisted", "Hit rate"].forEach(function (h, i) {
+    grid.appendChild(el("span", { class: "h" + (i ? " r" : ""), text: h }));
+  });
+  function line(row, cls) {
+    var read = row.read || 0, short = row.shortlisted || 0;
+    var dead = read >= 10 && short === 0;
+    grid.appendChild(el("span", { class: cls, text: row.name || "" }));
+    grid.appendChild(el("span", { class: "r", text: num(read) }));
+    grid.appendChild(el("span", { class: "r", text: num(row.week) }));
+    grid.appendChild(el("span", { class: "r" + (dead ? " zero" : ""), text: num(short) + (row.strong ? " (" + num(row.strong) + " strong)" : "") }));
+    grid.appendChild(el("span", { class: "r muted", text: read ? Math.round(100 * short / read) + "%" : "" }));
+  }
+  sources.forEach(function (s) {
+    line(s, "src");
+    (s.searches || []).forEach(function (q) { line(q, "q"); });
+  });
+  sec.appendChild(grid);
+  sec.appendChild(el("p", { class: "hint", text: "Read is postings read for the first time. Hit rate is the share of those that were shortlisted. A search that has read 10 or more and shortlisted none is marked." }));
   return sec;
 }
 

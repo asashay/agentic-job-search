@@ -57,6 +57,14 @@
               Only stages where the person is waiting on the employer belong
               here: applied and interviewing. Preparing is not a group, because
               everything in it that needs the person is under needsYou
+    searches  what each source and each search has found, for the section
+              "Where the matches come from". One entry per source in the search
+              plan: name, read (postings read for the first time, in total),
+              week (those in the last 7 days), shortlisted, strong (how many of
+              the shortlisted are strong matches), and searches: the same
+              figures for each search on that source, named as in the search
+              column of seen.csv. A source read by a "look for" line has no
+              searches
     runs      one line per routine saying when it last ran and what it did
 */
 window.DASHBOARD_DATA = {
@@ -166,6 +174,21 @@ window.DASHBOARD_DATA = {
       { "company": "Wingtip",       "title": "Group PM",          "status": "Reply drafted · decide above" },
       { "company": "Fourth Coffee", "title": "Product lead",      "status": "Round 1 held · awaiting result" }
     ] }
+  ],
+  "searches": [
+    { "name": "linkedin-jobs", "read": 188, "week": 44, "shortlisted": 31, "strong": 9, "searches": [
+      { "name": "\"senior product manager\"", "read": 121, "week": 28, "shortlisted": 26, "strong": 8 },
+      { "name": "\"group product manager\"",  "read": 67,  "week": 16, "shortlisted": 5,  "strong": 1 }
+    ] },
+    { "name": "stepstone", "read": 141, "week": 33, "shortlisted": 19, "strong": 5, "searches": [
+      { "name": "\"senior product manager\"", "read": 96, "week": 22, "shortlisted": 17, "strong": 5 },
+      { "name": "\"group product manager\"",  "read": 45, "week": 11, "shortlisted": 2,  "strong": 0 }
+    ] },
+    { "name": "web-search", "read": 62, "week": 14, "shortlisted": 4, "strong": 1, "searches": [
+      { "name": "\"senior product manager\"", "read": 40, "week": 9, "shortlisted": 4, "strong": 1 },
+      { "name": "\"group product manager\"",  "read": 22, "week": 5, "shortlisted": 0, "strong": 0 }
+    ] },
+    { "name": "acme-careers", "read": 21, "week": 5, "shortlisted": 4, "strong": 2, "searches": [] }
   ],
   "runs": [
     "Leads checked 2026-12-01 08:04 · 24 new, 7 shortlisted",

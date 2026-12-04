@@ -33,7 +33,7 @@ There is no workspace yet to record this in. Record it as soon as step 2 has cre
 1. Offer the default place: a folder called `workspace` inside the skills folder. If they would rather keep it elsewhere, use the folder they name, as long as you can read and write there.
 2. Copy everything in `workspace-template/` into it.
 3. If the workspace is not the default folder, write its full path into `workspace-location.txt` in the skills folder.
-4. Replace the sample data. `dashboard-data.js` ships with made-up jobs so the page has something to show. Rewrite it now with real, empty data: keep the comment at the top, set `"sample": false`, set `"updated"` to now, and leave `needsYou`, `interviews`, `drafting` and `runs` empty, `board` with its two groups at a count of 0, and the funnel numbers at zero. Otherwise the person opens their dashboard and sees jobs that do not exist.
+4. Replace the sample data. `dashboard-data.js` ships with made-up jobs so the page has something to show. Rewrite it now with real, empty data: keep the comment at the top, set `"sample": false`, set `"updated"` to now, and leave `needsYou`, `interviews`, `drafting`, `searches` and `runs` empty, `board` with its two groups at a count of 0, and the funnel numbers at zero. Otherwise the person opens their dashboard and sees jobs that do not exist.
 5. Tell them where the folder is, and that `dashboard.html` in it is a page they can open in their browser at any time. It is theirs to change.
 6. Mark steps 1 and 2 `done` in `setup.md`.
 

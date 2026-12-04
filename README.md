@@ -74,7 +74,7 @@ One page shows everything that is waiting for you, with a button for each decisi
 - **Submitting still happens with you:** an application you approve here is filled in and submitted in a conversation, with the form in front of you.
 - **It is yours:** the page is a plain HTML file in your folder, and you can change it.
 
-Below the decisions, the page also shows the funnel from postings read to offers, and the applications in progress.
+Below the decisions, the page also shows the funnel from postings read to offers, the applications in progress, and what each source and search has found.
 
 ![The lower part of the dashboard with sample data: a funnel chart from shortlisted to offer with totals and the last 7 days, the number of applications in progress, and when the assistant last ran.](assets/dashboard-stats.png)
 

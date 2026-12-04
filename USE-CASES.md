@@ -319,8 +319,10 @@ Every run of a routine, scheduled or asked for, ends by recording what it did in
 - shortlisted: 7 (3 strong, 4 possible)
 - no match: 17
 - inbox items added: 8
-- by source (seen / new / shortlisted):
+- by source and search (seen / new / shortlisted):
   - linkedin-jobs: 61 / 9 / 4
+    - "senior product manager": 40 / 6 / 4
+    - "group product manager": 21 / 3 / 0
   - stepstone: 48 / 11 / 2
   - web-search: 30 / 3 / 0
   - acme-careers: 3 / 1 / 1

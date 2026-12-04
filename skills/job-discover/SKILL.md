@@ -48,7 +48,7 @@ Take the sources in `search-plan.md` whose `status` is `active`, in order.
 3. **Known:** skip it. Do not open it. Count it as already known.
 4. **Unknown:** open it, read it and record the result, as steps 3 and 4 below describe, before going on.
 
-**Record as you go.** Each posting's result is written to `seen.csv` as soon as it is decided, not at the end of the pass. A posting that turns up again in the next search is then found by its key and skipped, and an interrupted run loses nothing.
+**Record as you go.** Each posting's result is written to `seen.csv` as soon as it is decided, not at the end of the pass, with the search that found it in the `search` column, as `WORKSPACE.md` describes. A posting that turns up again in the next search is then found by its key and skipped, and an interrupted run loses nothing.
 
 ### When to stop reading a search
 

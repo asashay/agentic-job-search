@@ -11,7 +11,7 @@ Every figure is for a period with a first and a last day, both included. "In tot
 | Answered by a person | Applied jobs where a person on the employer's side got in touch: an incoming message of kind `message`, `interview invitation`, `interview update`, `task` or `offer`, or a `told by you` entry about contact from them, by the date of the first one. A rejection counts only when a named person sent it, not a no-reply address. A message noted as possibly not from the employer does not count |
 | Closed, by reason | Tracker rows at `closed`, by `step` and `stage_since`: `rejected`, `no-response`, `skipped`, `expired`, `no-match`, `withdrawn` |
 | Per source | New: rows in `seen.csv` by `source` and `first_seen`; the file holds each posting once. Seen in lists: the sum of that source's "postings seen" over the lead runs' entries, which counts a posting again each time a run meets it, so it is not the "Postings read" of the numbers table and is larger; leave the column out where the entries do not give it per source. Shortlisted: tracker rows by `source` and `found_on`, with `match`. What the person did: those rows' `reached` and `step` now: `preparing` or further is "prepared", `closed · skipped` is "skipped", `shortlisted · to-confirm` is "undecided" |
-| Per search | Tracked jobs only: the `search` line in each job's `posting.md`. Postings a search read and rejected are not kept per search, so say "shortlisted per search", not a rate |
+| Per search | Rows in `seen.csv` by `source`, `search` and `first_seen`: new is every `tracked` or `no-match` row, shortlisted the `tracked` ones, no match the rest. What the person did with the shortlisted ones comes from the tracker, as for a source. Rows with no `search` value were written before it was recorded: count them on one line, "search not recorded" |
 | Runs | Entries in `routine-log.md` by routine and status, by the date in the heading. A late run, whose notes begin with `late run`, is a run like any other, and the days it stood in for are listed as caught up late, not as missing: a day is missing only when no run, on time or late, covers it. An entry written during a conversation is counted apart from the scheduled ones. Missing runs are counted from a routine's first entry in the log, or from the date on step 7's line if that is later. The sums of a routine's own lines, such as postings seen or messages read, come from those entries |
 | Scheduled | Step 7's line in `setup.md` |
 | Skip reasons | The `notes` of rows at `closed · skipped`, and the log line that closed them |
@@ -100,7 +100,11 @@ search has found nothing you wanted in three weeks.
 | brightboard | 84 | 20 | 9 (2 strong) | 4 | 3 | 2 |
 | litware-careers | 12 | 2 | 2 (1 strong) | 1 | 0 | 1 |
 
-Shortlisted per search: "senior product manager" 10, "head of product" 0 (61 postings read in total over three weeks).
+| Search | New | Shortlisted | No match | You prepared | You skipped |
+|---|---|---|---|---|---|
+| brightboard · "senior product manager" | 14 | 9 (2 strong) | 5 | 4 | 3 |
+| brightboard · "head of product" | 6 | 0 | 6 | 0 | 0 |
+| litware-careers · look for | 2 | 2 (1 strong) | 0 | 1 | 0 |
 
 ## Why you skipped
 - Pay too low: 4 of 6.

@@ -188,14 +188,14 @@ If the roles, places or work mode in `goal.md` changed, compare the plan with th
 
 ## Which sources are working
 
-When the person asks, work it out from `seen.csv` and `tracker.csv`. For each source:
+When the person asks, work it out from `seen.csv` and `tracker.csv`. For each source, and for each search on it, using the `search` column of `seen.csv`:
 
 - postings read, and how many of those in the last four weeks: rows in `seen.csv` with that source
 - how many were shortlisted: rows with result `tracked`
 - how many led to an application or further: tracker rows from that source whose `reached` is `applied` or later
 - when it was last checked, and whether it has an open `problem` item
 
-Then say what stands out, plainly: a source that reads a lot and shortlists nothing, a source that has gone quiet, a term that only produces off-target results. Offer the change; do not make it.
+Then say what stands out, plainly: a source that reads a lot and shortlists nothing, a source that has gone quiet, a search whose postings are all ruled out, and what the commonest `reason` on those rows is, since that says how to reword it. Offer the change; do not make it.
 
 ## What you never do here
 

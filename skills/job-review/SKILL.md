@@ -35,7 +35,7 @@ Then work out these parts. Leave a part out when it has nothing in it.
 | **The numbers** | Postings read, shortlisted, confirmed, applied, answered by a person, interviewing, offers, and how jobs closed: for this period, for the one before, and in total |
 | **Waiting for you** | Open inbox items by kind, with the oldest of each. A reply an employer is waiting for comes first |
 | **Stalled** | Jobs that have sat too long at a step, each named, with since when and what would move it. The limits are in the reference |
-| **Where the matches come from** | Per source: postings read, new, shortlisted, and what the person did with those: prepared, skipped, still undecided. Per search, where the files can tell |
+| **Where the matches come from** | Per source: postings read, new, shortlisted, and what the person did with those: prepared, skipped, still undecided. The same per search, so a search that finds nothing useful can be reworded or dropped |
 | **Why you skipped** | The reasons given for skipped matches, grouped, when three or more share one |
 | **Replies** | Of the applications sent, how many got a person's answer, a rejection, an interview, or silence; and whether a channel is reading replies at all |
 | **Routines** | For each scheduled routine: what was scheduled, how many runs are in the log, and which days are missing or were cut short |

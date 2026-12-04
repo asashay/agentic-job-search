@@ -6,7 +6,7 @@ The numbers are **counted, never estimated**. Keep a running tally from the firs
 
 ## What to count
 
-Keep each of these per source, and add them up at the end.
+Keep each of these per search, add the searches up for each source, and add the sources up at the end. A posting belongs to the search whose list it was first met in.
 
 | Count | Add one when |
 |---|---|
@@ -48,17 +48,24 @@ Add it to the end of `routine-log.md`:
 - shortlisted: 7 (3 strong, 4 possible)
 - no match: 17
 - inbox items added: 8
-- by source (seen / new / shortlisted):
+- by source and search (seen / new / shortlisted):
   - linkedin-jobs: 61 / 9 / 4
+    - "senior product manager": 40 / 6 / 4
+    - "group product manager": 21 / 3 / 0
   - stepstone: 48 / 11 / 2
+    - "senior product manager": 30 / 8 / 2
+    - "group product manager": 18 / 3 / 0
   - web-search: 30 / 3 / 0
+    - "senior product manager": 30 / 3 / 0
   - acme-careers: 3 / 1 / 1
 - notes: first run of "group product manager" on linkedin-jobs, read two weeks back.
 ```
 
 The heading is the date and time the run started, the routine's name, and its status. Every time written during a run, such as the `last run` marks, is that same start time. A pass the person asked for in a conversation is logged the same way, with the name `find-leads`.
 
-"Sources checked" is counted out of the active sources. A paused source is not part of the total and gets no line under "by source".
+"Sources checked" is counted out of the active sources. A paused source is not part of the total and gets no line under "by source and search".
+
+Each search gets a line under its source, named as in the `search` column of `seen.csv`. A source read by a `look for:` line has no searches and gets its own line only. A source's searches add up to the source's line.
 
 | Status | When |
 |---|---|
@@ -80,7 +87,7 @@ The heading is the date and time the run started, the routine's name, and its st
 
 ## Rules
 
-- **Zero is written as zero.** A source that returned nothing still gets its line under "by source".
+- **Zero is written as zero.** A source or a search that returned nothing still gets its line.
 - **A sudden drop is a warning.** If a source that has been returning postings returns none, raise a `problem` item for it as well as recording the zero.
 - **One entry per run**, even a stopped one. A missing entry is how a silent failure looks, and the guide relies on that.
 - **"Waiting for the person"** in the closing message is the number of open items in `inbox.md`, of every kind.

@@ -285,10 +285,11 @@ A job id is the company plus the role, in lowercase with hyphens and no punctuat
 
 ### `seen.csv`
 
-Columns: `key, source, first_seen, result, job, company, title, place, url, reason`.
+Columns: `key, source, first_seen, result, job, company, title, place, url, reason, search`.
 
 - `key` is a prefix and the posting's ID. The prefix is the recipe's name for a site with its own recipe, as in `linkedin-jobs:3791234567`. For a company page read with the general `company-page` recipe it is the source's name, as in `acme-careers:8841`, because that recipe serves many companies.
 - `result` is `tracked` (has a tracker row; `job` names it), `same-job` (another key for a posting already seen; `reason` may name the first key), or `no-match` (`reason` says why in one line).
+- `search` is the search that first met the posting: its term, with the place added when the plan runs that term for more than one place on the source, as in `"senior product manager" · Berlin`. It is `look for` on a source read by a `look for:` line, and empty for a posting the person or a recruiter brought. It is what lets each search be judged by what it found, so every new row has it. A row written before this column existed has none, and counts as "search not recorded".
 - One row per key. If a key is ever found twice, the first row counts.
 - Look a key up by searching the file for it. Do not read the whole file and compare by eye.
 - A posting that could not be read is not added, so it is tried again.
@@ -349,6 +350,10 @@ One entry per run, newest last.
 - shortlisted: 7 (3 strong, 4 possible)
 - no match: 17
 - inbox items added: 8
+- by source and search (seen / new / shortlisted):
+  - linkedin-jobs: 61 / 9 / 4
+    - "senior product manager": 40 / 6 / 4
+    - "group product manager": 21 / 3 / 0
 ```
 
 Each routine has its own lines: `find-leads` as above, `prepare-drafts` as `job-prepare-application` lays out, `check-replies` as `job-track` lays out, where a run that found nothing new writes one short entry with the status `nothing new`, and `weekly-review` as `job-review` lays out. The status is `complete`, `partial` (a source, or a search's results list, could not be read; name it), `nothing to do`, or `stopped` (give the reason). Single postings that could not be read are counted as `blocked` and do not make a run partial. Numbers are counted, never estimated, and must add up before the entry is written.

@@ -180,8 +180,6 @@ var SETTINGS = {
   openAssistantOnSend: true,
   // What the assistant is asked to do. Keep it in step with the link in the data.
   sendRequest: "Process my dashboard decisions and prepare the applications I asked for",
-  // The longest request "Discuss in chat" puts into a link, in characters.
-  discussMaxLength: 1800,
   // How often to look for fresh data, in seconds.
   refreshSeconds: 60,
   // File names. Change these only if the assistant's files are renamed too.
@@ -651,19 +649,16 @@ function openAssistant(request) {
 /* "Discuss in chat" on an item that is answered in a conversation: open the
    assistant on a new session that names the job and carries its questions. */
 function discussRequest(it) {
-  var lines = ["Let's go through what is waiting on " + (it.company || "") + (it.title ? " · " + it.title : "") +
-    " (job " + (it.job || "") + ", inbox item " + it.item + "). Take the points one at a time and record my answers."];
-  (it.summary ? [["", it.summary]] : []).concat(it.details || []).forEach(function (pair, i) {
-    lines.push((it.summary ? (i ? "(" + i + ") " : "") : "(" + (i + 1) + ") ") + (pair[0] ? pair[0] + ": " : "") + String(pair[1]).replace(/\s+/g, " "));
-  });
-  /* One line, because a link may refuse a request that holds line breaks. */
-  var text = lines.join(" ");
-  return text.length > SETTINGS.discussMaxLength ? text.slice(0, SETTINGS.discussMaxLength) + " (The rest is in the inbox item.)" : text;
+  /* Short on purpose: the assistant reads the item from the files and lays the
+     questions out itself, which is easier to read than a long pasted block. */
+  return "Let's go through what is waiting on " + (it.company || "") + (it.title ? " · " + it.title : "") +
+    " (job " + (it.job || "") + ", inbox item " + it.item + "). First show me its questions as a short numbered list. " +
+    "Then ask them one at a time and record each answer. I may answer by text or by voice.";
 }
 function discuss(it) {
   var request = discussRequest(it);
   if (openAssistant(request)) {
-    setMessage("Opening your assistant on " + (it.company || "this item") + ". If the questions are not filled in there, paste them (they are copied) and press Enter.", false);
+    setMessage("Opening your assistant on " + (it.company || "this item") + ". If the request is not filled in there, paste it (it is copied) and press Enter.", false);
     render(); return;
   }
   var body = request;

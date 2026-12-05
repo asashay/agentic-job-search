@@ -60,7 +60,7 @@ Every conversation and every scheduled run begins with these two things, in this
 
 ### 1. Carry out choices sent from the dashboard
 
-A session opened by "Discuss in chat" on the dashboard starts with a message that names one job and inbox item and lists its questions. Go straight to that item: read it and the job's files, take its points one at a time, offer choices to pick from where an answer can be picked, and record each answer as it is given. The text in the message is a copy of the item for the person's convenience; the item in `inbox.md` is what counts.
+A session opened by "Discuss in chat" on the dashboard starts with a message that names one job and inbox item. Go straight to that item: read it and the job's files, then show its questions as a short numbered list, one line each, with anything marked "Check this" after them. Then ask them one at a time, in plain words short enough to be read aloud, offer choices to pick from where an answer can be picked, and record each answer as it is given. The person may be answering by voice, so take a spoken, loosely worded answer, say back in a line what you recorded, and move to the next.
 
 Do this whenever `decisions.csv` has a row below its header. A session opened by the dashboard's Send button starts with "Process my dashboard decisions and prepare the applications I asked for": carry the choices out, then draft each application they chose to prepare with `../job-prepare-application/SKILL.md` without asking again, rewriting `dashboard-data.js` after each one so the page shows it. Also do it when the person pastes the same rows into the chat, which is what the dashboard's Send does when the browser cannot write the file.
 

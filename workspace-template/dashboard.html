@@ -655,7 +655,7 @@ function discussRequest(it) {
      once without first reading the files. One line, because a link may refuse
      a request that holds line breaks. */
   var text = (it.company || "") + (it.title ? " · " + it.title : "") + " (" + it.item + "). " +
-    "Retype these as a clean numbered list, then ask me one at a time:";
+    "Retype these as a clean numbered list. I will answer them all in one go:";
   (it.details || []).forEach(function (pair, i) {
     text += " (" + (i + 1) + ") " + (pair[0] && !/^(the )?question$/i.test(pair[0]) ? pair[0] + ": " : "") + String(pair[1]).replace(/\s+/g, " ");
   });

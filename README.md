@@ -71,7 +71,7 @@ One page shows everything that is waiting for you, with a button for each decisi
 - **Keep it handy:** bookmark the page or pin the tab, and it is one click away from then on.
 - **It stays current:** the assistant rewrites the page's data after every run.
 - **Decide:** click a row to see the details, pick a button, then press **Send to assistant**. This opens a new session in your assistant's app that carries them out at once. A job you asked it to prepare shows as "Preparing…" until the draft is ready.
-- **Talk it through:** a question only you can answer has a **Discuss in chat** button. It opens a new session in your assistant's app, in your job search folder, with that job's questions. The assistant lays them out and takes them one at a time, by text or voice.
+- **Talk it through:** a question only you can answer has a **Discuss in chat** button. It opens a new session in your assistant's app, in your job search folder, with that job's questions. You answer them all in one go, typed or spoken, and the assistant shows the drafted answers for you to confirm.
 - **Submitting still happens with you:** an application you approve here is filled in and submitted in a conversation, with the form in front of you.
 - **It is yours:** the page is a plain HTML file in your folder, and you can change it.
 

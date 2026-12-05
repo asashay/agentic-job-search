@@ -60,7 +60,13 @@ Every conversation and every scheduled run begins with these two things, in this
 
 ### 1. Carry out choices sent from the dashboard
 
-A session opened by "Discuss in chat" on the dashboard starts with a message that names one job and inbox item and carries its questions. Answer at once, before reading any file: retype the questions as a short numbered list, one line each, with anything marked "Check this" after them. The person is waiting, and the message already holds what you need for that. Read the item and the job's files only when you come to record an answer, or when the message says the rest is in the inbox item. Then ask the questions one at a time, in plain words short enough to be read aloud, offer choices to pick from where an answer can be picked, and record each answer as it is given. The person may be answering by voice, so take a spoken, loosely worded answer, say back in a line what you recorded, and move to the next.
+A session opened by "Discuss in chat" on the dashboard starts with a message that names one job and inbox item and carries its questions. The person answers them all at once, so do it in three steps:
+
+1. **Show the list, at once.** Before reading any file, retype the questions as a short numbered list, one line each, with anything marked "Check this" after them. End with one line: they can answer everything in one go, typed or spoken, in any order. Ask nothing else yet.
+2. **Draft every answer from what they said.** Their reply may be one long, loosely worded message that covers the questions out of order. Now read the item and the job's files. Work out which part answers which question, and write each answer as it would go on the form, using only what they said and what `profile.md` holds. Add nothing they did not say. A question their reply did not cover stays open; do not fill it in.
+3. **Show the drafted answers and ask once.** List each question with its drafted answer under it, then the ones still open. Ask them to confirm or say what to change. Offer the two as choices where the app can. On a change, redraft only what they named and show it again. Record the answers only on their yes, as `../job-prepare-application/SKILL.md` describes for answers the person gives, and say what is still open.
+
+Go one question at a time only if they ask for that.
 
 Do this whenever `decisions.csv` has a row below its header. A session opened by the dashboard's Send button starts with "Process my dashboard decisions and prepare the applications I asked for": carry the choices out, then draft each application they chose to prepare with `../job-prepare-application/SKILL.md` without asking again, rewriting `dashboard-data.js` after each one so the page shows it. Also do it when the person pastes the same rows into the chat, which is what the dashboard's Send does when the browser cannot write the file.
 

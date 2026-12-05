@@ -60,7 +60,7 @@ Every conversation and every scheduled run begins with these two things, in this
 
 ### 1. Carry out choices sent from the dashboard
 
-Do this whenever `decisions.csv` has a row below its header. Also do it when the person pastes the same rows into the chat, which is what the dashboard's Send does when the browser cannot write the file.
+Do this whenever `decisions.csv` has a row below its header. A session opened by the dashboard's Send button starts with "Process my dashboard decisions and prepare the applications I asked for": carry the choices out, then draft each application they chose to prepare with `../job-prepare-application/SKILL.md` without asking again, rewriting `dashboard-data.js` after each one so the page shows it. Also do it when the person pastes the same rows into the chat, which is what the dashboard's Send does when the browser cannot write the file.
 
 For each row:
 

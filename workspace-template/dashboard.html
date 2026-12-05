@@ -176,6 +176,10 @@ var SETTINGS = {
   title: "Job search",
   // Which sections to show, in this order. Remove one to hide it.
   sections: ["needsYou", "interviews", "send", "funnel", "board", "searches", "runs"],
+  // After Send, open the assistant's app on a new session, when it gives a link.
+  openAssistantOnSend: true,
+  // What the assistant is asked to do. Keep it in step with the link in the data.
+  sendRequest: "Process my dashboard decisions and prepare the applications I asked for",
   // How often to look for fresh data, in seconds.
   refreshSeconds: 60,
   // File names. Change these only if the assistant's files are renamed too.
@@ -361,14 +365,19 @@ function renderNeedsYou() {
       parts.push({ heading: group.heading, items: mine.filter(function (it) { return !parts.length || !levelOf(it); }) });
     }
     parts.forEach(function (p) {
-      if (!p.items.length && !(drafting.length && p.heading === group.heading)) return;
+      if (!p.items.length) return;
       sec.appendChild(el("h3", {}, p.heading, el("span", { class: "n", text: String(p.items.length) })));
       p.items.forEach(function (it) { sec.appendChild(renderItem(it, group)); });
     });
-    if (drafting.length) {
-      sec.appendChild(el("p", { class: "hint", text: "Being drafted, will appear here when ready: " +
-        drafting.map(function (d) { return d.company + (d.title ? " · " + d.title : ""); }).join("; ") }));
-    }
+    if (drafting.length && !mine.length) sec.appendChild(el("h3", {}, group.heading, el("span", { class: "n", text: "0" })));
+    drafting.forEach(function (d) {
+      sec.appendChild(el("div", { class: "item" }, el("div", { class: "row" },
+        el("span", { class: "head", style: "cursor:default;font-size:14px" },
+          el("span", { class: "chev", "aria-hidden": "true" }),
+          el("span", {}, el("span", { class: "name", text: d.company || "" }), d.title ? " · " + d.title : "",
+            el("span", { class: "sub", text: "The assistant is drafting this application. It moves up when it is ready to check." }))),
+        el("span", { class: "state", text: "Preparing…" }))));
+    });
   });
   return sec;
 }
@@ -612,6 +621,18 @@ function renderRuns() {
 }
 
 /* ---------- sending decisions ---------- */
+/* After a send, open the assistant's app on a new session that carries out the
+   choices, using the link the assistant wrote into the data. Only the link
+   forms listed here are opened. The request is also copied, for an app whose
+   link cannot carry it. */
+var ASSISTANT_LINKS = [/^claude:\/\/code\/new\?/, /^codex:\/\/new\?/, /^kimi-work:\/\/home$/];
+function openAssistant() {
+  var link = String(data.sendLink || "");
+  if (!SETTINGS.openAssistantOnSend || !ASSISTANT_LINKS.some(function (re) { return re.test(link); })) return false;
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SETTINGS.sendRequest).catch(function () {}); } catch (e) {}
+  window.location.href = link;
+  return true;
+}
 function setMessage(text, error) { message = { text: text, error: !!error }; }
 
 /* The snapshot lists every item shown. Only explicit choices are decisions;
@@ -650,6 +671,7 @@ function send() {
     var left = (data.needsYou || []).filter(function (it) { return actionable(it) && !choices[keyOf(it)]; }).length;
     var n = pending.length;
     var said = "Sent " + n + (n === 1 ? " choice. " : " choices. ") + left + " left undecided, still waiting.";
+    if (openAssistant()) said += " Opening your assistant: if the request is not filled in there, paste it (it is copied) and press Enter.";
     if (how === "copied") said = n + (n === 1 ? " choice" : " choices") + " copied. Paste into the chat to send. " + left + " left undecided.";
     if (how === "shown") said = "Copy the text below into the chat to send. " + left + " left undecided.";
     setMessage(said, false); render();

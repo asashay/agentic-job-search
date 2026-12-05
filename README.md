@@ -70,7 +70,7 @@ One page shows everything that is waiting for you, with a button for each decisi
 - **Open it:** run `/job-search-dashboard` in Claude, `$job-search-dashboard` in ChatGPT or `/skill:job-search-dashboard` in Kimi, and it opens in your browser. You can also double-click `dashboard.html` in your data folder.
 - **Keep it handy:** bookmark the page or pin the tab, and it is one click away from then on.
 - **It stays current:** the assistant rewrites the page's data after every run.
-- **Decide:** click a row to see the details, pick a button, then press **Send to assistant**. The assistant carries out your choices at its next run or conversation.
+- **Decide:** click a row to see the details, pick a button, then press **Send to assistant**. This opens a new session in your assistant's app that carries them out at once. A job you asked it to prepare shows as "Preparing…" until the draft is ready.
 - **Submitting still happens with you:** an application you approve here is filled in and submitted in a conversation, with the form in front of you.
 - **It is yours:** the page is a plain HTML file in your folder, and you can change it.
 

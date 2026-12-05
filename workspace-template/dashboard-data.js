@@ -33,7 +33,11 @@
                            finished acting, for example an approved application
                            waiting to be submitted
     drafting  applications the assistant is still drafting: company and title.
-              They need nothing from the person yet
+              They need nothing from the person yet. The page shows each as a
+              row marked "Preparing…"
+    sendLink  the link the page opens after Send. It starts a new session in
+              the assistant's desktop app with the request to carry out the
+              choices. WORKSPACE.md gives its form for each assistant
     interviews  upcoming and recent interviews, one entry per round. Everything
               here is taken from the employer's emails (or from what the person
               told the assistant); a detail the email does not give is left out,
@@ -146,6 +150,7 @@ window.DASHBOARD_DATA = {
       "links": []
     }
   ],
+  "sendLink": "",
   "drafting": [
     { "company": "Trey Research", "title": "Senior PM" }
   ],

@@ -180,6 +180,8 @@ var SETTINGS = {
   openAssistantOnSend: true,
   // What the assistant is asked to do. Keep it in step with the link in the data.
   sendRequest: "Process my dashboard decisions and prepare the applications I asked for",
+  // The longest request "Discuss in chat" puts into a link, in characters.
+  discussMaxLength: 1800,
   // How often to look for fresh data, in seconds.
   refreshSeconds: 60,
   // File names. Change these only if the assistant's files are renamed too.
@@ -450,7 +452,9 @@ function renderItem(it, group) {
   } else if (it.waiting) {
     side = el("span", { class: "state", text: it.waiting });
   } else if (!group.actions.length) {
-    side = el("span", { class: "state", text: group.inChat || "Decide in the chat" });
+    side = el("div", { class: "actions" }, el("button", { text: "Discuss in chat",
+      title: group.inChat || "Decide in the chat",
+      onclick: function () { discuss(it); } }));
   } else if (choice && choice.sent) {
     side = el("span", { class: "state" }, (choice.how === "written" ? "Sent " : "Copied "), el("button", { class: "link", text: "change", onclick: function () { choices[k].sent = false; saveChoices(); setMessage("", false); copyText = ""; render(); } }));
   } else {
@@ -626,12 +630,49 @@ function renderRuns() {
    forms listed here are opened. The request is also copied, for an app whose
    link cannot carry it. */
 var ASSISTANT_LINKS = [/^claude:\/\/code\/new\?/, /^codex:\/\/new\?/, /^kimi-work:\/\/home$/];
-function openAssistant() {
+function openAssistant(request) {
   var link = String(data.sendLink || "");
-  if (!SETTINGS.openAssistantOnSend || !ASSISTANT_LINKS.some(function (re) { return re.test(link); })) return false;
-  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SETTINGS.sendRequest).catch(function () {}); } catch (e) {}
+  if (!ASSISTANT_LINKS.some(function (re) { return re.test(link); })) return false;
+  if (!request && !SETTINGS.openAssistantOnSend) return false;
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(request || SETTINGS.sendRequest).catch(function () {}); } catch (e) {}
+  /* The link already names the app and the folder the search runs in, so a
+     session opened from here starts in the same place. Only the request in it
+     is replaced. A link that cannot carry one is opened as it is. */
+  if (request) {
+    try {
+      var u = new URL(link);
+      var name = u.searchParams.has("q") ? "q" : (u.searchParams.has("prompt") ? "prompt" : "");
+      if (name) { u.searchParams.set(name, request); link = u.toString(); }
+    } catch (e) {}
+  }
   window.location.href = link;
   return true;
+}
+/* "Discuss in chat" on an item that is answered in a conversation: open the
+   assistant on a new session that names the job and carries its questions. */
+function discussRequest(it) {
+  var lines = ["Let's go through what is waiting on " + (it.company || "") + (it.title ? " · " + it.title : "") +
+    " (job " + (it.job || "") + ", inbox item " + it.item + "). Take the points one at a time and record my answers."];
+  (it.summary ? [["", it.summary]] : []).concat(it.details || []).forEach(function (pair, i) {
+    lines.push((it.summary ? (i ? "(" + i + ") " : "") : "(" + (i + 1) + ") ") + (pair[0] ? pair[0] + ": " : "") + String(pair[1]).replace(/\s+/g, " "));
+  });
+  /* One line, because a link may refuse a request that holds line breaks. */
+  var text = lines.join(" ");
+  return text.length > SETTINGS.discussMaxLength ? text.slice(0, SETTINGS.discussMaxLength) + " (The rest is in the inbox item.)" : text;
+}
+function discuss(it) {
+  var request = discussRequest(it);
+  if (openAssistant(request)) {
+    setMessage("Opening your assistant on " + (it.company || "this item") + ". If the questions are not filled in there, paste them (they are copied) and press Enter.", false);
+    render(); return;
+  }
+  var body = request;
+  var done = function (how) {
+    copyText = how === "shown" ? body : "";
+    setMessage(how === "shown" ? "Copy the text below into the chat." : "Copied. Paste into the chat with your assistant.", false); render();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(body).then(function () { done("copied"); }, function () { done("shown"); });
+  else done("shown");
 }
 function setMessage(text, error) { message = { text: text, error: !!error }; }
 

@@ -36,6 +36,7 @@ There is no workspace yet to record this in. Record it as soon as step 2 has cre
 4. Replace the sample data. `dashboard-data.js` ships with made-up jobs so the page has something to show. Rewrite it now with real, empty data: keep the comment at the top, set `"sample": false`, set `"updated"` to now, and leave `needsYou`, `interviews`, `drafting`, `searches` and `runs` empty, `board` with its two groups at a count of 0, and the funnel numbers at zero. Otherwise the person opens their dashboard and sees jobs that do not exist.
 5. Tell them where the folder is, and that `dashboard.html` in it is a page they can open in their browser at any time. It is theirs to change.
 6. Mark steps 1 and 2 `done` in `setup.md`.
+7. Ask whether to keep the skills up to date, as "Asking whether to keep the skills up to date" in `SKILL.md` describes: one quick question with two choices, worded for how the folder was installed, cloned or downloaded as a ZIP. Record the answer on the `updates` line.
 
 ## Steps 3 and 4 · Profile, then goal
 

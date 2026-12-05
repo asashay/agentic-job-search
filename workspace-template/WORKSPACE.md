@@ -115,6 +115,8 @@ The person is **onboarding** while any line is `pending`, and **onboarded** once
 
 A step skipped because it could not be done, not because the person chose to skip it, carries the note `(not available here)` after its date. The guide offers such a step again once it becomes possible.
 
+A line `updates:` after the steps, added by the guide, holds the person's answer to whether they want to hear about newer versions of the skills, and how the skills were installed. It reads `updates: off`, or `updates: on · git · checked 2026-12-05` for a cloned folder, or `updates: on · zip · version 85fa138 · checked 2026-12-05` for a downloaded one, where `version` is the commit the copy matches. With no such line the person has not been asked yet. It is not a step: it has no part in whether the person is onboarded. Nothing is ever updated without their yes.
+
 Step 7, once done, also says what was scheduled, as in `7. routines: done 2026-12-01 (find-leads: weekdays 08:00)`. A run cannot see the app's schedule, so this line is how a later session knows when a routine should have run. When the routines are stopped, the line says so and keeps what they were, as in `7. routines: stopped 2026-12-14 (search finished; were find-leads: weekdays 08:00)`.
 
 ### `profile.md`

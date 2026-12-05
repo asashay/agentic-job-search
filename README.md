@@ -33,6 +33,8 @@ You'll need an AI assistant from any lab, with two things:
 
 The assistant takes it from there: it checks the desktop app and browser extension, creates the folder for your data, builds your profile and goal with you, and offers to schedule the daily runs.
 
+During setup it asks whether you want to hear about updates to this repository. If you say yes, it checks once a day and suggests updating when there is a newer version, whether you cloned the folder or downloaded the ZIP. Nothing is updated automatically; you decide each time.
+
 ## Under the hood
 
 Each stage is run by a few skills. The assistant stops at the end of every stage and waits for you: nothing goes out under your name without your yes, and a scheduled run never submits an application or sends a message.

@@ -30,7 +30,7 @@ Workspace folder: {{WORKSPACE_FOLDER}}
 
 4. Read the state line in search-plan.md. If the search is finished, record the run as "stopped" with that reason and end. A paused search still has its replies read.
 
-5. Follow skills/job-track/SKILL.md in the skills folder: read each active channel in channels.md that is due, using its recipe, for messages since it was last checked; record each job-related message; update the tracker for clear facts only; save interview details; draft replies where one is expected; then check the dates in the tracker and draft a follow-up or close a job as no response where that skill says so. If channels.md has no active channel, only the dates are checked.
+5. Follow skills/job-track/SKILL.md in the skills folder: read each active channel in channels.md that is due, using its recipe, only for messages since it was last checked, or for a first read only as far back as its first-read line says, 24 hours where it says nothing; record each job-related message; update the tracker for clear facts only; save interview details; draft replies where one is expected; then check the dates in the tracker and draft a follow-up or close a job as no response where that skill says so. If channels.md has no active channel, only the dates are checked.
 
 6. Finish as that skill describes: set each channel's last-checked mark, write this run's entry in routine-log.md with counted numbers that add up, and rewrite dashboard-data.js. If no message was new, no date was due and no choice was carried out, the entry is one short line and nothing is added to the inbox.
 

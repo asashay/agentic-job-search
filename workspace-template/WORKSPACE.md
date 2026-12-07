@@ -221,7 +221,6 @@ The minimum is one kind of role and one place.
 - type: saved-search
 - recipe: linkedin-jobs
 - access: signed-in
-- protected: yes
 - terms: forbid automated use · risk accepted by the person 2026-12-01
 - where: https://www.linkedin.com/jobs/search/
 - searches:
@@ -234,7 +233,7 @@ The minimum is one kind of role and one place.
 `state` is `active`, `paused` or `finished`, that one word with nothing after it, and only the person changes it. A source without a search box carries `look for:` instead of `searches:`. `status` is `active` or `paused`.
 
 - `recipe` names the instructions for reading that site: a file in the workspace's `recipes/` folder, or one built into `job-discover`.
-- `protected` is `yes` for a site whose terms forbid or restrict automated use, that is read through the person's account, or whose terms could not be checked; `terms` says what was found and when the person accepted the risk. Every run reads a protected site within fixed limits: at most 300 pages a day, about 40 postings a run, and a pause of at least 5 seconds between pages. A signed-in source with no `protected` line is treated as `yes`. An optional `limits:` line holds lower limits the person asked for.
+- `terms` says what the site's policy on automated use is, as checked when the source was added, and, where the policy restricts it, that the person accepted the risk and when. There is no fixed limit on how much of such a site is read; runs read it one page at a time and stop at the first security check.
 - `where` is the address to start from. A web search source says `where: web search`.
 - A company page read with the general `company-page` recipe also has a `key:` line, saying how one job is told from another there.
 - Each search is a search term plus that site's filters, on one line. A lead run adds `· last run` and the date and time the run started to the end of a search it has read to its stopping point. A search without that mark has never run. `· cut short` after the mark means the last run stopped before reaching the end of what was new, so the next run reads further back.
@@ -257,12 +256,13 @@ The minimum is one kind of role and one place.
 - status: active
 - added: 2026-12-01
 - tested: 2026-12-01, 6 messages picked up, shown to you
+- first read: last 24 hours
 - last checked:
 ```
 
 - `via` is `mail connector` or `browser`. `scope` is what may be searched: the whole mailbox by search, one label or folder, or a separate address. Only job-related messages are opened in any of them.
 - `can send` is `yes`, `drafts only` (a draft is left for the person to send) or `no` (they copy the text over).
-- `check` is how often a scheduled run reads the channel. `last checked` is when it was last read to the end; `job-track` writes it, and it is the only line a run changes.
+- `check` is how often a scheduled run reads the channel. `last checked` is when it was last read to the end; `job-track` writes it, and it is the only line a run changes. A check reads only what arrived since `last checked`. `first read` is how far back the very first check goes, chosen by the person when the channel is set up: `last 24 hours` by default, or `last 7 days`, `last 14 days`, or `since` a date.
 - `status` is `active` or `paused`. Everything else changes only when the person says so, after a test read they have seen.
 - How a channel is read and answered is its recipe: `recipes/<name>.md` here, or the built-in one under `skills/job-track/references/channels/`.
 

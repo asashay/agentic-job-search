@@ -32,7 +32,7 @@ Find the recipe: `recipes/<name>.md` in the workspace, then [../job-track/refere
 
 Say these once, where they apply, before going further:
 
-- **LinkedIn messages:** LinkedIn is a protected site. Before setting the channel up, give the warning as `../job-sources/SKILL.md` step 3 lays it out, as a message of its own: its terms forbid automated use and the account could be restricted or closed. Add that opening a conversation shows the sender it was read, and that it is checked at most twice a day within the site's daily page limit. Set it up only on a clear yes.
+- **LinkedIn messages:** LinkedIn's terms forbid automated use. Before setting the channel up, give the warning as `../job-sources/SKILL.md` step 3 lays it out, as a message of its own: the account could be restricted or closed. Add that opening a conversation shows the sender it was read, and that it is checked at most twice a day. Set it up once they have said they accept the risk.
 - **A work mailbox:** an employer's mail system may forbid this, and may show their employer what was searched. Suggest a personal address for a job search; if they still want it, it is their decision.
 
 ### 2. Agree the scope, before reading anything
@@ -53,7 +53,9 @@ If the page asks for a sign-in, a code or a check that they are human, that is t
 
 ### 4. The test read
 
-Follow the recipe's "Finding job-related messages" for the last 14 days, with the searches `../job-track/SKILL.md` names under "Reading the channels": tracked companies and contacts, application systems, and new approaches. Add the recipe's search for applications made earlier: it is used in this test read only, with the person watching, because its words also bring up private mail. Then show them two things:
+**First ask how far back the first read should go**, with choices to pick from: the last 24 hours, which is the default and what you use if they do not say; the last 7 days; the last 14 days; or since a date they name. Say in a line what it means: a longer window picks up replies to applications they made before setup, and reads more of the mailbox once. After this first read, every check reads only what arrived since the one before.
+
+Follow the recipe's "Finding job-related messages" for that window, with the searches `../job-track/SKILL.md` names under "Reading the channels": tracked companies and contacts, application systems, and new approaches. Add the recipe's search for applications made earlier: it is used in this test read only, with the person watching, because its words also bring up private mail. Then show them two things:
 
 - **What I would pick up:** each message, with sender, subject, date, and which job it belongs to or "new approach".
 - **What I would leave alone:** the other results the searches brought up, as a count with the kinds of sender: "a public office", "a newsletter", "someone you know". No names and no subjects. These are not opened.
@@ -89,13 +91,14 @@ Show the entry as it will be written:
 - status: active
 - added: 2026-12-01
 - tested: 2026-12-01, 6 messages picked up, shown to you
+- first read: last 24 hours
 - last checked:
 ```
 
 - The name is theirs to choose; a plain one such as `personal-mail` or `linkedin` is fine.
 - `check` is how often a scheduled run should read it. Suggest hourly in working hours for email through a connector, and twice a day for anything read in the browser, which needs their browser open each time. How often is theirs to choose, hourly in the browser included, except where the recipe sets a limit, as LinkedIn messages does.
 - It only takes effect once the `check-replies` routine is scheduled. During onboarding `../job-search-guide/SKILL.md` offers that in step 7. If onboarding is already done, offer it yourself once the entry is saved, as `../../routines/check-replies.md` describes, and add it to step 7's line in `setup.md`.
-- `last checked` stays empty. The first run reads back 14 days, as the test did.
+- `first read` is the window they chose for the first read, `last 24 hours` unless they picked another. `last checked` stays empty: the first run reads back that far, as the test did, and every later run reads only since `last checked`.
 
 On their yes, write the entry to `channels.md`. In `setup.md`, mark step 6: `6. channels: done 2026-12-01 (personal-mail)`.
 

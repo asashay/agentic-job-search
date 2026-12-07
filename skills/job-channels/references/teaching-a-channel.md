@@ -8,7 +8,7 @@ The result is two things: a recipe file in the workspace's `recipes/` folder, an
 
 - **Is it really a new place?** Messages from most job sites and application systems also arrive by email. If the email channel already picks them up, a second channel adds little.
 - **Can it be read at all without changing things?** A message box where every opened message is shown to the sender as read, with no way back, is a poor channel. Say so; the person decides.
-- **Does the site allow it?** Check its terms before reading anything. If they forbid or restrict automated use, or you cannot find them, give the warning from step 3 of `../../job-sources/SKILL.md` and go on only after a clear yes. The limits for protected sites then apply.
+- **Does the site allow it?** Check its terms before reading anything. If they forbid or restrict automated use, give the warning from step 3 of `../../job-sources/SKILL.md` and go on once the person has said they accept the risk. If you cannot find the terms, say so in a line.
 
 ## Work through the page
 

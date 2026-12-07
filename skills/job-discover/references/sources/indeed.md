@@ -3,7 +3,7 @@
 - access: public, read in the person's own browser
 - checked against the live site: not yet. Written from general knowledge of the site; the first test read is the real check
 
-Indeed's terms restrict automated reading. The person was warned and said yes when the source was added. This is a protected site: keep to the daily limit and the pauses under "Protected sites" in the recipes README.
+Indeed's terms restrict automated reading. The person was warned and said yes when the source was added. Read it as "Sites that restrict automated use" in the recipes README describes.
 
 ## Getting there
 
@@ -62,7 +62,7 @@ Look at the button; do not press it.
 
 Do not press Apply, Save, "Not interested", "Report job" or any "Get new jobs by email" box. Do not sign in or create an account.
 
-Open no more than about 40 postings on this site in one run, and no more than 300 pages in a day, with the pauses the README gives. If more are new, read the newest 40, say so in the stats, and leave the rest for the next run.
+Open no more than about 40 postings on this site in one run. If more are new, read the newest 40, say so in the stats, and leave the rest for the next run.
 
 ## If the page does not match
 

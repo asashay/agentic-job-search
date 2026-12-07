@@ -3,7 +3,7 @@
 - access: signed-in
 - checked against the live site: not yet. Written from general knowledge of the site; the first test read is the real check
 
-LinkedIn's terms restrict automated reading, even in your own session, and the account at risk is the person's. They were warned and said yes when the source was added. This is a protected site: keep to the daily limit and the pauses under "Protected sites" in the recipes README.
+LinkedIn's terms restrict automated reading, even in your own session, and the account at risk is the person's. They were warned and said yes when the source was added. Read it as "Sites that restrict automated use" in the recipes README describes.
 
 ## Getting there
 
@@ -64,7 +64,7 @@ Look at the button; do not press it.
 
 Do not press Save, Easy Apply, Apply, Follow, Connect, Message, "I'm interested", "Set alert" or the control that hides a job. Do not open the company's people pages or anyone's profile. Read the search results and the postings, nothing else.
 
-Open no more than about 40 postings on this site in one run, and no more than 300 pages in a day, with the pauses the README gives. If more are new, read the newest 40, say so in the run's stats, and leave the rest for the next run; they are not recorded, so they will be picked up.
+Open no more than about 40 postings on this site in one run. If more are new, read the newest 40, say so in the run's stats, and leave the rest for the next run; they are not recorded, so they will be picked up.
 
 ## If the page does not match
 

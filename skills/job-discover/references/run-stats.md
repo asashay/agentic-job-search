@@ -20,7 +20,6 @@ Keep each of these per search, add the searches up for each source, and add the 
 | **shortlisted** | a new posting scored `strong` or `possible`. Keep the two apart |
 | **no match** | a new posting scored `none` |
 | **inbox items added** | an item was added to `inbox.md` during the run: matches, problems and questions together, including a set-aside job that came back. When this is not simply the number shortlisted, break it down in `notes` |
-| **pages opened, protected sites** | a search results page or a posting was opened on a source marked `protected: yes`. Kept per site, to hold the daily limit |
 | **closed as expired** | a waiting job's closing date had passed |
 
 ## Check that they add up
@@ -78,7 +77,6 @@ Each search gets a line under its source, named as in the `search` column of `se
 ## Lines that are added only when they apply
 
 - `closed as expired: 2`, when any waiting job's closing date had passed.
-- `pages opened, protected sites: linkedin-jobs 62 (118 today)`, when a protected site was read. The figure in brackets is the day's total for that site over every run so far, which the next run adds to.
 - `decisions: 4 carried out (2 prepare, 1 skip, 1 later), 1 approved and waiting, 1 came back, 1 not recognised, 2 left undecided`, when the run began by carrying out choices sent from the dashboard. Leave out the parts that are zero.
 - `resolved: brightboard reads in full again`, when a source with an open `problem` item read cleanly and the item was removed.
 - `notes:` for anything that explains the numbers:

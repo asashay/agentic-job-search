@@ -3,7 +3,7 @@
 - reached through: the person's signed-in browser
 - checked against the live site: not yet. Written from general knowledge; the first test read is the check
 
-LinkedIn's terms do not allow automated use. The person is told that when this channel is added, and chooses. It is read at most twice a day, a conversation at a time, with at least 5 seconds between pages. Pages opened here count toward LinkedIn's daily limit of 300, together with the job search.
+LinkedIn's terms do not allow automated use. The person is told that when this channel is added, and chooses. It is read at most twice a day, a conversation at a time, with at least 5 seconds between pages.
 
 ## Getting there
 

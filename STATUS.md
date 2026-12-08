@@ -25,4 +25,5 @@ Built, and tested against made-up data only. Done: the workspace template, the d
 - The optional daily check for updates to the skills, for a cloned folder and for a ZIP download, has not been run.
 - Channel checks now read only since the last check, and the first read defaults to the last 24 hours, chosen in setup. Earlier tests used a fixed 14 days; this has not been run.
 - Closing the run's own browser tabs and tab group at the end of every run has not been run.
+- Learning a sorting rule from the reason given with a skip has not been run.
 - The model plan in `MODELS.md` has not been tested. Nothing has been run on a fast-tier model such as Claude Haiku.

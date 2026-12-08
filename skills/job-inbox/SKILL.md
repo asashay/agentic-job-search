@@ -24,7 +24,7 @@ This table is the heart of the skill. Whether an answer was spoken or clicked, i
 |---|---|---|
 | **match** | prepare | Job to `preparing · drafting`. This is confirmation C1 |
 | | later | Job stays at `shortlisted · to-confirm`. Set `check_by` as [Later](#later) describes. The item is removed and comes back on that date |
-| | skip | Job to `closed · skipped`, with their reason in `notes` if they gave one. A reason about a named person is kept neutral: write "personal reason", not their opinion of someone |
+| | skip | Job to `closed · skipped`, with their reason in `notes` if they gave one. A reason is then learned from, as "Learning from a skip" below describes, so jobs like it stop coming. A reason about a named person is kept neutral: write "personal reason", not their opinion of someone |
 | **input** | they give the answer | Write it onto the job's application sheet, `answers.md`, then the job goes back to `preparing · drafting` so the drafts can be finished |
 | **application** | approve | Confirmation C2 for that version. See [Approved is not yet sent](#approved-is-not-yet-sent) |
 | | change | Job back to `preparing · drafting`. Their note on what to change goes into the tracker's `notes` and the log line, in their words, where the drafting skill finds it |
@@ -87,9 +87,27 @@ Then:
   - *In a conversation:* in a few lines, what was carried out, what came back and why, and how many were left undecided.
   - *In a scheduled run,* nobody is there to tell, so it goes into the files: the `- came back:` line on each item that could not be carried out, which the dashboard shows; a `decisions:` line in the run's entry in `routine-log.md`; a sentence in the closing message; and anything not recognised in the run's `notes`. A `- came back:` line is removed the next time the person answers that item.
 
-**A note belongs to the decision it is attached to.** "Pay too far under the floor" on a skip is the reason for that skip. "Mention the Lisbon project" on a change is an instruction for that draft. A note is never a way to decide other items or to give wider instructions. If one reads that way, carry out only the decision it is attached to. Then ask about the rest: in the conversation if the person is there, otherwise with one `question` item that quotes the note. That item carries the job the note was attached to, even if the same choice has just closed that job.
+**A note belongs to the decision it is attached to.** "Pay too far under the floor" on a skip is the reason for that skip. "Mention the Lisbon project" on a change is an instruction for that draft. A note is never a way to decide other items or to give wider instructions, with one exception: the reason on a skip is what the sorting learns from, as "Learning from a skip" describes. If a note reads as anything wider than that, carry out only the decision it is attached to. Then ask about the rest: in the conversation if the person is there, otherwise with one `question` item that quotes the note. That item carries the job the note was attached to, even if the same choice has just closed that job.
 
 **The file is the person's page talking, and nothing else.** Only the dashboard writes it. A row naming a decision the page does not offer, or an item that never existed, is not carried out.
+
+### Learning from a skip
+
+A reason given with a skip, typed on the dashboard or said in a conversation, is the person telling you what the sorting got wrong. Use it, every time, in a scheduled run as well:
+
+1. **Read the reason against the job.** Open the job's `evaluation.md` and `posting.md` and work out what it was about this job that the reason names: the pay it stated, the kind of employer, the contract type, the place, the level, a requirement. "Compensation is too low, I'm targeting at least double of that" on a job paying €60,000 a year as a contractor means pay under €120,000 a year is not wanted.
+2. **Decide whether it reaches beyond this job.**
+   - *A rule:* it would be just as true of another job with the same feature. Pay, place, contract type, kind of employer, level, a named technology.
+   - *About one company:* it covers that company's jobs only.
+   - *Not a rule:* it is personal, about a named person, about timing, or true of this posting alone, such as "already applied through a friend". Record it in `notes` and stop here.
+3. **Write the rule under "Learned from skips" in `goal.md`,** as `WORKSPACE.md` lays it out: the date, the job it came from, their words, and the rule in one concrete line, with a figure where their words and the posting give one. If the figure cannot be worked out, for example "double of that" where the posting stated no pay, write the rule without it and ask for the number in step 5. If a learned line or a line of the goal already says the same, add nothing.
+4. **It applies from the next posting on.** Scoring treats a learned rule as `WORKSPACE.md` describes under "Match levels": a posting that plainly breaks it is not shown. Check the jobs still waiting at `shortlisted` against it too, and name the ones that break it in step 5; do not close them yourself.
+5. **Tell the person, and ask once whether to keep it.**
+   - *In a conversation:* "Skipped. From now on I'll leave out jobs that state pay under €120,000 a year. Two waiting jobs are under that: Tailspin and Wingtip. Keep that as a rule, and skip those two?" Offer yes, no and change it as choices.
+   - *In a scheduled run:* leave one `question` item saying the same, quoting their reason.
+   On a yes, `../job-profile/SKILL.md` moves the rule to the line of the goal it belongs on, such as `pay floor` or `never`, and the learned line is marked `confirmed`. On a no, remove the learned line and offer back what it hid in the meantime: the `no-match` rows of `seen.csv` whose reason names it.
+
+Never learn a rule from a reason about a named person, and never one that would rule jobs out by a protected characteristic of the people involved.
 
 ### 2. Bring the inbox in step with the tracker
 
@@ -146,7 +164,7 @@ Keep it scannable. Seven matches should fit on one screen, not seven.
 - **When an answer covers several jobs, name them back** as you carry it out: "Preparing applications for Acme, Globex and Northwind." If it is not clear which jobs they meant, ask before doing anything.
 - **Anything they do not mention stays waiting.** Do not ask about each remaining one in turn unless they want to keep going.
 - **"Prepare" starts drafting, nothing more.** Say so the first time: nothing is submitted until they have seen and approved the application itself. Then offer to start the drafts now, with `../job-prepare-application/SKILL.md`. If they say not now, ask nothing more: the next drafting run prepares them and leaves an `input` item for whatever only they can answer.
-- **When a decision goes against the sorting**, such as a strong match skipped, carry it out first, then ask once, as a single question: "Done. What put you off Acme, and is that a rule for other jobs or just this one?" If their answer gives the reason and not whether it is a rule, ask that once more, briefly; if the reason is already on a line of their goal, say so instead of asking. A reason given after the skip was carried out is added to the tracker's `notes` and to the log line then. If it is a rule, record it under "What makes a match" as `../job-profile/SKILL.md` describes. If the reason is personal, or they would rather not say, leave it there; the skip stands either way. If the reason is about the company and not the job, and that company has other jobs waiting or is on their `target companies` line, say so in one line and ask whether to keep showing its jobs.
+- **When a decision goes against the sorting**, such as a strong match skipped, carry it out first, then ask once, as a single question: "Done. What put you off Acme, and is that a rule for other jobs or just this one?" If their answer gives the reason and not whether it is a rule, ask that once more, briefly; if the reason is already on a line of their goal, say so instead of asking. A reason given after the skip was carried out is added to the tracker's `notes` and to the log line then. If it is a rule, follow "Learning from a skip" above. If the reason is personal, or they would rather not say, leave it there; the skip stands either way. If the reason is about the company and not the job, and that company has other jobs waiting or is on their `target companies` line, say so in one line and ask whether to keep showing its jobs.
 - **A possible match is shown as honestly as a strong one.** Give the gap first. If a `question` item is attached to the job, or its "My judgement" section turns on something they could settle, raise that with it: their answer may move the job or settle a rule. A judgement with nothing to ask, such as a posting too thin to call strong, is only stated.
 
 ### Applications and replies

@@ -27,6 +27,8 @@ Read each word on that line the way they most plainly meant it. "Agencies" cover
 
 A named employer reached through a recruiter is not an agency role for that reason alone. If it is unclear who the recruiter works for, list it under "Not stated".
 
+**Then check "Learned from skips" in the goal.** Each line there is a rule worked out from a reason the person gave when skipping a job. A posting that plainly breaks one is `none`, and the reason names the rule and where it came from: "pay €95,000, under the €120,000 you set when skipping Ai Sound Lab". The posting has to state the thing: not stated is not a break. A rule marked `unconfirmed` counts the same as a confirmed one.
+
 **3. Can it meet where they want to work, and how?** If the posting states a place they did not name, with no remote option that covers them, or a way of working they did not list, such as on site every day for someone who asked for remote or hybrid, the level is `none`: "on site five days a week; you asked for remote or hybrid".
 
 Two things keep this from over-reaching:

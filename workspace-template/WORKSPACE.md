@@ -65,11 +65,12 @@ Work through these in order and stop at the first that fits:
 
 1. **`none` if it is not the kind of job they are looking for.** The role is not one of the `roles` in the goal, or a close variant of one. A search for "product lead" also returns production leads and lead-generation jobs; a company's page also lists engineers and office managers. These are not near misses. A title or level that one of their own match lines names, such as "director-level title" under `still possible if`, is not ruled out here: that line decides it.
 2. **`none` if it hits anything on the `never` line.** Default when that line is unanswered: nothing is ruled out by this step. If you cannot tell whether the line applies, do not hide the job: score it `possible`, name the doubt, and ask, so the answer can be written into the goal. A doubt about any other line is yours to settle: take the reading they most plainly meant, and say that you did.
-3. **`none` if it cannot meet `where` or `work mode`.** The job is in a place they did not name with no remote option that covers them, or it requires a way of working they did not list. Place and way of working are firm unless one of their match lines says they would bend; if a line does, it is a gap like any other. A posting that does not say is not ruled out by this step.
-4. List the **gaps**: every remaining point where the job falls short of what the goal asks for, and every stated requirement the person's profile does not meet.
-5. **`strong`** if there are no gaps and the posting says enough to tell: at least the role, the kind of employer and the place. Default when `strong when` is unanswered: it meets everything under "Written up".
-6. **`possible`** if every gap is on the `still possible if` line, or if there are no gaps but the posting is too thin for `strong`. Default when that line is unanswered: one or two gaps, none of them in something the posting calls required.
-7. **A gap on none of the lines:** judge how much it matters to the role and choose `possible` or `none`. A requirement the role turns on, which the profile does not show, is `none`; one requirement among several is `possible`. Say in the evaluation that this was your judgement, and offer once to record the person's view in the goal when they next look at the job: in the inbox, or after its application has been prepared with them.
+3. **`none` if it plainly breaks a rule under "Learned from skips".** The reason names the rule and the job it came from, as in `pay €95,000, under the €120,000 you set when skipping Ai Sound Lab`. Only what the posting states can break a rule: a posting that does not give its pay has not broken a rule about pay. If you cannot tell whether a rule applies, score the job as the other steps say and name the doubt in the summary.
+4. **`none` if it cannot meet `where` or `work mode`.** The job is in a place they did not name with no remote option that covers them, or it requires a way of working they did not list. Place and way of working are firm unless one of their match lines says they would bend; if a line does, it is a gap like any other. A posting that does not say is not ruled out by this step.
+5. List the **gaps**: every remaining point where the job falls short of what the goal asks for, and every stated requirement the person's profile does not meet.
+6. **`strong`** if there are no gaps and the posting says enough to tell: at least the role, the kind of employer and the place. Default when `strong when` is unanswered: it meets everything under "Written up".
+7. **`possible`** if every gap is on the `still possible if` line, or if there are no gaps but the posting is too thin for `strong`. Default when that line is unanswered: one or two gaps, none of them in something the posting calls required.
+8. **A gap on none of the lines:** judge how much it matters to the role and choose `possible` or `none`. A requirement the role turns on, which the profile does not show, is `none`; one requirement among several is `possible`. Say in the evaluation that this was your judgement, and offer once to record the person's view in the goal when they next look at the job: in the inbox, or after its application has been prepared with them.
 
 Three things that hold throughout:
 
@@ -191,11 +192,16 @@ The person's own description, kept as they gave it.
 - still possible if:
 - never:
 
+## Learned from skips
+- 2026-12-08 · ai-sound-lab-product-engineering-lead · "compensation is too low, I'm targeting at least double of that" · rule: pay stated under €120,000 a year is not shown · unconfirmed
+
 ## History
 - 2026-12-01: goal first confirmed.
 ```
 
 The minimum is one kind of role and one place.
+
+"Learned from skips" holds the rules worked out from reasons the person gave when skipping a job: the date, the job, their words, the rule, and `unconfirmed` until they have said yes to it. `job-inbox` writes a line; scoring uses it from the next posting on; `job-profile` moves it to the line of the goal it belongs on once the person confirms, and the learned line then reads `confirmed`. The section is empty until the first such skip.
 
 - `roles` lists the job titles to look for, separated by semicolons.
 - `pay floor` carries the currency and the period, for example `€95,000 a year`.

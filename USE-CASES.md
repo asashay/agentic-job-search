@@ -116,7 +116,7 @@ The assistant remembers nothing from last time; everything is in the files. The 
 1. `job-inbox` shows the shortlist grouped by match (strong, possible), each with a few lines on why and, for possible ones, the gaps that put it there.
 2. The person answers one at a time or several at once ("apply to all the strong ones").
 3. Confirmed jobs move to `preparing`. Skipped ones are closed.
-4. If a decision goes against the sorting (a strong match skipped), the skill asks why in one line and offers to record the answer in the goal.
+4. If a decision goes against the sorting (a strong match skipped), the skill asks why in one line. A reason given with a skip is turned into a rule, used from the next posting on, and confirmed with the person.
 
 The same answers can be given on the dashboard: one click per job, then Send. Jobs left untouched stay on the shortlist. The decisions are carried out by the next run, attended or not.
 

@@ -159,6 +159,8 @@ Either file can change at any time, in a sentence.
 
    If that skill is not available, do not say the change will take effect later; it will not, for those jobs. Say that the jobs already waiting have not been re-sorted, name them, and add one `problem` item to `inbox.md` saying the shortlist needs re-sorting against the goal as changed today, so it is not forgotten.
 
+**A rule learned from a skip arrives here to be confirmed.** `../job-inbox/SKILL.md` writes it under "Learned from skips" and asks. On the person's yes, move it to the line it belongs on, in their words where you can: a figure to `pay floor`, something that rules jobs out to `never`, something they would only sometimes accept to `still possible if`. Mark the learned line `confirmed`, add a History line, and re-sort the waiting jobs as step 4 above describes. If they change the rule, write what they said. On a no, remove the learned line.
+
 Sometimes a decision goes against the sorting: for example they skip a strong match. `../job-inbox/SKILL.md` asks about it once. If their answer is a rule, it arrives here and is treated as a change like any other. If the reason is personal or one-off, the goal is left alone and nothing more is asked.
 
 **"In my words" grows; it is not rewritten.** When a later change comes with something they said about what they want, add their sentence to the end of "In my words" with its date.

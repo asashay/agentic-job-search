@@ -438,8 +438,9 @@ function groupOf(kind) { return kind === "interview" ? INTERVIEW_GROUP : groupFo
 function renderNeedsYou() {
   var items = allItems();
   var sec = el("section", { class: "wide" }, el("h2", { class: "lead", text: "Needs you" }));
-  if (!items.length) { sec.appendChild(el("p", { text: "Nothing is waiting for you." })); return sec; }
-  var bar = renderSend();
+  /* With nothing waiting the columns still show, all slim, so the page keeps its shape. */
+  if (!items.length) sec.appendChild(el("p", { class: "hint", text: "Nothing is waiting for you." }));
+  var bar = items.length ? renderSend() : null;
   if (bar) sec.appendChild(bar);
   var cols = el("div", { class: "cols" });
   var filled = [], boxes = [];

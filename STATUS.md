@@ -24,4 +24,5 @@ Built, and tested against made-up data only. Done: the workspace template, the d
 - Send on the dashboard now opens the assistant's app on a new session. The Claude and ChatGPT link forms were read from the apps' own code and opened once by hand; the ChatGPT one was seen to open a new thread with the request filled in. Discuss in chat was seen to open a session from the page; Send's link from the page has not been run. No Kimi link that carries a request was found; its home link was seen to open the app.
 - The optional daily check for updates to the skills, for a cloned folder and for a ZIP download, has not been run.
 - Channel checks now read only since the last check, and the first read defaults to the last 24 hours, chosen in setup. Earlier tests used a fixed 14 days; this has not been run.
+- Closing the run's own browser tabs and tab group at the end of every run has not been run.
 - The model plan in `MODELS.md` has not been tested. Nothing has been run on a fast-tier model such as Claude Haiku.

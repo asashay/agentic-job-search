@@ -426,7 +426,9 @@ A run is one conversation or one scheduled routine. Do these in order.
 1. Add the run's entry to `routine-log.md`, if this was a routine. A run that started later than it was due, because the computer was off or the app closed, is one run however many were missed: its heading carries the time it really started, and its notes begin with `late run: due <when>`, naming the first time that was missed and how many runs it stands in for, counting today's if its time had passed too.
 2. Rewrite `dashboard-data.js`: always after a routine, and in a conversation if anything it shows has changed, if it still holds the sample data, or if you notice it no longer matches the files.
 
-A conversation has no clear end, so in a conversation do the second step each time a request that changed something is finished, before telling the person it is done.
+3. Clean up the browser. Close every tab the run opened, and the tab group it made if the browser put them in one, so nothing is left behind in the person's browser. Do this last, and also when the run stops early or a source or channel failed part-way. Close only what this run opened: a tab or group the person had open is never closed, moved or reloaded, and if you cannot tell whose a tab is, leave it. One exception: a page left open on purpose for the person, such as a sign-in or a human check they have to pass, stays, and the `problem` item says it is waiting there. Remove any temporary file the run made outside the workspace as well.
+
+A conversation has no clear end, so in a conversation do the second step each time a request that changed something is finished, before telling the person it is done. Do the third when the work that needed the browser is finished, keeping open only a page the person is in the middle of, such as an application form they are checking.
 
 ## Rules for every skill
 

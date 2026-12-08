@@ -354,6 +354,9 @@ function renderNoData() {
 
 /* ---------- rendering ---------- */
 function render() {
+  /* A redraw rebuilds the columns, so keep where each one was scrolled to. */
+  var tops = [].map.call(app.querySelectorAll(".col"), function (c) { return c.scrollTop; });
+  var pageTop = window.scrollY;
   app.textContent = "";
   app.appendChild(el("div", { class: "top" },
     el("h1", { text: SETTINGS.title }),
@@ -363,6 +366,11 @@ function render() {
     var part = { needsYou: renderNeedsYou, interviews: renderInterviews, below: renderBelow, funnel: renderFunnel, board: renderBoard, searches: renderSearches, runs: renderRuns }[name];
     if (part) { var node = part(); if (node) app.appendChild(node); }
   });
+  var put = function () { [].forEach.call(app.querySelectorAll(".col"), function (c, i) { if (tops[i]) c.scrollTop = tops[i]; }); };
+  put();
+  /* Once more after a column has finished widening, when its height has settled. */
+  if (tops.some(Boolean)) setTimeout(put, 220);
+  if (pageTop) window.scrollTo(0, pageTop);
 }
 
 function when(iso) {

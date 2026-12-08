@@ -52,6 +52,7 @@ Look for these, and suggest only where the counts are large enough to mean somet
 | A source could not be read in several runs | Fix or remove it | `job-sources` |
 | Three or more skips share a reason, such as pay or place, and no rule under "Learned from skips" covers it | Put that into the goal or the search, so those are not shortlisted | `job-profile`, `job-sources` |
 | A rule under "Learned from skips" has stayed `unconfirmed` for a week | Ask whether to keep it | `job-profile` |
+| Two lines of the goal say the same thing, cover the same subject, or pull against each other | Combine them into one, or ask which is meant | `job-profile` |
 | Most `possible` matches are skipped | Tighten the `still possible if` line | `job-profile` |
 | Matches wait longer each week, or ten or more are open | Go through them together, or shortlist fewer | `job-inbox`, `job-profile` |
 | Ten or more applications are older than two weeks with no answer from a person | Look at one sent application against its posting together; consider where the strong matches are | The person, then `job-profile` or `job-sources` |

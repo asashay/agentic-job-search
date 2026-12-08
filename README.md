@@ -65,19 +65,20 @@ Most skills run on a small, fast model such as Claude Haiku. Only the steps that
 
 ## The dashboard
 
-One page shows everything that is waiting for you, with a button for each decision.
+One page shows everything that is waiting for you on one screen, in five columns: matches, questions about your applications, things to approve, interviews, and the assistant's own questions for you. Click a column or any row in it and that column widens while the others shrink. A column with nothing in it stays as a narrow strip. Each row has a button for its decision.
 
-![The dashboard with sample data: one match to confirm, a question, an application ready to submit, a reply to approve and an upcoming interview, each with its buttons, and a Send to assistant button below.](assets/dashboard.png)
+![The dashboard with sample data: a Send to assistant button, then five columns side by side: a strong match, a question about an application, an application and a reply to approve, an upcoming interview, and the assistant's questions, each with its buttons. The column being worked on is wider.](assets/dashboard.png)
 
 - **Open it:** run `/job-search-dashboard` in Claude, `$job-search-dashboard` in ChatGPT or `/skill:job-search-dashboard` in Kimi, and it opens in your browser. You can also double-click `dashboard.html` in your data folder.
 - **Keep it handy:** bookmark the page or pin the tab, and it is one click away from then on.
 - **It stays current:** the assistant rewrites the page's data after every run.
 - **Decide:** click a row to see the details, pick a button, then press **Send to assistant**. This opens a new session in your assistant's app that carries them out at once. A job you asked it to prepare shows as "Preparing…" until the draft is ready.
-- **Talk it through:** a question only you can answer has a **Discuss in chat** button. It opens a new session in your assistant's app, in your job search folder, with that job's questions. You answer them all in one go, typed or spoken, and the assistant shows the drafted answers for you to confirm.
-- **Submitting still happens with you:** an application you approve here is filled in and submitted in a conversation, with the form in front of you.
+- **Answer in one click:** a question comes with two or three answers as buttons, such as "Yes, that works", "No, decline" and "Ask for more". Pick one and the assistant drafts what follows for your approval.
+- **Talk it through:** every question also has a **Discuss in chat** button. It opens a new session in your assistant's app, in your job search folder, with that job's questions. You answer them all in one go, typed or spoken, and the assistant shows the drafted answers for you to confirm.
+- **Submitting still happens with you:** an application you approve here is filled in and submitted in a conversation, with the form in front of you. **Submit approved now** opens that conversation for everything you have approved.
 - **It is yours:** the page is a plain HTML file in your folder, and you can change it.
 
-Below the decisions, the page also shows the funnel from postings read to offers, the applications in progress, and what each source and search has found.
+Below the main screen are the funnel from postings read to offers, the applications in progress, and what each source and search has found.
 
 ![The lower part of the dashboard with sample data: a funnel chart from postings read to offer with totals and the last 7 days, the number of applications in progress, a table of postings read and shortlisted for each source and search, and when the assistant last ran.](assets/dashboard-stats.png)
 

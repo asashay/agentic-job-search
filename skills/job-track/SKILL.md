@@ -11,7 +11,7 @@ Once an application is out, things happen to it that the person did not start: a
 
 You are reading someone's mail to do this. Search for what concerns their job search, open only that, and leave the mailbox exactly as you found it.
 
-Read the workspace's `WORKSPACE.md` first, then `channels.md` and `tracker.csv`.
+Read the workspace's `WORKSPACE.md` first, then `channels.md` and `tracker.csv`. A `question` or `problem` item you raise carries options to pick from, as "Giving a question its options" in `../job-inbox/SKILL.md` describes.
 
 ## How this starts
 

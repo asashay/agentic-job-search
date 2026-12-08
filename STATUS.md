@@ -27,4 +27,6 @@ Built, and tested against made-up data only. Done: the workspace template, the d
 - Closing the run's own browser tabs and tab group at the end of every run has not been run.
 - Learning a sorting rule from the reason given with a skip has not been run.
 - Send now passes the choices in the link and writes no file when the assistant has a link. Not run from the page yet.
+- The dashboard's five-column layout, with the clicked column widening, and its "Submit approved now" button were checked in a browser with sample data only.
+- One-click options on questions were checked on the page with sample data; writing and carrying them out has not been run.
 - The model plan in `MODELS.md` has not been tested. Nothing has been run on a fast-tier model such as Claude Haiku.

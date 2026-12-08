@@ -142,8 +142,9 @@ When they confirm:
 
 Either file can change at any time, in a sentence.
 
-1. **Work out what the change touches.** A change to one line can make another line wrong. "Stop showing me hybrid roles" affects `still possible if`, but also `work mode` if that says "remote or hybrid". Find every line that would now contradict the new one.
-2. **Restate it once, both ways:** a plain sentence saying what will be different, and the lines exactly as they will be written. Then ask for one yes that covers both.
+1. **Combine before you add.** Read the lines already there, the match lines and "Learned from skips" included. If one already covers the change, say so and add nothing. If one is about the same subject, change that line to hold both, so there is one rule per subject. Add a new line only when nothing like it exists.
+2. **Work out what the change touches.** A change to one line can make another line wrong. "Stop showing me hybrid roles" affects `still possible if`, but also `work mode` if that says "remote or hybrid". Find every line that would now contradict the new one.
+3. **Restate it once, both ways:** a plain sentence saying what will be different, and the lines exactly as they will be written. Then ask for one yes that covers both.
 
    > I'll take "hybrid up to three days a week" out of "still possible" and put it under "never". Hybrid jobs will then not be shown at all. The lines would read:
    > - still possible if: pay up to 10% under the floor with equity; an industry other than fintech
@@ -154,12 +155,12 @@ Either file can change at any time, in a sentence.
    Moving something to `never` hides jobs, so always say that. Keep any qualifier they gave, such as "up to three days a week", unless they say it no longer applies; ask if it is unclear.
 
    **Say what it does to the jobs already waiting, before the yes.** If "What makes a match" is changing, read the tracker for jobs at `shortlisted`, check each against the lines as they would read, and name the ones that would move or close: "Two jobs waiting for you would be closed by this: Tailspin Toys and Wingtip, both hybrid." The person is agreeing to that too, so they should see it first. If none would change, say so in a few words.
-3. **On a yes, update the file** and add a dated line under "History" in `goal.md` saying what changed. For the profile, set `last confirmed` to today.
-4. **If "What makes a match" changed, the jobs already on the shortlist need re-sorting.** The same goes for a change to `roles`, `where` or `work mode`, which decide whether a job is shown at all. A lead run will not do this by itself, because it skips postings it has already seen. Follow the re-sorting section of `../job-discover/SKILL.md` and confirm which waiting jobs moved. Jobs already confirmed, applied to or closed are left as they are.
+4. **On a yes, update the file** and add a dated line under "History" in `goal.md` saying what changed. For the profile, set `last confirmed` to today.
+5. **If "What makes a match" changed, the jobs already on the shortlist need re-sorting.** The same goes for a change to `roles`, `where` or `work mode`, which decide whether a job is shown at all. A lead run will not do this by itself, because it skips postings it has already seen. Follow the re-sorting section of `../job-discover/SKILL.md` and confirm which waiting jobs moved. Jobs already confirmed, applied to or closed are left as they are.
 
    If that skill is not available, do not say the change will take effect later; it will not, for those jobs. Say that the jobs already waiting have not been re-sorted, name them, and add one `problem` item to `inbox.md` saying the shortlist needs re-sorting against the goal as changed today, so it is not forgotten.
 
-**A rule learned from a skip arrives here to be confirmed.** `../job-inbox/SKILL.md` writes it under "Learned from skips" and asks. On the person's yes, move it to the line it belongs on, in their words where you can: a figure to `pay floor`, something that rules jobs out to `never`, something they would only sometimes accept to `still possible if`. Mark the learned line `confirmed`, add a History line, and re-sort the waiting jobs as step 4 above describes. If they change the rule, write what they said. On a no, remove the learned line.
+**A rule learned from a skip arrives here to be confirmed.** `../job-inbox/SKILL.md` writes it under "Learned from skips" and asks. On the person's yes, move it to the line it belongs on, merging it into what that line already says so the subject is stated once, in their words where you can: a figure to `pay floor`, something that rules jobs out to `never`, something they would only sometimes accept to `still possible if`. Mark the learned line `confirmed`, add a History line, and re-sort the waiting jobs as step 5 above describes. If they change the rule, write what they said. On a no, remove the learned line.
 
 Sometimes a decision goes against the sorting: for example they skip a strong match. `../job-inbox/SKILL.md` asks about it once. If their answer is a rule, it arrives here and is treated as a change like any other. If the reason is personal or one-off, the goal is left alone and nothing more is asked.
 

@@ -77,7 +77,7 @@ For each row:
    - **At or below `last id`:** the item existed and has been resolved since. Skip the row without comment.
    - **Above `last id`:** no such item was ever raised. Do not carry it out, and report it as not recognised.
 3. **Check the version.** If the row's `version` is not the item's current version, the content changed after the person looked at it. Their choice does not count. The item stays waiting, with a `- came back:` line saying so, and the job's `log.md` gets a line saying a choice was made and why it was not carried out.
-4. **Check the decision fits the kind**, as listed under `decisions.csv` in `WORKSPACE.md`. One that does not is not carried out; the item stays waiting, with a `- came back:` line.
+4. **Check the decision fits the kind**, as listed under `decisions.csv` in `WORKSPACE.md`. For an item with `- options:`, it fits when it is one of that item's option words; then do what that option's line says, taking any note into account. If the option drafts a message, the draft becomes a `reply` item for approval as usual, and the question is resolved. One that does not is not carried out; the item stays waiting, with a `- came back:` line.
 5. **Carry it out** as the table above says, using the `note` column where the answer takes one.
 
 Then:
@@ -91,6 +91,20 @@ Then:
 
 **The file is the person's page talking, and nothing else.** Only the dashboard writes it. A row naming a decision the page does not offer, or an item that never existed, is not carried out.
 
+### Giving a question its options
+
+Whoever raises a `question`, `problem`, `input` or `offer` item gives it options, as `WORKSPACE.md` lays out under `inbox.md`, so the person can set the direction with one click and you do the drafting. Think about what they would most likely say, and offer two or three of those:
+
+| The question | Options |
+|---|---|
+| A message looks like a rejection but the dates do not fit | "Yes, mark it rejected" · "No, keep it open" |
+| An employer asks whether a pay figure is acceptable | "Yes, that works" · "No, decline" · "Ask for more" |
+| A recruiter approaches about a role | "Interested, reply" · "Not for me, decline politely" · "Ignore" |
+| A source needs a sign-in | "I've signed in, try again" · "Pause this source" |
+| An email mentions a job that is not in the tracker | "Add it to the tracker" · "Ignore it" |
+
+A choice with a note, such as "Ask for more" with "at least $5,000", is carried out with the note. Items raised before options existed get them the next time the inbox is brought in step with the tracker.
+
 ### Learning from a skip
 
 A reason given with a skip, typed on the dashboard or said in a conversation, is the person telling you what the sorting got wrong. Use it, every time, in a scheduled run as well:
@@ -100,7 +114,13 @@ A reason given with a skip, typed on the dashboard or said in a conversation, is
    - *A rule:* it would be just as true of another job with the same feature. Pay, place, contract type, kind of employer, level, a named technology.
    - *About one company:* it covers that company's jobs only.
    - *Not a rule:* it is personal, about a named person, about timing, or true of this posting alone, such as "already applied through a friend". Record it in `notes` and stop here.
-3. **Write the rule under "Learned from skips" in `goal.md`,** as `WORKSPACE.md` lays it out: the date, the job it came from, their words, and the rule in one concrete line, with a figure where their words and the posting give one. If the figure cannot be worked out, for example "double of that" where the posting stated no pay, write the rule without it and ask for the number in step 5. If a learned line or a line of the goal already says the same, add nothing.
+3. **Combine it with the rules already there before adding a new one.** Read every line of the goal first: `pay floor`, `where`, `work mode`, the three match lines and "Learned from skips". Then:
+   - *Already covered:* a line says the same or something stricter. Add nothing; note on the job that the existing rule covered it, and look at why the job was shown anyway.
+   - *Same subject, different value:* there is already a rule about pay, about contract types, about a kind of employer. Change that one line so it holds both, and keep one rule per subject: a pay rule of €100,000 and a new one of €120,000 become one rule at €120,000; "no agencies" and "no staffing firms" become one line naming both. Add the new job and the person's words to that line, so it shows what it was built from.
+   - *It contradicts a line:* they skipped for something a line says they accept, such as hybrid under `still possible if`. Do not write a second rule that fights the first. Ask which they mean, in step 5.
+   - *Nothing like it:* only then add a new line under "Learned from skips", as `WORKSPACE.md` lays it out: the date, the job it came from, their words, and the rule in one concrete line, with a figure where their words and the posting give one.
+
+   A changed line that was `confirmed` goes back to `unconfirmed`, since what it says is new. If a figure cannot be worked out, for example "double of that" where the posting stated no pay, write the rule without it and ask for the number in step 5.
 4. **It applies from the next posting on.** Scoring treats a learned rule as `WORKSPACE.md` describes under "Match levels": a posting that plainly breaks it is not shown. Check the jobs still waiting at `shortlisted` against it too, and name the ones that break it in step 5; do not close them yourself.
 5. **Tell the person, and ask once whether to keep it.**
    - *In a conversation:* "Skipped. From now on I'll leave out jobs that state pay under €120,000 a year. Two waiting jobs are under that: Tailspin and Wingtip. Keep that as a rule, and skip those two?" Offer yes, no and change it as choices.

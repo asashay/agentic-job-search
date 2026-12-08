@@ -71,7 +71,29 @@ body {
   background: var(--page); color: var(--text);
   font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
-main { max-width: var(--width); margin: 0 auto; }
+main { max-width: 1400px; margin: 0 auto; }
+main > section, main > .runs { max-width: var(--width); }
+main > section.wide { max-width: none; }
+.cols { display: grid; gap: 0 14px; align-items: start; margin-top: 8px; transition: grid-template-columns 0.18s ease; }
+.col { min-width: 0; max-height: calc(100vh - 270px); overflow-y: auto; padding: 0 10px 8px; border-radius: var(--radius); cursor: pointer; }
+.col.active { background: var(--surface); cursor: default; box-shadow: 0 0 0 1px var(--line); }
+.col.empty { cursor: default; overflow: hidden; }
+.col.active h3 { background: var(--surface); }
+.col:not(.active) .details { margin-left: 0; }
+.col h3:first-child { margin-top: 6px; }
+.col.empty h3, .col.empty .hint { color: var(--text-3); }
+.col h3 { position: sticky; top: 0; background: var(--page); padding: 6px 0; margin: 12px 0 0; z-index: 1; }
+.col .row { grid-template-columns: minmax(0, 1fr); }
+.col .actions { justify-content: flex-start; margin-left: 22px; }
+.col .state { margin-left: 22px; }
+.col .details dl { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+.col .details dd { margin-bottom: 6px; }
+.sendwrap { margin: 4px 0 4px; }
+.sendwrap .sendbar { margin-top: 0; }
+@media (max-width: 900px) {
+  .cols { grid-template-columns: minmax(0, 1fr) !important; }
+  .col { max-height: none; overflow: visible; }
+}
 h1 { font-size: 22px; font-weight: 600; margin: 0; }
 h2 { font-size: 13px; font-weight: 400; color: var(--text-2); margin: 0 0 8px; }
 h2.lead { font-size: 22px; font-weight: 600; color: var(--text); margin: 0 0 14px; letter-spacing: -0.01em; }
@@ -175,7 +197,9 @@ button.link:hover { background: transparent; }
 var SETTINGS = {
   title: "Job search",
   // Which sections to show, in this order. Remove one to hide it.
-  sections: ["needsYou", "interviews", "send", "funnel", "board", "searches", "runs"],
+  sections: ["needsYou", "below", "funnel", "board", "searches", "runs"],
+  // Groups listed under the main screen instead of in its columns, by kind.
+  below: [],
   // Send opens the assistant's app on a new session that carries the choices,
   // when the data gives a link for it. Set to false to write decisions.csv instead.
   openAssistantOnSend: true,
@@ -239,6 +263,7 @@ var app = document.getElementById("app");
 var data = null;          // what dashboard-data.js provided
 var shownUpdated = null;  // the "updated" stamp currently on screen
 var openItems = {};       // which rows are expanded
+var activeCol = -1;       // which "Needs you" column is the wide one
 var openCols = {};        // which "In progress now" groups are opened
 var message = { text: "", error: false };
 var copyText = "";        // shown when the snapshot has to be copied by hand
@@ -262,7 +287,7 @@ function interviewItems() {
 function allItems() { return ((data && data.needsYou) || []).concat(interviewItems()); }
 function briefState(it) { return it.kind === "interview" && it.brief ? it.brief.status : ""; }
 /* Can the person choose an action on this item right now? */
-function actionable(it) { return actionsFor(it.kind).length > 0 && !briefState(it) && !it.waiting; }
+function actionable(it) { return actionsOf(it).length > 0 && !briefState(it) && !it.waiting; }
 
 /* Small helper to build elements. Text always goes in as text, never as HTML,
    because postings and messages are other people's words. */
@@ -335,7 +360,7 @@ function render() {
     el("span", { class: "muted", text: "Updated " + when(data.updated) })));
   if (data.sample) app.appendChild(el("p", { class: "banner", text: "This is sample data. The assistant replaces it after its first run." }));
   SETTINGS.sections.forEach(function (name) {
-    var part = { needsYou: renderNeedsYou, interviews: renderInterviews, send: renderSend, funnel: renderFunnel, board: renderBoard, searches: renderSearches, runs: renderRuns }[name];
+    var part = { needsYou: renderNeedsYou, interviews: renderInterviews, below: renderBelow, funnel: renderFunnel, board: renderBoard, searches: renderSearches, runs: renderRuns }[name];
     if (part) { var node = part(); if (node) app.appendChild(node); }
   });
 }
@@ -349,34 +374,49 @@ function when(iso) {
   return d.toLocaleDateString([], { day: "numeric", month: "short" }) + " " + time;
 }
 
-function renderNeedsYou() {
-  var items = data.needsYou || [];
-  var sec = el("section", {}, el("h2", { class: "lead", text: "Needs you" }));
-  if (!items.length) sec.appendChild(el("p", { text: "Nothing is waiting for you." }));
-  GROUPS.forEach(function (group) {
-    var mine = items.filter(function (it) { return it.kind === group.kind; });
-    /* Applications the assistant is still drafting need nothing from the person
-       yet. They are named under the applications group and move up when ready. */
-    var drafting = group.kind === "application" ? (data.drafting || []) : [];
-    if (!mine.length && !drafting.length) return;
-    /* Matches are shown in two groups, strong first. A match whose level is
-       not given goes by the first word of its summary, and failing that it is
-       listed under the plain heading. */
-    var parts = group.kind === "match" ? MATCH_LEVELS.map(function (lv) {
-      return { heading: lv.heading, items: mine.filter(function (it) { return levelOf(it) === lv.level; }) };
-    }) : [];
-    var grouped = parts.reduce(function (n, p) { return n + p.items.length; }, 0);
-    if (grouped < mine.length || !parts.length) {
-      parts.push({ heading: group.heading, items: mine.filter(function (it) { return !parts.length || !levelOf(it); }) });
-    }
-    parts.forEach(function (p) {
-      if (!p.items.length) return;
-      sec.appendChild(el("h3", {}, p.heading, el("span", { class: "n", text: String(p.items.length) })));
-      p.items.forEach(function (it) { sec.appendChild(renderItem(it, group)); });
-    });
-    if (drafting.length && !mine.length) sec.appendChild(el("h3", {}, group.heading, el("span", { class: "n", text: "0" })));
-    drafting.forEach(function (d) {
-      sec.appendChild(el("div", { class: "item" }, el("div", { class: "row" },
+/* "Needs you" is laid out in columns, so the whole picture is on one screen:
+   matches, questions about applications, things to approve, and interviews
+   when there are any. Each column scrolls on its own when it is long. The
+   groups named in SETTINGS.below are listed under the columns instead. */
+var COLUMNS = [
+  { title: "Matches", kinds: ["match"] },
+  { title: "Questions about your applications", kinds: ["input"] },
+  { title: "To approve", kinds: ["offer", "application", "reply"] },
+  { title: "Interviews", kinds: ["interview"] },
+  { title: "Questions for you", kinds: ["question", "problem"] }
+];
+/* The column being worked on is wide; the others are compact, with the same
+   rows in less room; a column with nothing in it is slimmer still. Clicking
+   anywhere in a column, or on any of its rows, makes it the wide one. */
+function trackFor(i, filled) {
+  if (!filled[i]) return "minmax(120px, 0.3fr)";
+  return i === activeCol ? "minmax(0, 2.4fr)" : "minmax(0, 1fr)";
+}
+/* One group's heading and rows. Matches are split into strong and possible,
+   strong first; a match whose level is not given goes by the first word of its
+   summary, and failing that it is listed under the plain heading. */
+function groupParts(group, items) {
+  var mine = items.filter(function (it) { return it.kind === group.kind; });
+  /* Applications the assistant is still drafting need nothing from the person
+     yet. They are shown under the applications group and move up when ready. */
+  var drafting = group.kind === "application" ? (data.drafting || []) : [];
+  if (!mine.length && !drafting.length) return [];
+  var parts = group.kind === "match" ? MATCH_LEVELS.map(function (lv) {
+    return { heading: lv.heading, items: mine.filter(function (it) { return levelOf(it) === lv.level; }), drafting: [] };
+  }) : [];
+  var grouped = parts.reduce(function (n, p) { return n + p.items.length; }, 0);
+  if (grouped < mine.length || !parts.length) {
+    parts.push({ heading: group.heading, drafting: drafting, items: mine.filter(function (it) { return !parts.length || !levelOf(it); }) });
+  }
+  return parts.filter(function (p) { return p.items.length || p.drafting.length; });
+}
+function appendGroup(box, group, items) {
+  var parts = groupParts(group, items);
+  parts.forEach(function (p) {
+    box.appendChild(el("h3", {}, p.heading, el("span", { class: "n", text: String(p.items.length) })));
+    p.items.forEach(function (it) { box.appendChild(renderItem(it, group)); });
+    p.drafting.forEach(function (d) {
+      box.appendChild(el("div", { class: "item" }, el("div", { class: "row" },
         el("span", { class: "head", style: "cursor:default;font-size:14px" },
           el("span", { class: "chev", "aria-hidden": "true" }),
           el("span", {}, el("span", { class: "name", text: d.company || "" }), d.title ? " · " + d.title : "",
@@ -384,32 +424,103 @@ function renderNeedsYou() {
         el("span", { class: "state", text: "Preparing…" }))));
     });
   });
+  return parts.length;
+}
+function groupOf(kind) { return kind === "interview" ? INTERVIEW_GROUP : groupFor(kind); }
+function renderNeedsYou() {
+  var items = allItems();
+  var sec = el("section", { class: "wide" }, el("h2", { class: "lead", text: "Needs you" }));
+  if (!items.length) { sec.appendChild(el("p", { text: "Nothing is waiting for you." })); return sec; }
+  var bar = renderSend();
+  if (bar) sec.appendChild(bar);
+  var cols = el("div", { class: "cols" });
+  var filled = [], boxes = [];
+  COLUMNS.forEach(function (c, i) {
+    var box = el("div", { class: "col" });
+    var shown = 0;
+    c.kinds.forEach(function (kind) {
+      if (SETTINGS.below.indexOf(kind) !== -1) return;
+      var g = groupOf(kind); if (g) shown += appendGroup(box, g, items);
+    });
+    /* A column with nothing in it stays, for structure, but slim. */
+    if (!shown) {
+      box.className = "col empty";
+      box.appendChild(el("h3", {}, c.title, el("span", { class: "n", text: "0" })));
+      box.appendChild(el("p", { class: "hint", text: "Nothing waiting." }));
+    }
+    filled.push(!!shown); boxes.push(box);
+    cols.appendChild(box);
+  });
+  if (activeCol < 0 || !filled[activeCol]) activeCol = filled.indexOf(true);
+  function layout() {
+    cols.style.gridTemplateColumns = COLUMNS.map(function (c, i) { return trackFor(i, filled); }).join(" ");
+    boxes.forEach(function (box, i) { box.classList.toggle("active", i === activeCol); });
+  }
+  boxes.forEach(function (box, i) {
+    if (!filled[i]) return;
+    /* No redraw here, so the click still reaches the row or button under it. */
+    box.addEventListener("click", function () { if (activeCol !== i) { activeCol = i; layout(); } }, true);
+  });
+  layout();
+  if (cols.children.length) sec.appendChild(cols);
   return sec;
 }
+/* The groups that sit under the main screen: by default the assistant's own
+   questions and the things that need fixing. */
+function renderBelow() {
+  var items = allItems();
+  var sec = el("section", {});
+  var shown = 0;
+  SETTINGS.below.forEach(function (kind) { var g = groupOf(kind); if (g) shown += appendGroup(sec, g, items); });
+  return shown ? sec : null;
+}
+/* Interviews are a column under "Needs you". */
+function renderInterviews() { return null; }
 
-/* Upcoming and recent interviews. The details come from the employer's emails. */
-function renderInterviews() {
-  var items = interviewItems();
-  if (!items.length) return null;
-  var sec = el("section", {}, el("h2", { text: "Interviews · details taken from the employer's emails" }));
-  items.forEach(function (it) { sec.appendChild(renderItem(it, INTERVIEW_GROUP)); });
-  return sec;
+/* Approved applications and replies go out only with the person there. This
+   opens the assistant on a session that submits them now. */
+function approvedWaiting() {
+  return (data.needsYou || []).filter(function (it) { return it.waiting && (it.kind === "application" || it.kind === "reply"); });
+}
+function submitApproved() {
+  var items = approvedWaiting();
+  var apps = items.filter(function (it) { return it.kind === "application"; }).length, replies = items.length - apps;
+  var request = (apps ? "Submit my " + apps + " approved application" + (apps === 1 ? "" : "s") : "") +
+    (apps && replies ? " and send my " : (replies ? "Send my " : "")) +
+    (replies ? replies + " approved repl" + (replies === 1 ? "y" : "ies") : "") + " now.";
+  if (openAssistant(request)) {
+    setMessage("Opening your assistant to submit them. If the request is not filled in there, paste it (it is copied) and press Enter.", false);
+    render(); return;
+  }
+  var done = function (how) {
+    copyText = how === "shown" ? request : "";
+    setMessage(how === "shown" ? "Copy the text below into the chat." : "Copied. Paste into the chat with your assistant.", false); render();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(request).then(function () { done("copied"); }, function () { done("shown"); });
+  else done("shown");
 }
 
 /* The one button that sends the page's state, and the count beside it. */
 function renderSend() {
   var open = allItems().filter(function (it) { return actionable(it) && !(choices[keyOf(it)] || {}).sent; });
-  if (!open.length && !copyText && !message.text) return null;
+  var approved = approvedWaiting();
+  if (!open.length && !copyText && !message.text && !approved.length) return null;
   var waiting = open.filter(function (it) { return it.kind !== "interview"; });
   var decided = waiting.filter(function (it) { return choices[keyOf(it)]; });
   var requests = open.filter(function (it) { return it.kind === "interview" && choices[keyOf(it)]; }).length;
   var count = decided.length + " of " + waiting.length + " decided";
   if (requests) count += " · " + requests + (requests === 1 ? " request" : " requests");
-  var sec = el("section", { style: "margin-top:16px" });
-  sec.appendChild(el("div", { class: "sendbar" },
-    el("button", { class: "primary", onclick: send, text: "Send to assistant" }),
-    el("span", { class: "count", text: count }),
-    el("span", { class: "msg" + (message.error ? " error" : ""), role: "status", text: message.text })));
+  var sec = el("div", { class: "sendwrap" });
+  var bar = el("div", { class: "sendbar" });
+  if (open.length) {
+    bar.appendChild(el("button", { class: "primary", onclick: send, text: "Send to assistant" }));
+    bar.appendChild(el("span", { class: "count", text: count }));
+  }
+  if (approved.length) bar.appendChild(el("button", { class: open.length ? "" : "primary", onclick: submitApproved,
+    title: "Opens your assistant to fill in and submit what you approved. Each one still goes out only after your yes there.",
+    text: "Submit approved now · " + approved.length }));
+  bar.appendChild(el("span", { class: "msg" + (message.error ? " error" : ""), role: "status", text: message.text }));
+  sec.appendChild(bar);
   sec.appendChild(el("p", { class: "hint", text: "Click a row to open it. A dashed outline marks a suggestion. A filled button with a check mark is your choice. Anything you leave undecided stays waiting." }));
   if (copyText) {
     var ta = el("textarea", { readonly: "readonly", "aria-label": "Decisions to paste into the chat" });
@@ -426,12 +537,26 @@ function groupFor(kind) {
   return null;
 }
 function actionsFor(kind) { var g = groupFor(kind); return g ? g.actions : []; }
-function labelFor(kind, word) {
-  var a = actionsFor(kind);
+/* The buttons one item offers. A kind with fixed buttons uses those. An item
+   that is otherwise answered in a conversation may bring its own: up to three
+   [word, label] pairs under "options", written by the assistant for that one
+   question, such as "Yes, that pay is fine" and "No, decline". */
+function actionsOf(it) {
+  var fixed = actionsFor(it.kind);
+  if (fixed.length) return fixed;
+  return (it.options || []).filter(function (o) {
+    return o && /^[a-z][a-z0-9-]{0,23}$/.test(String(o[0])) && typeof o[1] === "string" && o[1];
+  }).slice(0, 3);
+}
+function labelFor(kind, word, it) {
+  var a = it ? actionsOf(it) : actionsFor(kind);
   for (var i = 0; i < a.length; i++) if (a[i][0] === word) return a[i][1];
   return word;
 }
-function notePrompt(kind, word) { return NOTE_PROMPTS[kind + ":" + word] || (kind === "interview" ? "" : NOTE_PROMPTS[word]) || ""; }
+function notePrompt(kind, word) {
+  if (!actionsFor(kind).length) return "Anything to add? (optional)";
+  return NOTE_PROMPTS[kind + ":" + word] || (kind === "interview" ? "" : NOTE_PROMPTS[word]) || "";
+}
 
 function renderItem(it, group) {
   var k = keyOf(it);
@@ -454,7 +579,7 @@ function renderItem(it, group) {
     if (briefState(it) === "ready" && safeLink(it.brief.link)) side.appendChild(el("a", { href: it.brief.link, target: "_blank", rel: "noopener noreferrer", text: "Open brief" }));
   } else if (it.waiting) {
     side = el("span", { class: "state", text: it.waiting });
-  } else if (!group.actions.length) {
+  } else if (!actionsOf(it).length) {
     side = el("div", { class: "actions" }, el("button", { text: "Discuss in chat",
       title: group.inChat || "Decide in the chat",
       onclick: function () { discuss(it); } }));
@@ -462,7 +587,7 @@ function renderItem(it, group) {
     side = el("span", { class: "state" }, (choice.how === "copied" || choice.how === "shown" ? "Copied " : "Sent "), el("button", { class: "link", text: "change", onclick: function () { choices[k].sent = false; saveChoices(); setMessage("", false); copyText = ""; render(); } }));
   } else {
     side = el("div", { class: "actions" });
-    group.actions.forEach(function (a) {
+    actionsOf(it).forEach(function (a) {
       var on = choice && choice.decision === a[0];
       var cls = on ? "chosen" : (it.suggested === a[0] ? "suggested" : "");
       side.appendChild(el("button", { class: cls, "aria-pressed": String(!!on),
@@ -473,6 +598,9 @@ function renderItem(it, group) {
           saveChoices(); setMessage("", false); copyText = ""; render();
         } }));
     });
+    /* An item with its own options can still be talked through instead. */
+    if (!group.actions.length) side.appendChild(el("button", { class: "link", text: "Discuss in chat",
+      title: group.inChat || "Decide in the chat", onclick: function () { discuss(it); } }));
   }
   wrap.appendChild(el("div", { class: "row" }, head, side));
 
@@ -489,7 +617,7 @@ function renderItem(it, group) {
 
 /* The line under an item that says what was chosen, and whether it has gone. */
 function choiceLine(it, choice) {
-  var what = labelFor(it.kind, choice.decision).toLowerCase();
+  var what = labelFor(it.kind, choice.decision, it).toLowerCase();
   if (!choice.sent) return "Your choice: " + what;
   if (choice.how === "written") return "Sent: " + what + " · waiting for the next run";
   return "Copied: " + what + " · paste into the chat to send";

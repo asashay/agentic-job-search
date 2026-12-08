@@ -26,6 +26,11 @@
                            match: prepare / later / skip
                            application: approve / change / abandon
                            reply: approve / edit / discard
+                options    optional, for "input", "question", "problem" and "offer"
+                           items: up to three [word, label] pairs, the answers
+                           this one item can take, such as ["accept", "Yes, that
+                           pay is fine"]. The page shows them as buttons beside
+                           "Discuss in chat"; the word is what comes back
                 details    [label, text] pairs shown when the row is opened
                 links      [label, address] pairs: files in this folder, or web links.
                            For an item about a job the first is always
@@ -98,6 +103,7 @@ window.DASHBOARD_DATA = {
       "kind": "input", "item": "i-0431", "version": 1, "job": "contoso-senior-pm-platform",
       "company": "Contoso", "title": "Senior PM, platform",
       "summary": "The form asks something your profile does not answer", "suggested": null,
+      "options": [["yes", "Yes, up to 25%"], ["no", "No travel"]],
       "details": [
         ["The question", "Are you willing to travel up to 25% of the time?"],
         ["Why it is asked of you", "Your profile says nothing about travel, and the assistant does not guess."],
@@ -134,6 +140,17 @@ window.DASHBOARD_DATA = {
         ["Goes out on", "Email, in the same thread"]
       ],
       "links": []
+    },
+    {
+      "kind": "question", "item": "i-0440", "version": 1, "job": "fabrikam-senior-pm",
+      "company": "Fabrikam", "title": "Possible rejection, date unclear",
+      "summary": "A message says they will not move forward, but it is dated before you applied.", "suggested": null,
+      "options": [["rejected", "Yes, mark it rejected"], ["keep", "No, keep it open"]],
+      "details": [
+        ["What was found", "A message from Fabrikam dated 25 Nov. Your tracker shows this application as sent on 1 Dec."],
+        ["What happens next", "Your choice is recorded in the tracker. Nothing is sent to the company."]
+      ],
+      "links": [["Original posting", "https://example.com/jobs/fabrikam-senior-pm"]]
     }
   ],
   "interviews": [

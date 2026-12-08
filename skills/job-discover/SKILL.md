@@ -16,7 +16,7 @@ You find postings and decide which ones are worth the person's attention. Four t
 
 Nothing here needs the person's confirmation, because nothing here commits them to anything: a shortlisted job is only a suggestion waiting for their answer. That is why this skill may run unattended. It is also why it never goes further than shortlisting.
 
-Read the workspace's `WORKSPACE.md` first, then `profile.md` and `goal.md`. Everything is scored against those two files.
+Read the workspace's `WORKSPACE.md` first, then `profile.md` and `goal.md`. Everything is scored against those two files. A `question` or `problem` item you raise carries options to pick from, as "Giving a question its options" in `../job-inbox/SKILL.md` describes.
 
 ## Before a pass
 

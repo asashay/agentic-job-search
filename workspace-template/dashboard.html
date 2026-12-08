@@ -176,10 +176,13 @@ var SETTINGS = {
   title: "Job search",
   // Which sections to show, in this order. Remove one to hide it.
   sections: ["needsYou", "interviews", "send", "funnel", "board", "searches", "runs"],
-  // After Send, open the assistant's app on a new session, when it gives a link.
+  // Send opens the assistant's app on a new session that carries the choices,
+  // when the data gives a link for it. Set to false to write decisions.csv instead.
   openAssistantOnSend: true,
   // What the assistant is asked to do. Keep it in step with the link in the data.
   sendRequest: "Process my dashboard decisions and prepare the applications I asked for",
+  // The longest list of choices Send puts into a link. A longer one is pasted.
+  maxLinkRequest: 1800,
   // The longest request "Discuss in chat" puts into a link, in characters.
   discussMaxLength: 1800,
   // How often to look for fresh data, in seconds.
@@ -456,7 +459,7 @@ function renderItem(it, group) {
       title: group.inChat || "Decide in the chat",
       onclick: function () { discuss(it); } }));
   } else if (choice && choice.sent) {
-    side = el("span", { class: "state" }, (choice.how === "written" ? "Sent " : "Copied "), el("button", { class: "link", text: "change", onclick: function () { choices[k].sent = false; saveChoices(); setMessage("", false); copyText = ""; render(); } }));
+    side = el("span", { class: "state" }, (choice.how === "copied" || choice.how === "shown" ? "Copied " : "Sent "), el("button", { class: "link", text: "change", onclick: function () { choices[k].sent = false; saveChoices(); setMessage("", false); copyText = ""; render(); } }));
   } else {
     side = el("div", { class: "actions" });
     group.actions.forEach(function (a) {
@@ -630,11 +633,14 @@ function renderRuns() {
    forms listed here are opened. The request is also copied, for an app whose
    link cannot carry it. */
 var ASSISTANT_LINKS = [/^claude:\/\/code\/new\?/, /^codex:\/\/new\?/, /^kimi-work:\/\/home$/];
-function openAssistant(request) {
+function hasAssistantLink() {
   var link = String(data.sendLink || "");
-  if (!ASSISTANT_LINKS.some(function (re) { return re.test(link); })) return false;
-  if (!request && !SETTINGS.openAssistantOnSend) return false;
-  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(request || SETTINGS.sendRequest).catch(function () {}); } catch (e) {}
+  return ASSISTANT_LINKS.some(function (re) { return re.test(link); });
+}
+function openAssistant(request, clip) {
+  var link = String(data.sendLink || "");
+  if (!hasAssistantLink()) return false;
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(clip || request || SETTINGS.sendRequest).catch(function () {}); } catch (e) {}
   /* The link already names the app and the folder the search runs in, so a
      session opened from here starts in the same place. Only the request in it
      is replaced. A link that cannot carry one is opened as it is. */
@@ -691,6 +697,15 @@ function buildSnapshot() {
   });
   return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\n") + "\n";
 }
+/* The decided items on one line, for the link: "i-0412 v1 skip (reason); …".
+   Only decided items are sent; anything else stays waiting. */
+function compactChoices(items) {
+  return items.map(function (it) {
+    var c = choices[keyOf(it)];
+    var note = String(c.note || "").replace(/\s+/g, " ").replace(/[();]/g, ",").trim();
+    return it.item + " v" + it.version + " " + c.decision + (note ? " (" + note + ")" : "");
+  }).join("; ");
+}
 function csvCell(v) {
   v = String(v === undefined || v === null ? "" : v);
   return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
@@ -707,14 +722,23 @@ function send() {
   if (!pending.length) {
     setMessage("Choose an action on at least one item first.", true); render(); return;
   }
-  var snapshot = buildSnapshot();
-  writeSnapshot(snapshot).then(function (how) {
+  /* With a link to the assistant's app, the choices travel in the link itself:
+     no file is written, so the browser never asks for a folder. Without one,
+     they are written to decisions.csv, or copied for pasting. */
+  var viaLink = SETTINGS.openAssistantOnSend && hasAssistantLink();
+  var sending = viaLink ? Promise.resolve("opened") : writeSnapshot(buildSnapshot());
+  sending.then(function (how) {
+    if (how === "opened") {
+      var full = SETTINGS.sendRequest + ": " + compactChoices(pending);
+      if (full.length <= SETTINGS.maxLinkRequest) openAssistant(full);
+      else openAssistant(SETTINGS.sendRequest + ". There are too many for a link, so I am pasting them now.", full);
+    }
     pending.forEach(function (it) { choices[keyOf(it)].sent = true; choices[keyOf(it)].how = how; });
     saveChoices();
     var left = (data.needsYou || []).filter(function (it) { return actionable(it) && !choices[keyOf(it)]; }).length;
     var n = pending.length;
     var said = "Sent " + n + (n === 1 ? " choice. " : " choices. ") + left + " left undecided, still waiting.";
-    if (openAssistant()) said += " Opening your assistant: if the request is not filled in there, paste it (it is copied) and press Enter.";
+    if (how === "opened") said += " Opening your assistant: if the choices are not filled in there, paste them (they are copied) and press Enter.";
     if (how === "copied") said = n + (n === 1 ? " choice" : " choices") + " copied. Paste into the chat to send. " + left + " left undecided.";
     if (how === "shown") said = "Copy the text below into the chat to send. " + left + " left undecided.";
     setMessage(said, false); render();

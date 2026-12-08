@@ -68,7 +68,7 @@ A session opened by "Discuss in chat" on the dashboard starts with a message tha
 
 Go one question at a time only if they ask for that.
 
-Do this whenever `decisions.csv` has a row below its header. A session opened by the dashboard's Send button starts with "Process my dashboard decisions and prepare the applications I asked for": carry the choices out, then draft each application they chose to prepare with `../job-prepare-application/SKILL.md` without asking again, rewriting `dashboard-data.js` after each one so the page shows it. Also do it when the person pastes the same rows into the chat, which is what the dashboard's Send does when the browser cannot write the file.
+Do this whenever `decisions.csv` has a row below its header. A session opened by the dashboard's Send button starts with "Process my dashboard decisions and prepare the applications I asked for", followed by the choices on one line, as in `i-0412 v1 skip (pay too low); i-0398 v3 approve`: each is an item's id, the version it was made on, the decision, and the person's note in brackets if they wrote one. Treat each as a row of `decisions.csv` with the same checks, and items not named as undecided. The file is not written in that case, so do not wait for it. Carry the choices out, then draft each application they chose to prepare with `../job-prepare-application/SKILL.md` without asking again, rewriting `dashboard-data.js` after each one so the page shows it. Also do it when the person pastes the same rows into the chat, which is what the dashboard's Send does when the browser cannot write the file.
 
 For each row:
 

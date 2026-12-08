@@ -338,7 +338,7 @@ One block per item waiting for the person.
 
 ### `decisions.csv`
 
-Written by the dashboard when the person presses Send. Columns: `sent, showing_data_from, item, job, kind, decision, version, note`.
+Written by the dashboard when the person presses Send and the page has no link to the assistant's app. With a link, the page writes no file: the choices go to the assistant in the session it opens, one line with each item's id, version, decision and note, and count the same as rows here. Columns: `sent, showing_data_from, item, job, kind, decision, version, note`.
 
 - `decision` is `undecided` for anything the person did not explicitly choose. Do nothing with those.
 - Decisions by kind: `match` → `prepare`, `later`, `skip`. `application` → `approve`, `change`, `abandon`. `reply` → `approve`, `edit`, `discard`. `interview` → `prepare`. An `interview` row is about one round, not an inbox item: its `item` is the job's id and the round's id joined, as in `litware-senior-pm-billing/v-0002`, and its `version` is the round's.

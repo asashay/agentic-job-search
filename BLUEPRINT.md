@@ -322,7 +322,7 @@ So a job can leave without the person doing anything: a rejection, a second sile
 - **The page refreshes itself.** It re-reads `dashboard-data.js` every minute and whenever the browser tab comes back into view, and shows when the data was last updated. The person never has to reload.
 - **A refresh does not lose unsent clicks.** A choice stays on any item whose content has not changed; a choice on an item that did change is cleared, and the page says so.
 - **The page never moves a job by itself.** Between runs it only shows the person's own choices as "sent". A job changes place when the assistant has actually done the work and rewritten the data.
-- **The wait is bounded by the routines.** Every run starts by reading `decisions.csv`, so with replies checked hourly a sent decision is carried out within about an hour while the desktop app is open, or at once if the person asks in the chat. Send also opens the assistant's desktop app on a new session that carries the choices out at once, through the `sendLink` in the page's data, where the app has such a link: Claude and ChatGPT take the request with it, Kimi opens and the person pastes it.
+- **The wait is bounded by the routines.** Every run starts by reading `decisions.csv`, so with replies checked hourly a sent decision is carried out within about an hour while the desktop app is open, or at once if the person asks in the chat. Send opens the assistant's desktop app on a new session that carries the choices out at once, through the `sendLink` in the page's data, where the app has such a link. The choices travel in the link, so no file is written and the browser asks for no folder: Claude and ChatGPT take the request with it, Kimi opens and the person pastes it.
 
 ### Opening an item
 

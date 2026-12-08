@@ -26,4 +26,5 @@ Built, and tested against made-up data only. Done: the workspace template, the d
 - Channel checks now read only since the last check, and the first read defaults to the last 24 hours, chosen in setup. Earlier tests used a fixed 14 days; this has not been run.
 - Closing the run's own browser tabs and tab group at the end of every run has not been run.
 - Learning a sorting rule from the reason given with a skip has not been run.
+- Send now passes the choices in the link and writes no file when the assistant has a link. Not run from the page yet.
 - The model plan in `MODELS.md` has not been tested. Nothing has been run on a fast-tier model such as Claude Haiku.

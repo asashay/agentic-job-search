@@ -27,7 +27,9 @@
                            application: approve / change / abandon
                            reply: approve / edit / discard
                 details    [label, text] pairs shown when the row is opened
-                links      [label, address] pairs: files in this folder, or web links
+                links      [label, address] pairs: files in this folder, or web links.
+                           For an item about a job the first is always
+                           ["Original posting", the posting's own web address]
                 waiting    optional. Text shown instead of the buttons when the
                            person has already decided and the assistant has not
                            finished acting, for example an approved application
@@ -90,7 +92,7 @@ window.DASHBOARD_DATA = {
         ["Found on", "LinkedIn jobs"],
         ["Apply", "On the employer's own page"]
       ],
-      "links": [["Saved posting", "jobs/acme-senior-pm-payments/posting.md"]]
+      "links": [["Original posting", "https://example.com/jobs/acme-senior-pm-payments"], ["Saved posting", "jobs/acme-senior-pm-payments/posting.md"]]
     },
     {
       "kind": "input", "item": "i-0431", "version": 1, "job": "contoso-senior-pm-platform",
@@ -101,7 +103,7 @@ window.DASHBOARD_DATA = {
         ["Why it is asked of you", "Your profile says nothing about travel, and the assistant does not guess."],
         ["What happens next", "Answer in the chat, and the application is finished. You are asked once whether to keep the answer for other forms."]
       ],
-      "links": []
+      "links": [["Original posting", "https://example.com/jobs/contoso-senior-pm-platform"]]
     },
     {
       "kind": "application", "item": "i-0398", "version": 3, "job": "northwind-group-pm",
@@ -116,6 +118,7 @@ window.DASHBOARD_DATA = {
         ["Check this", "Years of people management: answered \"2\". Your profile is not explicit."]
       ],
       "links": [
+        ["Original posting", "https://example.com/jobs/northwind-group-pm"],
         ["Resume", "jobs/northwind-group-pm/resume.md"],
         ["Cover letter", "jobs/northwind-group-pm/cover-letter.md"],
         ["All answers", "jobs/northwind-group-pm/answers.md"]
